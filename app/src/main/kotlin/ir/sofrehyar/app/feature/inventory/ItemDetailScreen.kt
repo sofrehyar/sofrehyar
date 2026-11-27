@@ -149,8 +149,8 @@ fun ItemDetailScreen(
 
         }
         BottomActions {
-            SecondaryButton("تمام شد", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1.3f))
-            DangerButton("اشتباه ثبت شده بود", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1f))
+            SecondaryButton("تمام شد", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1f))
+            DangerButton("اشتباه ثبت شده بود", { vm.markRemoved(); onRemove(row); onBack() })
         }
 
         if (editingAmount) {

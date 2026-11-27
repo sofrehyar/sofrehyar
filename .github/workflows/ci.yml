@@ -48,6 +48,16 @@ jobs:
       - name: Merged manifest has no INTERNET and only allowed permissions
         run: python3 scripts/check_manifest.py
 
+      - name: Publish the debug APK to the builds branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir /tmp/build && cp app/build/outputs/apk/debug/app-debug.apk /tmp/build/sofrehyar-debug.apk
+          cd /tmp/build
+          git init -q -b builds
+          git add .
+          git -c user.name="sofrehyar CI" -c user.email="sofrehyar.app@gmail.com" commit -qm "Debug build of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" builds
+
       - name: APK size under 15 MB
         run: |
           size=$(stat -c%s $(ls app/build/outputs/apk/release/*.apk | head -1))

@@ -85,7 +85,10 @@ sealed interface Route {
 
 private val BackStackSaver = listSaver<SnapshotStateList<Route>, String>(
     save = { stack -> stack.map { it.encode() } },
-    restore = { saved -> mutableStateListOf<Route>().apply { addAll(saved.mapNotNull(Route::decode)) } },
+    restore = { saved ->
+        val routes = saved.mapNotNull(Route::decode).ifEmpty { listOf(Route.TabRoot(Tab.HOME)) }
+        mutableStateListOf<Route>().apply { addAll(routes) }
+    },
 )
 
 @Composable

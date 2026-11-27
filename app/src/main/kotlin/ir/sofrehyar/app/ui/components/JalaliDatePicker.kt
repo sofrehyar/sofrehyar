@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -109,14 +110,14 @@ fun JalaliDatePickerDialog(
                 Row(Modifier.fillMaxWidth()) {
                     for (col in 0 until 7) {
                         val day = week * 7 + col - offset + 1
-                        Box(Modifier.weight(1f).aspectRatio(1f), contentAlignment = Alignment.Center) {
+                        Box(Modifier.weight(1f).heightIn(min = TouchTarget).aspectRatio(1f, matchHeightConstraintsFirst = false), contentAlignment = Alignment.Center) {
                             if (day in 1..length) {
                                 val epoch = first.toEpochDay() + day - 1
                                 val enabled = epoch in minEpochDay..maxEpochDay
                                 val isSelected = epoch == selected
                                 val isToday = epoch == todayEpochDay
                                 val label = (if (isToday) "امروز، " else "") + JalaliDate.fromEpochDay(epoch).formatLong()
-                                // The whole cell is the touch target (≥ 48dp); the circle is decoration.
+                                // The whole cell is the touch target (at least 48dp tall); the circle is decoration.
                                 Box(
                                     Modifier
                                         .fillMaxSize()

@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -171,9 +172,10 @@ fun ReviewScreen(onBack: () -> Unit, onRemove: (InventoryRow) -> Unit, vm: Revie
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     AppCard {
-                        Text(row.name, style = MaterialTheme.typography.headlineSmall)
-                        Text(Format.subtitle(row), style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
-                        Text("هنوز دارید؟", Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleMedium)
+                        val center = Modifier.fillMaxWidth()
+                        Text(row.name, center, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                        Text(Format.subtitle(row), center, style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary, textAlign = TextAlign.Center)
+                        Text("هنوز دارید؟", center.padding(top = 12.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                     }
                     PrimaryButton("بله، هنوز دارم", { vm.answer(row, ReviewAnswer.StillHave) }, Modifier.fillMaxWidth())
                     SecondaryButton("کم شده؛ مقدار را می‌گویم", { askAmount = row }, Modifier.fillMaxWidth())
@@ -181,7 +183,10 @@ fun ReviewScreen(onBack: () -> Unit, onRemove: (InventoryRow) -> Unit, vm: Revie
                     SecondaryButton("تمام شد", { onRemove(row); vm.skip(row) }, Modifier.fillMaxWidth())
                     TextAction("بعداً", { vm.skip(row) }, color = Palette.TextSecondary)
                     problems.forEach { ProblemText(it.message) }
-                    Hint("قلم‌هایی که مدتی تأیید نشده‌اند، در پیشنهاد غذا با «مقدار نامشخص» حساب می‌شوند.")
+                    Text(
+                        "قلم‌هایی که مدتی تأیید نشده‌اند، در پیشنهاد غذا با «مقدار نامشخص» حساب می‌شوند.",
+                        style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary, textAlign = TextAlign.Center,
+                    )
                 }
             }
         }

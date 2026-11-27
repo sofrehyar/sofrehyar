@@ -106,7 +106,7 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(1.dp, Palette.Border),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = Palette.Card, contentColor = Palette.Green),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+    ) { Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
 }
 
 @Composable
@@ -117,7 +117,7 @@ fun DangerButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifie
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(1.dp, Palette.RedText),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = Palette.Card, contentColor = Palette.RedText),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+    ) { Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
 }
 
 /** A small text action, still with a full 48dp touch target. */
