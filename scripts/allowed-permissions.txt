@@ -1,0 +1,3 @@
+# Permissions allowed in the merged release manifest. Anything else fails CI.
+# Added by AndroidX/WorkManager in later phases; listed here when they arrive, with the reason.
+ir.sofrehyar.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

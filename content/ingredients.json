@@ -1,0 +1,928 @@
+{
+  "contentVersion": 1,
+  "_comment": "کاتالوگ اولیه مواد. اعدادی که reviewNote دارند تقریبی‌اند و پیش از انتشار باید آشپز تأیید کند.",
+  "categories": [
+    {
+      "id": "cat.meat",
+      "nameFa": "گوشت، مرغ و ماهی",
+      "sortOrder": 1,
+      "highRisk": true
+    },
+    {
+      "id": "cat.dairy",
+      "nameFa": "لبنیات و تخم‌مرغ",
+      "sortOrder": 2,
+      "highRisk": true
+    },
+    {
+      "id": "cat.veg",
+      "nameFa": "سبزی و صیفی",
+      "sortOrder": 3
+    },
+    {
+      "id": "cat.herb",
+      "nameFa": "سبزی معطر",
+      "sortOrder": 4
+    },
+    {
+      "id": "cat.fruit",
+      "nameFa": "میوه",
+      "sortOrder": 5
+    },
+    {
+      "id": "cat.grain",
+      "nameFa": "برنج، غلات و نان",
+      "sortOrder": 6
+    },
+    {
+      "id": "cat.legume",
+      "nameFa": "حبوبات",
+      "sortOrder": 7
+    },
+    {
+      "id": "cat.spice",
+      "nameFa": "ادویه و چاشنی",
+      "sortOrder": 8
+    },
+    {
+      "id": "cat.sauce",
+      "nameFa": "رب، سس و کنسرو",
+      "sortOrder": 9
+    },
+    {
+      "id": "cat.oil",
+      "nameFa": "روغن",
+      "sortOrder": 10
+    },
+    {
+      "id": "cat.nut",
+      "nameFa": "خشکبار",
+      "sortOrder": 11
+    },
+    {
+      "id": "cat.other",
+      "nameFa": "سایر",
+      "sortOrder": 12
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "grp.stew_meat",
+      "nameFa": "گوشت خورشتی",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "group": true,
+      "cost": "EXPENSIVE"
+    },
+    {
+      "id": "ing.beef_stew",
+      "nameFa": "گوشت گوساله خورشتی",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "parent": "grp.stew_meat",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.lamb_stew",
+      "nameFa": "گوشت گوسفندی خورشتی",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "parent": "grp.stew_meat",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "grp.ground_meat",
+      "nameFa": "گوشت چرخ‌کرده",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "group": true,
+      "cost": "EXPENSIVE"
+    },
+    {
+      "id": "ing.ground_beef",
+      "nameFa": "گوشت چرخ‌کرده گوساله",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "parent": "grp.ground_meat",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.ground_mixed",
+      "nameFa": "گوشت چرخ‌کرده مخلوط",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "parent": "grp.ground_meat",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.chicken_breast",
+      "nameFa": "سینه مرغ",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE"
+    },
+    {
+      "id": "ing.chicken_thigh",
+      "nameFa": "ران مرغ",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE"
+    },
+    {
+      "id": "ing.whole_chicken",
+      "nameFa": "مرغ کامل",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.trout",
+      "nameFa": "ماهی قزل‌آلا",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER",
+      "aliases": [
+        "قزل‌آلا"
+      ]
+    },
+    {
+      "id": "ing.tuna_can",
+      "nameFa": "کنسرو ماهی تن",
+      "category": "cat.sauce",
+      "dimension": "COUNT",
+      "cost": "EXPENSIVE",
+      "perishable": false,
+      "storage": "PANTRY",
+      "aliases": [
+        "تن ماهی"
+      ]
+    },
+    {
+      "id": "ing.sausage",
+      "nameFa": "سوسیس",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE"
+    },
+    {
+      "id": "ing.egg",
+      "nameFa": "تخم‌مرغ",
+      "category": "cat.dairy",
+      "dimension": "COUNT",
+      "gramsPerPiece": 50,
+      "reviewNote": "وزن بدون پوست یک تخم‌مرغ متوسط؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.yogurt",
+      "nameFa": "ماست",
+      "category": "cat.dairy",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.milk",
+      "nameFa": "شیر",
+      "category": "cat.dairy",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.03,
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.butter",
+      "nameFa": "کره",
+      "category": "cat.dairy",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.white_cheese",
+      "nameFa": "پنیر سفید",
+      "category": "cat.dairy",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.pizza_cheese",
+      "nameFa": "پنیر پیتزا",
+      "category": "cat.dairy",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE"
+    },
+    {
+      "id": "ing.cream",
+      "nameFa": "خامه",
+      "category": "cat.dairy",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.kashk",
+      "nameFa": "کشک",
+      "category": "cat.dairy",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.1,
+      "reviewNote": "چگالی کشک مایع؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.doogh",
+      "nameFa": "دوغ",
+      "category": "cat.dairy",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.0,
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.onion",
+      "nameFa": "پیاز",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 150,
+      "cost": "CHEAP",
+      "storage": "PANTRY",
+      "reviewNote": "پیاز متوسط؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.potato",
+      "nameFa": "سیب‌زمینی",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 200,
+      "cost": "CHEAP",
+      "storage": "PANTRY",
+      "reviewNote": "سیب‌زمینی متوسط؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.tomato",
+      "nameFa": "گوجه‌فرنگی",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 120,
+      "cost": "CHEAP",
+      "aliases": [
+        "گوجه"
+      ],
+      "reviewNote": "گوجه متوسط؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.garlic",
+      "nameFa": "سیر",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "cost": "CHEAP",
+      "storage": "PANTRY",
+      "reviewNote": "هر عدد یعنی یک حبه؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.eggplant",
+      "nameFa": "بادمجان",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 250,
+      "cost": "CHEAP",
+      "aliases": [
+        "بادنجان"
+      ],
+      "reviewNote": "بادمجان متوسط؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.zucchini",
+      "nameFa": "کدو سبز",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 200,
+      "cost": "CHEAP",
+      "aliases": [
+        "کدو مسمایی"
+      ],
+      "reviewNote": "تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.carrot",
+      "nameFa": "هویج",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 80,
+      "cost": "CHEAP",
+      "reviewNote": "هویج متوسط؛ تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.bell_pepper",
+      "nameFa": "فلفل دلمه‌ای",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 150,
+      "cost": "CHEAP",
+      "aliases": [
+        "فلفل دلمه"
+      ],
+      "reviewNote": "تقریبی؛ تأیید آشپز لازم است"
+    },
+    {
+      "id": "ing.green_chili",
+      "nameFa": "فلفل سبز تند",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.cucumber",
+      "nameFa": "خیار",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.lettuce",
+      "nameFa": "کاهو",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.cabbage",
+      "nameFa": "کلم سفید",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.cauliflower",
+      "nameFa": "گل‌کلم",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.spinach",
+      "nameFa": "اسفناج",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.mushroom",
+      "nameFa": "قارچ",
+      "category": "cat.veg",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.green_beans",
+      "nameFa": "لوبیا سبز",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.peas",
+      "nameFa": "نخود فرنگی",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.corn",
+      "nameFa": "ذرت",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.beet",
+      "nameFa": "چغندر",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.pumpkin",
+      "nameFa": "کدو حلوایی",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.ghormeh_herbs",
+      "nameFa": "سبزی قورمه",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "aliases": [
+        "سبزی خورشتی"
+      ]
+    },
+    {
+      "id": "ing.kuku_herbs",
+      "nameFa": "سبزی کوکو",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.ash_herbs",
+      "nameFa": "سبزی آش",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.parsley",
+      "nameFa": "جعفری",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.cilantro",
+      "nameFa": "گشنیز",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.dill",
+      "nameFa": "شوید",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "aliases": [
+        "شبت"
+      ]
+    },
+    {
+      "id": "ing.mint_dried",
+      "nameFa": "نعناع خشک",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.scallion",
+      "nameFa": "پیازچه",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.lemon",
+      "nameFa": "لیمو ترش",
+      "category": "cat.fruit",
+      "dimension": "COUNT",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.lemon_juice",
+      "nameFa": "آب لیمو",
+      "category": "cat.sauce",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.0,
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.dried_lime",
+      "nameFa": "لیمو عمانی",
+      "category": "cat.spice",
+      "dimension": "COUNT",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.apple",
+      "nameFa": "سیب",
+      "category": "cat.fruit",
+      "dimension": "COUNT",
+      "cost": "CHEAP"
+    },
+    {
+      "id": "ing.pomegranate_paste",
+      "nameFa": "رب انار",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.barberry",
+      "nameFa": "زرشک",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.raisin",
+      "nameFa": "کشمش",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.date_fruit",
+      "nameFa": "خرما",
+      "category": "cat.fruit",
+      "dimension": "MASS",
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.rice",
+      "nameFa": "برنج",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.pasta",
+      "nameFa": "ماکارونی",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.ash_noodle",
+      "nameFa": "رشته آش",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.flour",
+      "nameFa": "آرد گندم",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.bulgur",
+      "nameFa": "بلغور گندم",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.oat",
+      "nameFa": "جو دوسر",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.lavash",
+      "nameFa": "نان لواش",
+      "category": "cat.grain",
+      "dimension": "COUNT",
+      "cost": "CHEAP",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.barbari",
+      "nameFa": "نان بربری",
+      "category": "cat.grain",
+      "dimension": "COUNT",
+      "cost": "CHEAP",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.sangak",
+      "nameFa": "نان سنگک",
+      "category": "cat.grain",
+      "dimension": "COUNT",
+      "cost": "CHEAP",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.toast_bread",
+      "nameFa": "نان تست",
+      "category": "cat.grain",
+      "dimension": "COUNT",
+      "cost": "CHEAP",
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.breadcrumbs",
+      "nameFa": "پودر سوخاری",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.chickpea",
+      "nameFa": "نخود",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.lentil",
+      "nameFa": "عدس",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.split_pea",
+      "nameFa": "لپه",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.red_bean",
+      "nameFa": "لوبیا قرمز",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.pinto_bean",
+      "nameFa": "لوبیا چیتی",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.mung_bean",
+      "nameFa": "ماش",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.salt",
+      "nameFa": "نمک",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.black_pepper",
+      "nameFa": "فلفل سیاه",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.turmeric",
+      "nameFa": "زردچوبه",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.red_pepper",
+      "nameFa": "فلفل قرمز",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.cinnamon",
+      "nameFa": "دارچین",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.cumin",
+      "nameFa": "زیره",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.curry",
+      "nameFa": "پودر کاری",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.sugar",
+      "nameFa": "شکر",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.baking_powder",
+      "nameFa": "بیکینگ پودر",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.dried_fenugreek",
+      "nameFa": "شنبلیله خشک",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.golpar",
+      "nameFa": "گلپر",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.sumac",
+      "nameFa": "سماق",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.saffron",
+      "nameFa": "زعفران",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.water",
+      "nameFa": "آب",
+      "category": "cat.other",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.0,
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.tomato_paste",
+      "nameFa": "رب گوجه‌فرنگی",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "cost": "CHEAP",
+      "storage": "PANTRY",
+      "aliases": [
+        "رب گوجه"
+      ]
+    },
+    {
+      "id": "ing.mayonnaise",
+      "nameFa": "سس مایونز",
+      "category": "cat.sauce",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.ketchup",
+      "nameFa": "سس گوجه‌فرنگی",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "storage": "PANTRY",
+      "aliases": [
+        "کچاپ"
+      ]
+    },
+    {
+      "id": "ing.vinegar",
+      "nameFa": "سرکه",
+      "category": "cat.sauce",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.01,
+      "cost": "CHEAP",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.verjuice",
+      "nameFa": "آبغوره",
+      "category": "cat.sauce",
+      "dimension": "VOLUME",
+      "gramsPerMl": 1.0,
+      "cost": "CHEAP",
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.pickles",
+      "nameFa": "خیارشور",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.honey",
+      "nameFa": "عسل",
+      "category": "cat.other",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.vegetable_oil",
+      "nameFa": "روغن مایع",
+      "category": "cat.oil",
+      "dimension": "VOLUME",
+      "gramsPerMl": 0.92,
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.olive_oil",
+      "nameFa": "روغن زیتون",
+      "category": "cat.oil",
+      "dimension": "VOLUME",
+      "gramsPerMl": 0.91,
+      "cost": "EXPENSIVE",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.solid_oil",
+      "nameFa": "روغن جامد",
+      "category": "cat.oil",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.walnut",
+      "nameFa": "گردو",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.almond_sliver",
+      "nameFa": "خلال بادام",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.pistachio_sliver",
+      "nameFa": "خلال پسته",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.fried_onion",
+      "nameFa": "پیاز داغ",
+      "category": "cat.other",
+      "dimension": "MASS"
+    }
+  ]
+}
