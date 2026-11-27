@@ -148,7 +148,7 @@ object RecipeRules {
 
     private val ALLERGEN_IDS: Map<String, Allergen> = buildMap {
         listOf("ing.egg", "ing.mayonnaise").forEach { put(it, Allergen.EGG) }
-        listOf("ing.flour", "ing.pasta", "ing.ash_noodle", "ing.bulgur", "ing.lavash", "ing.barbari", "ing.sangak", "ing.toast_bread",
+        listOf("ing.flour", "ing.baguette", "ing.pasta", "ing.ash_noodle", "ing.bulgur", "ing.lavash", "ing.barbari", "ing.sangak", "ing.toast_bread",
             "ing.breadcrumbs", "ing.barley", "ing.wheat_whole", "ing.rice_noodle", "ing.taftoon", "ing.oat").forEach { put(it, Allergen.GLUTEN) }
         listOf("ing.tuna_can").forEach { put(it, Allergen.FISH) }
         put("ing.shrimp", Allergen.SHELLFISH)
@@ -168,6 +168,9 @@ object RecipeRules {
     /** Words that show a step tells the cook when meat, chicken, fish or egg is done. */
     private val DONENESS = Regex("کاملاً (بپز|پخت|ببند|سفید)|مغز[^.؛]{0,20}(بپزد|پخته)|صورتی")
     private val NEEDS_DONENESS_CATEGORY = "cat.meat"
+
+    /** Whole words only: «شفا» must not catch «شفاف». */
+    private fun bannedRegex(w: String) = Regex("(?<![\\u0600-\\u06FF\\u200c])" + Regex.escape(w) + "(?![\\u0600-\\u06FF])")
 
     private const val MEAT_CATEGORY = "cat.meat"
     private val DRIED_BEANS = setOf("ing.red_bean", "ing.pinto_bean", "ing.white_bean", "ing.fava_dried", "ing.chickpea", "grp.beans")
@@ -235,7 +238,7 @@ object RecipeRules {
             val texts = listOf(r.nameFa, r.summary, r.tips.orEmpty()) + r.steps.map { it.text } + r.ingredients.mapNotNull { it.note }
             for (t in texts) {
                 if (arabic.containsMatchIn(t)) errors += "$p: Arabic ي/ك/ى/ة in «${t.take(30)}»"
-                BANNED_WORDS.firstOrNull { it in t }?.let { errors += "$p: health/diet claim «$it» is not allowed" }
+                BANNED_WORDS.firstOrNull { w -> bannedRegex(w).containsMatchIn(t) }?.let { errors += "$p: health/diet claim «$it» is not allowed" }
                 if (t != t.trim() || "  " in t) errors += "$p: stray spaces in «${t.take(30)}»"
             }
             if (r.steps.any { it.text.isBlank() }) errors += "$p: empty step"

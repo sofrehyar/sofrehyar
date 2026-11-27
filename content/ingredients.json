@@ -293,7 +293,8 @@
       "dimension": "COUNT",
       "cost": "CHEAP",
       "storage": "PANTRY",
-      "reviewNote": "هر عدد یعنی یک حبه؛ تقریبی؛ تأیید آشپز لازم است"
+      "reviewNote": "هر عدد یعنی یک حبه؛ تقریبی؛ تأیید آشپز لازم است",
+      "gramsPerPiece": 5
     },
     {
       "id": "ing.eggplant",
@@ -525,7 +526,8 @@
       "nameFa": "رب انار",
       "category": "cat.sauce",
       "dimension": "MASS",
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "gramsPerMl": 1.3
     },
     {
       "id": "ing.barberry",
@@ -555,7 +557,8 @@
       "category": "cat.grain",
       "dimension": "MASS",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "gramsPerMl": 0.8
     },
     {
       "id": "ing.pasta",
@@ -582,7 +585,8 @@
       "dimension": "MASS",
       "cost": "CHEAP",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "gramsPerMl": 0.55
     },
     {
       "id": "ing.bulgur",
@@ -658,7 +662,8 @@
       "dimension": "MASS",
       "cost": "CHEAP",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "gramsPerMl": 0.8
     },
     {
       "id": "ing.split_pea",
@@ -667,7 +672,8 @@
       "dimension": "MASS",
       "cost": "CHEAP",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "gramsPerMl": 0.8
     },
     {
       "id": "grp.beans",
@@ -777,7 +783,8 @@
       "dimension": "MASS",
       "cost": "CHEAP",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "gramsPerMl": 0.85
     },
     {
       "id": "ing.baking_powder",
@@ -1408,6 +1415,29 @@
       "dimension": "MASS",
       "perishable": false,
       "storage": "PANTRY"
+    },
+    {
+      "id": "ing.rosewater",
+      "nameFa": "گلاب",
+      "category": "cat.sauce",
+      "dimension": "VOLUME",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.nutmeg",
+      "nameFa": "جوز هندی",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.baguette",
+      "nameFa": "نان باگت",
+      "category": "cat.grain",
+      "dimension": "COUNT",
+      "gramsPerPiece": 150
     }
   ]
 }

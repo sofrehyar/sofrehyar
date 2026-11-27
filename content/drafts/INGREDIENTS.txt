@@ -1,0 +1,165 @@
+grp.stew_meat گوشت خورشتی MASS  GROUP
+ing.beef_stew گوشت گوساله خورشتی MASS  parent=grp.stew_meat
+ing.lamb_stew گوشت گوسفندی خورشتی MASS  parent=grp.stew_meat
+grp.ground_meat گوشت چرخ‌کرده MASS  GROUP
+ing.ground_beef گوشت چرخ‌کرده گوساله MASS  parent=grp.ground_meat
+ing.ground_mixed گوشت چرخ‌کرده مخلوط MASS  parent=grp.ground_meat
+grp.chicken مرغ MASS  GROUP
+ing.chicken_breast سینه مرغ MASS  parent=grp.chicken
+ing.chicken_thigh ران مرغ MASS  parent=grp.chicken
+ing.whole_chicken مرغ کامل MASS  parent=grp.chicken
+grp.fish ماهی MASS  GROUP
+ing.trout ماهی قزل‌آلا MASS  parent=grp.fish
+ing.tuna_can کنسرو ماهی تن COUNT 
+ing.sausage سوسیس MASS 
+ing.egg تخم‌مرغ COUNT gramsPerPiece=50
+ing.yogurt ماست MASS 
+ing.milk شیر VOLUME gramsPerMl=1.03
+ing.butter کره MASS 
+ing.white_cheese پنیر سفید MASS 
+ing.pizza_cheese پنیر پیتزا MASS 
+ing.cream خامه MASS 
+ing.kashk کشک VOLUME gramsPerMl=1.1
+ing.doogh دوغ VOLUME gramsPerMl=1.0
+ing.onion پیاز COUNT gramsPerPiece=150
+ing.potato سیب‌زمینی COUNT gramsPerPiece=200
+ing.tomato گوجه‌فرنگی COUNT gramsPerPiece=120
+ing.garlic سیر COUNT gramsPerPiece=5
+ing.eggplant بادمجان COUNT gramsPerPiece=250
+ing.zucchini کدو سبز COUNT gramsPerPiece=200
+ing.carrot هویج COUNT gramsPerPiece=80
+ing.bell_pepper فلفل دلمه‌ای COUNT gramsPerPiece=150
+ing.green_chili فلفل سبز تند COUNT 
+ing.cucumber خیار COUNT 
+ing.lettuce کاهو COUNT 
+ing.cabbage کلم سفید MASS 
+ing.cauliflower گل‌کلم MASS 
+ing.spinach اسفناج MASS 
+ing.mushroom قارچ MASS 
+ing.green_beans لوبیا سبز MASS 
+ing.peas نخود فرنگی MASS 
+ing.corn ذرت MASS 
+ing.beet چغندر MASS 
+ing.pumpkin کدو حلوایی MASS 
+ing.ghormeh_herbs سبزی قورمه MASS 
+ing.kuku_herbs سبزی کوکو MASS 
+ing.ash_herbs سبزی آش MASS 
+ing.parsley جعفری MASS 
+ing.cilantro گشنیز MASS 
+ing.dill شوید MASS 
+ing.mint_dried نعناع خشک MASS 
+ing.scallion پیازچه MASS 
+ing.lemon لیمو ترش COUNT 
+ing.lemon_juice آب لیمو VOLUME gramsPerMl=1.0
+ing.dried_lime لیمو عمانی COUNT 
+ing.apple سیب COUNT 
+ing.pomegranate_paste رب انار MASS gramsPerMl=1.3
+ing.barberry زرشک MASS 
+ing.raisin کشمش MASS 
+ing.date_fruit خرما MASS 
+ing.rice برنج MASS gramsPerMl=0.8
+ing.pasta ماکارونی MASS 
+ing.ash_noodle رشته آش MASS 
+ing.flour آرد گندم MASS gramsPerMl=0.55
+ing.bulgur بلغور گندم MASS 
+ing.oat جو دوسر MASS 
+ing.lavash نان لواش COUNT 
+ing.barbari نان بربری COUNT 
+ing.sangak نان سنگک COUNT 
+ing.toast_bread نان تست COUNT 
+ing.breadcrumbs پودر سوخاری MASS 
+ing.chickpea نخود MASS 
+ing.lentil عدس MASS gramsPerMl=0.8
+ing.split_pea لپه MASS gramsPerMl=0.8
+grp.beans لوبیا (قرمز، چیتی یا سفید) MASS  GROUP
+ing.red_bean لوبیا قرمز MASS  parent=grp.beans
+ing.pinto_bean لوبیا چیتی MASS  parent=grp.beans
+ing.mung_bean ماش MASS 
+ing.salt نمک MASS 
+ing.black_pepper فلفل سیاه MASS 
+ing.turmeric زردچوبه MASS 
+ing.red_pepper فلفل قرمز MASS 
+ing.cinnamon دارچین MASS 
+ing.cumin زیره MASS 
+ing.curry پودر کاری MASS 
+ing.sugar شکر MASS gramsPerMl=0.85
+ing.baking_powder بیکینگ پودر MASS 
+ing.dried_fenugreek شنبلیله خشک MASS 
+ing.golpar گلپر MASS 
+ing.sumac سماق MASS 
+ing.saffron زعفران MASS 
+ing.water آب VOLUME gramsPerMl=1.0
+ing.tomato_paste رب گوجه‌فرنگی MASS gramsPerMl=1.1
+ing.mayonnaise سس مایونز MASS 
+ing.ketchup سس گوجه‌فرنگی MASS 
+ing.vinegar سرکه VOLUME gramsPerMl=1.01
+ing.verjuice آبغوره VOLUME gramsPerMl=1.0
+ing.pickles خیارشور MASS 
+ing.honey عسل MASS 
+ing.vegetable_oil روغن مایع VOLUME gramsPerMl=0.92
+ing.olive_oil روغن زیتون VOLUME gramsPerMl=0.91
+ing.solid_oil روغن جامد MASS 
+ing.walnut گردو MASS 
+ing.almond_sliver خلال بادام MASS 
+ing.pistachio_sliver خلال پسته MASS 
+ing.fried_onion پیاز داغ MASS 
+ing.white_fish ماهی سفید MASS  parent=grp.fish
+ing.shrimp میگو MASS 
+ing.lamb_shank ماهیچه گوسفندی MASS 
+ing.chicken_wing بال مرغ MASS  parent=grp.chicken
+ing.lamb_liver جگر گوسفندی MASS 
+ing.okra بامیه MASS 
+ing.celery کرفس MASS 
+ing.leek تره MASS 
+ing.turnip شلغم COUNT gramsPerPiece=150
+ing.radish تربچه MASS 
+ing.rhubarb ریواس MASS 
+ing.shallot موسیر MASS 
+ing.fava_fresh باقلای سبز (تازه یا یخ‌زده) MASS 
+ing.green_garlic سیر تازه (ساقه سبز) MASS 
+ing.grape_leaves برگ مو MASS 
+ing.sweet_potato سیب‌زمینی شیرین COUNT gramsPerPiece=250
+ing.basil ریحان MASS 
+ing.tarragon ترخون MASS 
+ing.mint_fresh نعناع تازه MASS 
+ing.fenugreek_fresh شنبلیله تازه MASS 
+ing.dill_dried شوید خشک MASS 
+ing.quince به COUNT gramsPerPiece=300
+ing.orange پرتقال COUNT gramsPerPiece=200
+ing.pomegranate انار COUNT gramsPerPiece=300
+ing.sour_grape غوره MASS 
+ing.prune آلو بخارا MASS 
+ing.dried_apricot برگه زردآلو MASS 
+ing.banana موز COUNT gramsPerPiece=120
+ing.white_bean لوبیا سفید MASS  parent=grp.beans
+ing.fava_dried باقلای خشک MASS 
+ing.soy_chunks سویا MASS 
+ing.barley جو پوست‌کنده MASS 
+ing.rice_noodle رشته پلویی MASS 
+ing.rice_flour آرد برنج MASS 
+ing.chickpea_flour آرد نخودچی MASS 
+ing.wheat_whole گندم پوست‌کنده MASS 
+ing.taftoon نان تافتون COUNT gramsPerPiece=150
+ing.cardamom هل MASS 
+ing.ginger زنجبیل MASS 
+ing.bay_leaf برگ بو COUNT gramsPerPiece=0.2
+ing.coriander_seed تخم گشنیز MASS 
+ing.orange_peel خلال پوست پرتقال MASS 
+ing.rice_spice ادویه پلویی MASS 
+ing.sesame کنجد MASS 
+ing.nigella سیاه‌دانه MASS 
+ing.paprika پاپریکا MASS 
+ing.oregano پونه کوهی MASS 
+ing.rose_petal گل محمدی خشک MASS 
+ing.tamarind تمر هندی MASS 
+ing.grape_molasses شیره انگور MASS gramsPerMl=1.4
+ing.tahini ارده MASS gramsPerMl=1.0
+ing.sour_orange_juice آب نارنج VOLUME 
+ing.mustard خردل MASS gramsPerMl=1.0
+ing.almond بادام MASS 
+ing.peanut بادام‌زمینی MASS 
+ing.cream_cheese پنیر خامه‌ای MASS 
+ing.qurut قره‌قوروت MASS 
+ing.rosewater گلاب VOLUME 
+ing.nutmeg جوز هندی MASS 
+ing.baguette نان باگت COUNT gramsPerPiece=150

@@ -1,0 +1,2043 @@
+{
+ "recipes": [
+  {
+   "id": "rec.ghormeh_sabzi",
+   "nameFa": "قورمه‌سبزی",
+   "summary": "خورش سبزی سرخ‌شده با گوشت، لوبیا قرمز و لیمو عمانی.",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 30,
+   "passiveMinutes": 150,
+   "advancePrepMinutes": 480,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.ghormeh_herbs",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "تازه، شسته و ریز خردشده"
+    },
+    {
+     "id": "ing.red_bean",
+     "q": 100,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.dried_lime",
+     "q": 4,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 8,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 2,
+     "unit": "tbsp",
+     "optional": true,
+     "note": "برای ترش‌تر شدن"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "لوبیا را از شب قبل در آب سرد خیس کنید و چند بار آبش را عوض کنید."
+    },
+    {
+     "text": "سبزی را در نصف روغن روی حرارت ملایم تفت دهید و مدام هم بزنید تا تیره و معطر شود ولی نسوزد.",
+     "timerMinutes": 20
+    },
+    {
+     "text": "پیاز را خرد کنید و در بقیه روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید تا رنگ گوشت عوض شود.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "لوبیای آبکش‌شده و حدود پنج پیمانه آب جوش را اضافه کنید. بگذارید چند دقیقه خوب بجوشد، بعد حرارت را کم کنید. در قابلمه را بگذارید و با حرارت ملایم بپزید تا گوشت و لوبیا کاملاً بپزند.",
+     "timerMinutes": 90
+    },
+    {
+     "text": "سبزی سرخ‌شده را اضافه کنید. لیمو عمانی را بشویید، با چنگال سوراخ کنید و در خورش بیندازید."
+    },
+    {
+     "text": "نمک و فلفل بزنید و بگذارید خورش با حرارت ملایم جا بیفتد و روغن بیندازد. اگر ترشی بیشتری دوست دارید، آخر کار آب لیمو اضافه کنید.",
+     "timerMinutes": 60
+    }
+   ],
+   "tips": "لوبیا باید کاملاً نرم شود؛ لوبیای نیم‌پز در خورش دیگر نرم نمی‌شود. لیمو عمانی را زیاد فشار ندهید تا خورش تلخ نشود.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.fesenjan",
+   "nameFa": "فسنجان",
+   "summary": "خورش ترش و شیرین گردو و رب انار با مرغ.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 120,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.chicken",
+     "q": 800,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "تکه‌شده، بدون پوست"
+    },
+    {
+     "id": "ing.walnut",
+     "q": 250,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "ریز آسیاب‌شده"
+    },
+    {
+     "id": "ing.pomegranate_paste",
+     "q": 150,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 3,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.sugar",
+     "q": 20,
+     "unit": "g",
+     "optional": true,
+     "note": "بسته به ترشی رب"
+    },
+    {
+     "id": "ing.cinnamon",
+     "optional": true,
+     "note": "یک چهارم قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "گردوی آسیاب‌شده را در قابلمه بدون روغن روی حرارت ملایم تفت دهید تا کمی رنگ بگیرد و بوی خامی‌اش برود.",
+     "timerMinutes": 5
+    },
+    {
+     "text": "چهار پیمانه آب سرد را کم‌کم اضافه کنید و هم بزنید تا گلوله نشود. با حرارت ملایم بپزید و هر چند دقیقه هم بزنید تا گردو روغن بیندازد و رنگش تیره شود.",
+     "timerMinutes": 60
+    },
+    {
+     "text": "در این فاصله پیاز را خرد کنید و در روغن طلایی کنید. زردچوبه و مرغ را اضافه کنید و هر طرف را تفت دهید تا رنگ بگیرد.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب انار را در کمی آب حل کنید و به گردو اضافه کنید. نمک، فلفل و اگر دوست دارید دارچین بزنید."
+    },
+    {
+     "text": "مرغ را به خورش اضافه کنید و در قابلمه را نیمه‌باز بگذارید تا با حرارت ملایم بپزد. مرغ باید کاملاً بپزد و هیچ قسمتش صورتی نماند.",
+     "timerMinutes": 50
+    },
+    {
+     "text": "خورش را بچشید و اگر خیلی ترش است، شکر اضافه کنید. چند دقیقه دیگر بگذارید جا بیفتد تا غلیظ و براق شود.",
+     "timerMinutes": 10
+    }
+   ],
+   "tips": "هر رب انار ترشی متفاوتی دارد؛ شکر را آخر کار و کم‌کم اضافه کنید. اگر خورش زیادی غلیظ شد، کمی آب جوش بریزید.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_bademjan",
+   "nameFa": "خورش بادمجان",
+   "summary": "خورش گوشت با بادمجان سرخ‌شده، گوجه‌فرنگی و آبغوره.",
+   "servings": 4,
+   "prepMinutes": 25,
+   "cookMinutes": 35,
+   "passiveMinutes": 100,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.eggplant",
+     "q": 5,
+     "unit": "pc",
+     "role": "MAIN",
+     "note": "قلمی، پوست‌گرفته"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato",
+     "q": 3,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.verjuice",
+     "q": 4,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 10,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR",
+     "note": "برای سرخ کردن"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "بادمجان‌ها را پوست بگیرید، از طول دو یا چهار تکه کنید، نمک بپاشید و بگذارید آب تلخشان برود. بعد بشویید و خشک کنید.",
+     "timerMinutes": 20
+    },
+    {
+     "text": "پیاز را خلالی خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید تا رنگش عوض شود.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و کمی تفت دهید. سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 75
+    },
+    {
+     "text": "بادمجان‌ها را در بقیه روغن سرخ کنید تا هر طرف طلایی شود، بعد روی دستمال کاغذی بگذارید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "گوجه‌فرنگی‌ها را حلقه کنید. بادمجان و گوجه را روی خورش بچینید، آبغوره، نمک و فلفل را اضافه کنید و هم نزنید تا بادمجان له نشود."
+    },
+    {
+     "text": "در قابلمه را بگذارید و با حرارت ملایم بپزید تا خورش جا بیفتد.",
+     "timerMinutes": 25
+    }
+   ],
+   "tips": "اگر بادمجان را قبل از سرخ کردن خوب خشک کنید، روغن کمتری می‌کشد.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_karafs",
+   "nameFa": "خورش کرفس",
+   "summary": "خورش گوشت با ساقه کرفس و سبزی معطر جعفری و نعناع.",
+   "servings": 4,
+   "prepMinutes": 25,
+   "cookMinutes": 30,
+   "passiveMinutes": 100,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.celery",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "ساقه، تکه‌های دو سه سانتی"
+    },
+    {
+     "id": "ing.parsley",
+     "q": 150,
+     "unit": "g",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.mint_fresh",
+     "q": 50,
+     "unit": "g",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 8,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 70
+    },
+    {
+     "text": "کرفس را در کمی روغن تفت دهید تا کمی نرم و معطر شود.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "جعفری و نعناع را در بقیه روغن تفت دهید تا عطرشان بلند شود ولی سیاه نشوند.",
+     "timerMinutes": 8
+    },
+    {
+     "text": "کرفس و سبزی را به خورش اضافه کنید. آب لیمو، نمک و فلفل بزنید و با حرارت ملایم بپزید تا کرفس نرم شود و خورش جا بیفتد.",
+     "timerMinutes": 30
+    }
+   ],
+   "tips": "رشته‌های سفت پشت ساقه‌های درشت کرفس را با چاقو بگیرید تا خورش نخ‌نخ نشود.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_alu_esfenaj",
+   "nameFa": "خورش آلو اسفناج",
+   "summary": "خورش ملس گوشت با اسفناج تفت‌داده و آلو بخارا.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 100,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.spinach",
+     "q": 700,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "شسته و درشت خردشده"
+    },
+    {
+     "id": "ing.prune",
+     "q": 150,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.verjuice",
+     "q": 2,
+     "unit": "tbsp",
+     "optional": true,
+     "note": "اگر آلو شیرین است"
+    },
+    {
+     "id": "ing.sugar",
+     "q": 10,
+     "unit": "g",
+     "optional": true
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 70
+    },
+    {
+     "text": "اسفناج را در بقیه روغن تفت دهید تا آبش کشیده شود و کم شود.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "اسفناج و آلو را به خورش اضافه کنید. نمک و فلفل بزنید و بچشید؛ اگر ترشی بیشتر یا کمتر لازم است، آبغوره یا شکر اضافه کنید."
+    },
+    {
+     "text": "با حرارت ملایم بپزید تا آلو نرم شود و خورش جا بیفتد.",
+     "timerMinutes": 30
+    }
+   ],
+   "tips": "آلو بخارای ترش به این خورش بهتر می‌خورد؛ اگر آلوی شما شیرین است، کمی آبغوره کمک می‌کند.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_bamieh",
+   "nameFa": "خورش بامیه",
+   "summary": "خورش گوجه‌ای گوشت و بامیه با سیر و آب لیمو.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 90,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.okra",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "کوچک و تازه"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.garlic",
+     "q": 4,
+     "unit": "pc",
+     "note": "حبه"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. سیر رنده‌شده، زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و تفت دهید. سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 60
+    },
+    {
+     "text": "بامیه‌ها را بشویید و خوب خشک کنید. فقط کلاهک سرشان را کمی بگیرید که باز نشوند، بعد در بقیه روغن چند دقیقه تفت دهید.",
+     "timerMinutes": 8
+    },
+    {
+     "text": "بامیه را به خورش اضافه کنید، آب لیمو، نمک و فلفل بزنید و با حرارت ملایم بپزید تا بامیه نرم شود. زیاد هم نزنید.",
+     "timerMinutes": 30
+    }
+   ],
+   "tips": "بامیه را خشک تفت دهید و آب لیمو را همراهش بریزید تا خورش لعاب کمتری بگیرد.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_beh",
+   "nameFa": "خورش به",
+   "summary": "خورش ملس پاییزی با گوشت، به و لپه.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 110,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.quince",
+     "q": 2,
+     "unit": "pc",
+     "role": "MAIN",
+     "note": "درشت"
+    },
+    {
+     "id": "ing.split_pea",
+     "q": 75,
+     "unit": "g"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.sugar",
+     "q": 30,
+     "unit": "g"
+    },
+    {
+     "id": "ing.verjuice",
+     "q": 4,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.saffron",
+     "optional": true,
+     "scaling": "FIXED",
+     "note": "کمی دم‌کرده"
+    },
+    {
+     "id": "ing.cinnamon",
+     "optional": true,
+     "note": "یک چهارم قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت نیم‌پز شود. بعد لپه را اضافه کنید و بپزید تا گوشت کاملاً بپزد و لپه نرم شود ولی له نشود.",
+     "timerMinutes": 70
+    },
+    {
+     "text": "به را بشویید، وسط و هسته‌هایش را دربیاورید و قاچ کنید. قاچ‌ها را در بقیه روغن تفت دهید تا دو طرفشان کمی طلایی شود.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "به را به خورش اضافه کنید. شکر، آبغوره، نمک، فلفل و دارچین را بزنید."
+    },
+    {
+     "text": "با حرارت ملایم بپزید تا به نرم شود ولی له نشود. اگر زعفران دارید، چند دقیقه آخر اضافه کنید.",
+     "timerMinutes": 40
+    }
+   ],
+   "tips": "به را بعد از قاچ کردن زود تفت دهید تا سیاه نشود. نسبت شکر و آبغوره را به ذائقه خودتان تنظیم کنید.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_kadu_sabz",
+   "nameFa": "خورش کدو سبز",
+   "summary": "خورش گوجه‌ای گوشت با کدو سبز تفت‌داده.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 90,
+   "difficulty": "EASY",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.zucchini",
+     "q": 5,
+     "unit": "pc",
+     "role": "MAIN",
+     "note": "کوچک یا متوسط"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 8,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و تفت دهید. سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 70
+    },
+    {
+     "text": "کدوها را پوست بگیرید و از طول دو تکه کنید. در بقیه روغن سرخ کنید تا دو طرفشان طلایی شود.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "گوجه‌فرنگی را پوست بگیرید و خرد کنید. گوجه، کدو، آب لیمو، نمک و فلفل را به خورش اضافه کنید."
+    },
+    {
+     "text": "در قابلمه را بگذارید و با حرارت ملایم بپزید تا کدو نرم شود و خورش جا بیفتد. هم نزنید تا کدو له نشود.",
+     "timerMinutes": 20
+    }
+   ],
+   "tips": "کدوی کوچک و سفت را انتخاب کنید؛ کدوی درشت تخمه زیاد دارد و زود آب می‌اندازد.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_havij_alu",
+   "nameFa": "خورش هویج و آلو",
+   "summary": "خورش شیرین و ملس گوشت با هویج خلالی و آلو بخارا.",
+   "servings": 4,
+   "prepMinutes": 25,
+   "cookMinutes": 30,
+   "passiveMinutes": 100,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.carrot",
+     "q": 6,
+     "unit": "pc",
+     "role": "MAIN",
+     "note": "خلالی"
+    },
+    {
+     "id": "ing.prune",
+     "q": 100,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.sugar",
+     "q": 30,
+     "unit": "g"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 8,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.saffron",
+     "optional": true,
+     "scaling": "FIXED",
+     "note": "کمی دم‌کرده"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 70
+    },
+    {
+     "text": "هویج خلالی را در بقیه روغن تفت دهید تا کمی نرم شود. شکر را رویش بپاشید و یکی دو دقیقه دیگر تفت دهید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "هویج، آلو، آب لیمو، نمک و فلفل را به خورش اضافه کنید."
+    },
+    {
+     "text": "با حرارت ملایم بپزید تا هویج و آلو نرم شوند و خورش جا بیفتد. اگر زعفران دارید، آخر کار اضافه کنید.",
+     "timerMinutes": 30
+    }
+   ],
+   "tips": "هویج را با شکر زیاد تفت ندهید چون زود می‌سوزد و تلخ می‌شود.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_rivas",
+   "nameFa": "خورش ریواس",
+   "summary": "خورش ترش بهاری با گوشت، ریواس و سبزی تفت‌داده.",
+   "servings": 4,
+   "prepMinutes": 25,
+   "cookMinutes": 25,
+   "passiveMinutes": 110,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.rhubarb",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "ساقه، تکه‌های سه سانتی"
+    },
+    {
+     "id": "ing.parsley",
+     "q": 150,
+     "unit": "g",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.mint_fresh",
+     "q": 50,
+     "unit": "g",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.sugar",
+     "q": 15,
+     "unit": "g",
+     "optional": true,
+     "note": "اگر ریواس خیلی ترش است"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 80
+    },
+    {
+     "text": "جعفری و نعناع را در بقیه روغن تفت دهید تا معطر شوند و به خورش اضافه کنید. نمک و فلفل بزنید و بگذارید با حرارت ملایم بپزد تا سبزی جا بیفتد.",
+     "timerMinutes": 25
+    },
+    {
+     "text": "رشته‌های روی ساقه ریواس را بگیرید و برگش را دور بریزید، چون خوردنی نیست. ساقه‌ها را تکه کنید و آخر کار روی خورش بریزید."
+    },
+    {
+     "text": "با حرارت ملایم بپزید تا ریواس نرم شود ولی شکلش را حفظ کند. هم نزنید و بیشتر از این نپزید چون زود له می‌شود.",
+     "timerMinutes": 10
+    }
+   ],
+   "tips": "ریواس خیلی زود می‌پزد؛ آن را فقط وقتی اضافه کنید که بقیه خورش کاملاً آماده است.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_gharch",
+   "nameFa": "خورش قارچ",
+   "summary": "خورش گوجه‌ای بی‌گوشت با قارچ، سیب‌زمینی و سیر.",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 35,
+   "difficulty": "EASY",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "ing.mushroom",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "ورقه‌شده"
+    },
+    {
+     "id": "ing.potato",
+     "q": 2,
+     "unit": "pc",
+     "note": "مکعبی"
+    },
+    {
+     "id": "ing.onion",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.garlic",
+     "q": 3,
+     "unit": "pc",
+     "note": "حبه"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 5,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در روغن طلایی کنید. سیر رنده‌شده و زردچوبه را اضافه کنید و کمی تفت دهید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "قارچ را اضافه کنید و با حرارت زیاد تفت دهید تا آبش کشیده شود.",
+     "timerMinutes": 8
+    },
+    {
+     "text": "رب را اضافه کنید و یکی دو دقیقه تفت دهید. سیب‌زمینی و دو پیمانه آب جوش را بریزید."
+    },
+    {
+     "text": "نمک، فلفل و آب لیمو را بزنید و با حرارت ملایم بپزید تا سیب‌زمینی نرم شود و خورش غلیظ شود.",
+     "timerMinutes": 20
+    }
+   ],
+   "tips": "اگر خورش غلیظ‌تر می‌خواهید، چند تکه سیب‌زمینی را آخر کار با پشت قاشق له کنید.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_loobia_sabz",
+   "nameFa": "خورش لوبیا سبز",
+   "summary": "خورش گوجه‌ای گوشت و لوبیا سبز تفت‌داده.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 90,
+   "difficulty": "EASY",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، تکه‌های کوچک"
+    },
+    {
+     "id": "ing.green_beans",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "تکه‌های دو سانتی"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 7,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.cinnamon",
+     "optional": true,
+     "note": "یک چهارم قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و تفت دهید. سه پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد و نرم شود.",
+     "timerMinutes": 60
+    },
+    {
+     "text": "لوبیا سبز را در بقیه روغن تفت دهید تا رنگش کمی تیره شود.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "گوجه‌فرنگی را پوست بگیرید و خرد کنید. لوبیا و گوجه را به خورش اضافه کنید و نمک، فلفل و دارچین بزنید."
+    },
+    {
+     "text": "با حرارت ملایم بپزید تا لوبیا نرم شود و خورش جا بیفتد.",
+     "timerMinutes": 30
+    }
+   ],
+   "tips": "لوبیا سبز تازه و ترد را انتخاب کنید و اگر نخ دارد، نخش را بگیرید.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.gheymeh_bademjan",
+   "nameFa": "قیمه بادمجان",
+   "summary": "قیمه گوشت و لپه با بادمجان سرخ‌شده و گوجه‌فرنگی.",
+   "servings": 4,
+   "prepMinutes": 25,
+   "cookMinutes": 40,
+   "passiveMinutes": 120,
+   "difficulty": "HARD",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.stew_meat",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "خورشتی، ریز خردشده"
+    },
+    {
+     "id": "ing.split_pea",
+     "q": 120,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.eggplant",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN",
+     "note": "قلمی"
+    },
+    {
+     "id": "ing.onion",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.dried_lime",
+     "q": 3,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 10,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR",
+     "note": "برای سرخ کردن"
+    },
+    {
+     "id": "ing.cinnamon",
+     "optional": true,
+     "note": "یک چهارم قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "بادمجان‌ها را پوست بگیرید، از طول دو تکه کنید و نمک بپاشید تا آب تلخشان برود. بعد بشویید و خشک کنید.",
+     "timerMinutes": 20
+    },
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه و گوشت را اضافه کنید و تفت دهید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و تفت دهید. چهار پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا گوشت کاملاً بپزد.",
+     "timerMinutes": 60
+    },
+    {
+     "text": "لپه را جدا در آب بپزید تا نیم‌پز شود و آبکش کنید.",
+     "timerMinutes": 20
+    },
+    {
+     "text": "بادمجان‌ها را در بقیه روغن سرخ کنید تا طلایی شوند و روی دستمال کاغذی بگذارید.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "لپه و لیمو عمانی سوراخ‌شده را به خورش اضافه کنید و نمک، فلفل و دارچین بزنید."
+    },
+    {
+     "text": "بادمجان و گوجه‌فرنگی حلقه‌شده را روی خورش بچینید. در قابلمه را بگذارید و با حرارت ملایم بپزید تا خورش جا بیفتد.",
+     "timerMinutes": 45
+    }
+   ],
+   "tips": "لپه را جدا نیم‌پز کنید تا در خورش شکلش بماند. بادمجان را آخر بچینید و هم نزنید.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.ghormeh_sabzi_giahi",
+   "nameFa": "قورمه‌سبزی گیاهی با لوبیا قرمز",
+   "summary": "قورمه‌سبزی بی‌گوشت با لوبیا قرمز بیشتر و سیب‌زمینی.",
+   "servings": 4,
+   "prepMinutes": 30,
+   "cookMinutes": 30,
+   "passiveMinutes": 105,
+   "advancePrepMinutes": 480,
+   "difficulty": "MEDIUM",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "ing.ghormeh_herbs",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "تازه، شسته و ریز خردشده"
+    },
+    {
+     "id": "ing.red_bean",
+     "q": 200,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.potato",
+     "q": 2,
+     "unit": "pc",
+     "note": "مکعبی"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.dried_lime",
+     "q": 4,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 8,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 2,
+     "unit": "tbsp",
+     "optional": true
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "لوبیا را از شب قبل در آب سرد خیس کنید و چند بار آبش را عوض کنید."
+    },
+    {
+     "text": "لوبیای آبکش‌شده را با چهار پیمانه آب بار بگذارید. بگذارید چند دقیقه خوب بجوشد، بعد حرارت را کم کنید و بپزید تا کاملاً نرم شود. کف رویش را بگیرید.",
+     "timerMinutes": 60
+    },
+    {
+     "text": "سبزی را در نصف روغن روی حرارت ملایم تفت دهید تا تیره و معطر شود.",
+     "timerMinutes": 20
+    },
+    {
+     "text": "پیاز را خرد کنید و در بقیه روغن طلایی کنید و زردچوبه را اضافه کنید. پیاز و سبزی را به لوبیا اضافه کنید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "سیب‌زمینی و لیمو عمانی سوراخ‌شده را اضافه کنید. نمک و فلفل بزنید و با حرارت ملایم بپزید تا سیب‌زمینی نرم شود و خورش جا بیفتد.",
+     "timerMinutes": 45
+    }
+   ],
+   "tips": "چون گوشت ندارد، سبزی را خوب سرخ کنید تا خورش عطر و رنگ کافی بگیرد.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_gol_kalam",
+   "nameFa": "خورش گل‌کلم",
+   "summary": "خورش گوجه‌ای مرغ با گل‌کلم سرخ‌شده.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 40,
+   "difficulty": "EASY",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.chicken",
+     "q": 700,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "تکه‌شده، بدون پوست"
+    },
+    {
+     "id": "ing.cauliflower",
+     "q": 600,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "گل‌های کوچک"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.lemon_juice",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 8,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "گل‌کلم را گل‌گل کنید و بشویید. در آب جوش نمک‌دار سه دقیقه بجوشانید و آبکش کنید.",
+     "timerMinutes": 3
+    },
+    {
+     "text": "گل‌کلم را در بیشتر روغن سرخ کنید تا طلایی شود و کنار بگذارید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "پیاز را خرد کنید و در بقیه روغن طلایی کنید. زردچوبه و مرغ را اضافه کنید و تفت دهید تا رنگ بگیرد.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و تفت دهید. دو پیمانه آب جوش بریزید و با حرارت ملایم بپزید تا مرغ کاملاً بپزد.",
+     "timerMinutes": 30
+    },
+    {
+     "text": "گل‌کلم، آب لیمو، نمک و فلفل را اضافه کنید و بگذارید خورش جا بیفتد.",
+     "timerMinutes": 10
+    }
+   ],
+   "tips": "گل‌کلم را آخر اضافه کنید که له نشود.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_morgh_alu",
+   "nameFa": "خورش مرغ و آلو",
+   "summary": "خورش ملس مرغ با آلو بخارا و رب گوجه‌فرنگی.",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 25,
+   "passiveMinutes": 45,
+   "difficulty": "EASY",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "grp.chicken",
+     "q": 800,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "تکه‌شده، بدون پوست"
+    },
+    {
+     "id": "ing.prune",
+     "q": 150,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 2,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 5,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.saffron",
+     "optional": true,
+     "scaling": "FIXED",
+     "note": "کمی دم‌کرده"
+    },
+    {
+     "id": "ing.sugar",
+     "q": 10,
+     "unit": "g",
+     "optional": true
+    },
+    {
+     "id": "ing.potato",
+     "q": 3,
+     "unit": "pc",
+     "optional": true,
+     "note": "خلالی، برای سرو؛ با روغن سرخ کردن جدا"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خلالی خرد کنید و در روغن طلایی کنید. زردچوبه و مرغ را اضافه کنید و هر طرف را تفت دهید تا رنگ بگیرد.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "رب را اضافه کنید و کمی تفت دهید. دو پیمانه آب جوش بریزید."
+    },
+    {
+     "text": "آلو را بشویید و اضافه کنید. نمک و فلفل بزنید و با حرارت ملایم بپزید تا مرغ کاملاً بپزد و آلو نرم شود.",
+     "timerMinutes": 40
+    },
+    {
+     "text": "اگر سیب‌زمینی دارید، در این فاصله خلالی خرد کنید و جدا در روغن سرخ کنید تا طلایی و ترد شود.",
+     "timerMinutes": 15
+    },
+    {
+     "text": "زعفران را اضافه کنید و بچشید؛ اگر خورش ترش است، کمی شکر بزنید. موقع سرو سیب‌زمینی را روی خورش بریزید.",
+     "timerMinutes": 5
+    }
+   ],
+   "tips": "اگر آلو شیرین است، چند قطره آب لیمو طعم را متعادل می‌کند.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.khoresh_lapeh_kadu",
+   "nameFa": "خورش لپه و کدو",
+   "summary": "خورش بی‌گوشت لپه و کدو سبز با لیمو عمانی.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "passiveMinutes": 50,
+   "difficulty": "EASY",
+   "dishType": "خورش",
+   "ingredients": [
+    {
+     "id": "ing.split_pea",
+     "q": 150,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.zucchini",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN",
+     "note": "مکعبی درشت"
+    },
+    {
+     "id": "ing.onion",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.tomato_paste",
+     "q": 3,
+     "unit": "tbsp"
+    },
+    {
+     "id": "ing.dried_lime",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را خرد کنید و در کمی روغن طلایی کنید. زردچوبه را اضافه کنید و تفت دهید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "لپه و سه پیمانه آب جوش را اضافه کنید و با حرارت ملایم بپزید تا لپه نیم‌پز شود.",
+     "timerMinutes": 30
+    },
+    {
+     "text": "کدوها را در بقیه روغن تفت دهید تا کمی طلایی شوند.",
+     "timerMinutes": 8
+    },
+    {
+     "text": "کدو، رب و لیمو عمانی سوراخ‌شده را به خورش اضافه کنید. نمک و فلفل بزنید و با حرارت ملایم بپزید تا لپه کاملاً نرم شود و خورش جا بیفتد.",
+     "timerMinutes": 20
+    }
+   ],
+   "tips": "اگر لپه را یکی دو ساعت قبل خیس کنید، زودتر می‌پزد.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.kuku_bademjan",
+   "nameFa": "کوکو بادمجان",
+   "summary": "کوکوی تابه‌ای با بادمجان کبابی، سیر و تخم‌مرغ.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 30,
+   "difficulty": "MEDIUM",
+   "dishType": "کوکو",
+   "ingredients": [
+    {
+     "id": "ing.eggplant",
+     "q": 3,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.egg",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc",
+     "note": "رنده‌شده"
+    },
+    {
+     "id": "ing.garlic",
+     "q": 3,
+     "unit": "pc",
+     "note": "حبه، رنده‌شده"
+    },
+    {
+     "id": "ing.flour",
+     "q": 20,
+     "unit": "g"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.walnut",
+     "q": 30,
+     "unit": "g",
+     "optional": true,
+     "note": "خردشده"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "بادمجان‌ها را چند جا با چاقو سوراخ کنید و روی شعله یا در فر کباب کنید تا کاملاً نرم شوند. پوستشان را بگیرید و ریز خرد کنید.",
+     "timerMinutes": 20
+    },
+    {
+     "text": "پیاز رنده‌شده را آب بگیرید. تخم‌مرغ‌ها را با آرد، زردچوبه، نمک و فلفل بزنید."
+    },
+    {
+     "text": "بادمجان، پیاز، سیر و گردو را به تخم‌مرغ اضافه کنید و هم بزنید تا یکدست شود."
+    },
+    {
+     "text": "روغن را در تابه داغ کنید، مایه را بریزید و پهن کنید. در تابه را بگذارید و با حرارت ملایم بپزید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "کوکو را برش بزنید، برگردانید و طرف دیگر را هم سرخ کنید تا مغز کوکو کاملاً ببندد.",
+     "timerMinutes": 8
+    }
+   ],
+   "tips": "آب بادمجان کبابی را کمی بگیرید تا کوکو شل نشود.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.kuku_kadu",
+   "nameFa": "کوکو کدو سبز",
+   "summary": "کوکوی سریع با کدو سبز رنده‌شده و شوید.",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 20,
+   "difficulty": "EASY",
+   "dishType": "کوکو",
+   "ingredients": [
+    {
+     "id": "ing.zucchini",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.egg",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc",
+     "note": "کوچک، رنده‌شده"
+    },
+    {
+     "id": "ing.dill",
+     "q": 20,
+     "unit": "g",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.flour",
+     "q": 20,
+     "unit": "g"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "کدوها را رنده کنید، کمی نمک بزنید و بعد از چند دقیقه آبشان را با دست خوب بگیرید. پیاز را هم رنده کنید و آبش را بگیرید.",
+     "timerMinutes": 5
+    },
+    {
+     "text": "تخم‌مرغ‌ها را با آرد، زردچوبه، نمک و فلفل بزنید. کدو، پیاز آب‌گرفته و شوید را اضافه کنید و هم بزنید."
+    },
+    {
+     "text": "روغن را در تابه داغ کنید و مایه را با قاشق به شکل کوکوهای کوچک بریزید."
+    },
+    {
+     "text": "هر طرف را حدود چهار دقیقه با حرارت متوسط سرخ کنید تا طلایی شود و مغزش کاملاً ببندد.",
+     "timerMinutes": 4
+    }
+   ],
+   "tips": "اگر شوید تازه ندارید، یک قاشق شوید خشک یا نعناع خشک هم خوب است.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.kuku_loobia_sabz",
+   "nameFa": "کوکو لوبیا سبز",
+   "summary": "کوکوی لوبیا سبز و هویج با تخم‌مرغ.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 25,
+   "difficulty": "EASY",
+   "dishType": "کوکو",
+   "ingredients": [
+    {
+     "id": "ing.green_beans",
+     "q": 300,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.egg",
+     "q": 5,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.carrot",
+     "q": 1,
+     "unit": "pc",
+     "note": "رنده‌شده"
+    },
+    {
+     "id": "ing.flour",
+     "q": 20,
+     "unit": "g"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "لوبیا سبز را در آب نمک‌دار بپزید تا نرم شود و آبکش کنید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "پیاز را در کمی روغن تفت دهید تا کمی طلایی شود. هویج را اضافه کنید و دو سه دقیقه تفت دهید.",
+     "timerMinutes": 8
+    },
+    {
+     "text": "تخم‌مرغ‌ها را با آرد، زردچوبه، نمک و فلفل بزنید. لوبیا، پیاز و هویج را اضافه کنید و هم بزنید."
+    },
+    {
+     "text": "بقیه روغن را در تابه داغ کنید، مایه را بریزید و با در بسته و حرارت ملایم بپزید.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "کوکو را برش بزنید و برگردانید و بپزید تا طرف دیگر هم طلایی شود و مغز کوکو کاملاً ببندد.",
+     "timerMinutes": 7
+    }
+   ],
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.kuku_gol_kalam",
+   "nameFa": "کوکو گل‌کلم",
+   "summary": "کوکوی تابه‌ای با گل‌کلم پخته و له‌شده.",
+   "servings": 4,
+   "prepMinutes": 15,
+   "cookMinutes": 25,
+   "difficulty": "EASY",
+   "dishType": "کوکو",
+   "ingredients": [
+    {
+     "id": "ing.cauliflower",
+     "q": 500,
+     "unit": "g",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.egg",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc",
+     "note": "رنده‌شده"
+    },
+    {
+     "id": "ing.flour",
+     "q": 30,
+     "unit": "g"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.parsley",
+     "q": 20,
+     "unit": "g",
+     "optional": true,
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "گل‌کلم را گل‌گل کنید و در آب نمک‌دار بپزید تا نرم شود. آبکش کنید و بگذارید آبش برود.",
+     "timerMinutes": 10
+    },
+    {
+     "text": "گل‌کلم را با چنگال له کنید. پیاز رنده‌شده را آب بگیرید و اضافه کنید."
+    },
+    {
+     "text": "تخم‌مرغ‌ها را با آرد، زردچوبه، نمک و فلفل بزنید، به گل‌کلم اضافه کنید و هم بزنید. اگر جعفری دارید، اضافه کنید."
+    },
+    {
+     "text": "روغن را در تابه داغ کنید و مایه را به شکل کوکوهای کوچک بریزید. هر طرف را سرخ کنید تا طلایی شود و مغزش کاملاً ببندد.",
+     "timerMinutes": 10
+    }
+   ],
+   "tips": "گل‌کلم باید خوب آبش رفته باشد وگرنه کوکو در تابه پخش می‌شود.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.kuku_morgh",
+   "nameFa": "کوکو مرغ",
+   "summary": "کوکوی تابه‌ای با مرغ ریش‌ریش‌شده و سیب‌زمینی.",
+   "servings": 4,
+   "prepMinutes": 20,
+   "cookMinutes": 45,
+   "difficulty": "MEDIUM",
+   "dishType": "کوکو",
+   "ingredients": [
+    {
+     "id": "grp.chicken",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "بی‌استخوان، پخته و ریش‌ریش‌شده"
+    },
+    {
+     "id": "ing.egg",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.potato",
+     "q": 1,
+     "unit": "pc",
+     "note": "درشت"
+    },
+    {
+     "id": "ing.onion",
+     "q": 2,
+     "unit": "pc"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 6,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.saffron",
+     "optional": true,
+     "scaling": "FIXED",
+     "note": "کمی دم‌کرده"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "مرغ را با یک پیاز و کمی نمک و زردچوبه در آب بپزید تا کاملاً بپزد. سیب‌زمینی را هم جدا آب‌پز کنید.",
+     "timerMinutes": 30
+    },
+    {
+     "text": "مرغ را ریش‌ریش کنید و سیب‌زمینی را پوست بگیرید و رنده کنید."
+    },
+    {
+     "text": "پیاز دوم را رنده کنید و آبش را بگیرید. تخم‌مرغ‌ها را با نمک، فلفل و زعفران بزنید."
+    },
+    {
+     "text": "مرغ، سیب‌زمینی و پیاز را به تخم‌مرغ اضافه کنید و هم بزنید تا یکدست شود."
+    },
+    {
+     "text": "روغن را در تابه داغ کنید و مایه را به شکل کوکوهای کوچک بریزید. هر طرف را سرخ کنید تا طلایی شود و مغزش کاملاً ببندد.",
+     "timerMinutes": 10
+    }
+   ],
+   "tips": "با مرغ پخته‌ای که از قبل دارید هم می‌شود درست کرد؛ فقط مطمئن شوید مرغ کاملاً پخته باشد.",
+   "reviewLevel": "DRAFT"
+  },
+  {
+   "id": "rec.kuku_gharch",
+   "nameFa": "کوکو قارچ",
+   "summary": "کوکوی سریع قارچ تفت‌داده و جعفری.",
+   "servings": 4,
+   "prepMinutes": 10,
+   "cookMinutes": 20,
+   "difficulty": "EASY",
+   "dishType": "کوکو",
+   "ingredients": [
+    {
+     "id": "ing.mushroom",
+     "q": 400,
+     "unit": "g",
+     "role": "MAIN",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.egg",
+     "q": 4,
+     "unit": "pc",
+     "role": "MAIN"
+    },
+    {
+     "id": "ing.onion",
+     "q": 1,
+     "unit": "pc",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.parsley",
+     "q": 30,
+     "unit": "g",
+     "note": "ریز خردشده"
+    },
+    {
+     "id": "ing.flour",
+     "q": 15,
+     "unit": "g"
+    },
+    {
+     "id": "ing.vegetable_oil",
+     "q": 5,
+     "unit": "tbsp",
+     "scaling": "SUBLINEAR"
+    },
+    {
+     "id": "ing.turmeric",
+     "note": "نصف قاشق چای‌خوری"
+    },
+    {
+     "id": "ing.salt",
+     "note": "به میزان لازم"
+    },
+    {
+     "id": "ing.black_pepper",
+     "note": "به میزان لازم"
+    }
+   ],
+   "steps": [
+    {
+     "text": "پیاز را در کمی روغن تفت دهید تا نرم شود. قارچ را اضافه کنید و با حرارت زیاد تفت دهید تا آبش کاملاً کشیده شود.",
+     "timerMinutes": 8
+    },
+    {
+     "text": "بگذارید قارچ کمی خنک شود. تخم‌مرغ‌ها را با آرد، زردچوبه، نمک و فلفل بزنید و قارچ و جعفری را اضافه کنید."
+    },
+    {
+     "text": "بقیه روغن را در تابه داغ کنید، مایه را بریزید و پهن کنید. در تابه را بگذارید و با حرارت ملایم بپزید.",
+     "timerMinutes": 7
+    },
+    {
+     "text": "کوکو را برش بزنید، برگردانید و بپزید تا طرف دیگر طلایی شود و مغز کوکو کاملاً ببندد.",
+     "timerMinutes": 5
+    }
+   ],
+   "tips": "قارچ اگر آب داشته باشد کوکو را شل می‌کند؛ آن‌قدر تفت دهید که خشک شود.",
+   "reviewLevel": "DRAFT"
+  }
+ ]
+}

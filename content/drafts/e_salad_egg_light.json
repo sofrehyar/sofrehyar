@@ -1,0 +1,2248 @@
+{
+  "recipes": [
+    {
+      "id": "rec.salad_shirazi",
+      "nameFa": "سالاد شیرازی",
+      "summary": "خیار، گوجه‌فرنگی و پیاز ریزخردشده با آب‌لیمو و نعناع خشک.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.cucumber",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "سفت و رسیده"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "note": "کوچک"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 4,
+          "unit": "tbsp",
+          "note": "یا آبغوره"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "۱ قاشق غذاخوری"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 1,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "خیار، گوجه‌فرنگی و پیاز را بشویید و به شکل مکعب‌های خیلی ریز خرد کنید. تخمه و آب اضافهٔ گوجه را جدا کنید تا سالاد آبکی نشود."
+        },
+        {
+          "text": "همه را در کاسه بریزید و نعناع خشک را کف دست بمالید."
+        },
+        {
+          "text": "آب‌لیمو، نعناع و اگر دوست دارید روغن زیتون را اضافه کنید و هم بزنید."
+        },
+        {
+          "text": "سالاد را چند دقیقه در یخچال بگذارید تا طعم‌ها به هم برسند. درست قبل از سرو نمک و فلفل بزنید و همراه پلو یا کباب سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.salad_olivieh",
+      "nameFa": "سالاد الویه",
+      "summary": "سیب‌زمینی، مرغ، تخم‌مرغ و خیارشور ریزشده با سس مایونز.",
+      "servings": 6,
+      "prepMinutes": 30,
+      "cookMinutes": 40,
+      "passiveMinutes": 60,
+      "difficulty": "MEDIUM",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.chicken_breast",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.pickles",
+          "q": 150,
+          "unit": "g"
+        },
+        {
+          "id": "ing.peas",
+          "q": 150,
+          "unit": "g",
+          "note": "یخ‌زده یا کنسروی"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 2,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.mayonnaise",
+          "q": 300,
+          "unit": "g",
+          "note": "سس آماده"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 2,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "note": "برای آب‌پز کردن مرغ"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سینهٔ مرغ را با پیاز، کمی نمک و آب در قابلمه بگذارید و با حرارت ملایم بپزید تا کاملاً بپزد و وسطش هیچ قسمت صورتی نماند. بیرون بیاورید و بگذارید سرد شود.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "هم‌زمان سیب‌زمینی‌ها و هویج را با پوست در آب نمک بجوشانید تا چاقو راحت در آن‌ها فرو برود. آبکش کنید و سرد کنید.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "تخم‌مرغ‌ها را در آب جوش بگذارید تا کاملاً سفت شوند، بعد در آب سرد بریزید و پوست بگیرید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "نخود فرنگی را ۵ دقیقه در آب جوش بپزید و آبکش کنید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "مرغ را ریش‌ریش کنید یا ریز خرد کنید. سیب‌زمینی و هویج را پوست بگیرید و رنده یا مکعبی خرد کنید. تخم‌مرغ و خیارشور را هم ریز خرد کنید."
+        },
+        {
+          "text": "همه را در کاسهٔ بزرگ بریزید، مایونز، نمک، فلفل و اگر دوست دارید آب‌لیمو را اضافه کنید و آرام مخلوط کنید."
+        },
+        {
+          "text": "سالاد را دست‌کم یک ساعت در یخچال بگذارید تا جا بیفتد. با نان و خیارشور سرو کنید.",
+          "timerMinutes": 60
+        }
+      ],
+      "tips": "الویه را همیشه در یخچال نگه دارید، بیش از دو ساعت بیرون نماند و تا دو روز مصرف کنید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.salad_kahu_mast",
+      "nameFa": "سالاد کاهو و ماست",
+      "summary": "برگ‌های تُرد کاهو با ماست سیردار و نعناع خشک.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.lettuce",
+          "q": 1,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "حبه، رنده‌شده"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "۱ قاشق غذاخوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کاهو را برگ‌برگ کنید، خوب بشویید و آبش را کامل بگیرید. برگ‌ها را با دست تکه کنید یا درشت خرد کنید."
+        },
+        {
+          "text": "ماست را با سیر، نعناع خشک، نمک و فلفل هم بزنید تا یکدست شود. اگر ماست سفت است، یکی دو قاشق آب اضافه کنید."
+        },
+        {
+          "text": "درست قبل از سرو، کاهو را با سس ماست مخلوط کنید تا برگ‌ها تُرد بمانند."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.salad_kalam",
+      "nameFa": "سالاد کلم",
+      "summary": "کلم سفید و هویج رنده‌شده با سس مایونز و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 0,
+      "passiveMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.mayonnaise",
+          "q": 120,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 20,
+          "unit": "g",
+          "optional": true,
+          "note": "ریزخردشده"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کلم را بشویید، ساقهٔ سفت وسطش را جدا کنید و خیلی نازک خلال کنید."
+        },
+        {
+          "text": "هویج را پوست بگیرید و با رندهٔ درشت رنده کنید."
+        },
+        {
+          "text": "مایونز، آب‌لیمو، نمک و فلفل را در کاسه هم بزنید."
+        },
+        {
+          "text": "کلم، هویج و جعفری را با سس مخلوط کنید و ۱۵ دقیقه در یخچال بگذارید تا کمی نرم شود.",
+          "timerMinutes": 15
+        }
+      ],
+      "tips": "سالاد را در یخچال نگه دارید و بیش از دو ساعت بیرون نگذارید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.salad_adas",
+      "nameFa": "سالاد عدس",
+      "summary": "عدس پخته با گوجه‌فرنگی، خیار و سبزی معطر و سس آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.lentil",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.cucumber",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.scallion",
+          "q": 50,
+          "unit": "g"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 4,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.cumin",
+          "optional": true,
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را پاک کنید و بشویید. با آب فراوان روی حرارت ملایم بپزید تا نرم شود ولی له نشود. کمی نمک را آخر پخت بزنید.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "عدس را آبکش کنید و با آب سرد بشویید تا پختش متوقف شود. بگذارید کامل آب‌کشی شود."
+        },
+        {
+          "text": "گوجه‌فرنگی، خیار، پیازچه و جعفری را بشویید. گوجه و خیار را مکعبی ریز و پیازچه و جعفری را ریز خرد کنید."
+        },
+        {
+          "text": "آب‌لیمو، روغن زیتون، نمک، فلفل و زیره را هم بزنید."
+        },
+        {
+          "text": "عدس، سبزیجات و سس را مخلوط کنید و سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.salad_sibzamini_tokhmemorgh",
+      "nameFa": "سالاد سیب‌زمینی و تخم‌مرغ",
+      "summary": "سیب‌زمینی و تخم‌مرغ آب‌پز با پیازچه، جعفری و سس آب‌لیمو و روغن زیتون.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.egg",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.scallion",
+          "q": 40,
+          "unit": "g"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 20,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.mustard",
+          "q": 1,
+          "unit": "tsp",
+          "optional": true
+        },
+        {
+          "id": "ing.pickles",
+          "q": 50,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی‌ها را با پوست در آب نمک بجوشانید تا پخته شوند ولی از هم نپاشند.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "هم‌زمان تخم‌مرغ‌ها را در آب جوش بگذارید تا کاملاً سفت شوند، بعد در آب سرد بریزید و پوست بگیرید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "آب‌لیمو، روغن زیتون، نمک، فلفل و اگر دوست دارید خردل را هم بزنید."
+        },
+        {
+          "text": "سیب‌زمینی را پوست بگیرید و مکعبی خرد کنید. تخم‌مرغ را چهار قسمت کنید. پیازچه و جعفری را بشویید و ریز خرد کنید."
+        },
+        {
+          "text": "همه را با سس آرام مخلوط کنید. اگر خیارشور دارید، ریز کنید و اضافه کنید."
+        }
+      ],
+      "tips": "سس را وقتی سیب‌زمینی هنوز کمی ولرم است بریزید تا بهتر به خورد آن برود.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.mast_khiar",
+      "nameFa": "ماست و خیار",
+      "summary": "ماست با خیار ریزشده و نعناع خشک؛ کنار هر غذایی.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.yogurt",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cucumber",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "۱ قاشق غذاخوری"
+        },
+        {
+          "id": "ing.raisin",
+          "q": 30,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.walnut",
+          "q": 30,
+          "unit": "g",
+          "optional": true,
+          "note": "خردشده"
+        },
+        {
+          "id": "ing.rose_petal",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "خیارها را بشویید و ریز خرد یا رنده کنید. اگر رنده کردید، آب اضافه‌اش را بگیرید."
+        },
+        {
+          "text": "ماست را هم بزنید تا نرم شود. خیار، نعناع خشک، نمک و فلفل را اضافه کنید."
+        },
+        {
+          "text": "اگر دوست دارید کشمش و گردو را هم اضافه کنید و روی آن کمی گل محمدی بپاشید. تا موقع سرو در یخچال بگذارید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.borani_bademjan",
+      "nameFa": "بورانی بادمجان",
+      "summary": "بادمجان سرخ‌شده و له‌شده با ماست و سیر.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "passiveMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.eggplant",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "ترجیحاً ماست چکیده"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc",
+          "note": "حبه"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 8,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.saffron",
+          "scaling": "FIXED",
+          "optional": true,
+          "note": "یک نیم‌چه، دم‌کرده"
+        },
+        {
+          "id": "ing.fried_onion",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.mint_dried",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بادمجان‌ها را پوست بگیرید و حلقه‌ای ببرید. کمی نمک بزنید و ۱۰ دقیقه کنار بگذارید، بعد آبشان را با دستمال بگیرید."
+        },
+        {
+          "text": "بادمجان‌ها را در روغن داغ سرخ کنید تا هر دو طرف طلایی و مغزشان نرم شود.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "سیر را ریز خرد کنید و یک دقیقه در همان تابه تفت دهید. بادمجان و سیر را با چنگال له کنید و بگذارید سرد شود.",
+          "timerMinutes": 1
+        },
+        {
+          "text": "بادمجان سرد را با ماست، نمک و فلفل مخلوط کنید. اگر زعفران دارید، چند قطره روی آن بریزید."
+        },
+        {
+          "text": "بورانی را نیم ساعت در یخچال بگذارید و با پیاز داغ و نعناع خشک تزئین کنید.",
+          "timerMinutes": 30
+        }
+      ],
+      "tips": "برای روغن کمتر، می‌توانید حلقه‌های بادمجان را با کمی روغن چرب کنید و در فر کباب کنید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.borani_kadu",
+      "nameFa": "بورانی کدو",
+      "summary": "حلقه‌های کدو سبز سرخ‌شده با ماست سیردار و نعناع.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.zucchini",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc",
+          "note": "حبه"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "۱ قاشق غذاخوری"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کدوها را بشویید و حلقه‌های نازک ببرید."
+        },
+        {
+          "text": "کدوها را در روغن با کمی زردچوبه سرخ کنید تا دو طرفشان طلایی و نرم شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "سیر را ریز خرد کنید و در پایان یک دقیقه با کدو تفت دهید. بگذارید کمی سرد شود.",
+          "timerMinutes": 1
+        },
+        {
+          "text": "ماست را با نمک، فلفل و نصف نعناع هم بزنید و کدوها را با آن مخلوط کنید یا لایه‌لایه روی ماست بچینید. باقی نعناع را روی آن بپاشید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.mast_musir",
+      "nameFa": "ماست موسیر",
+      "summary": "ماست چکیده با موسیر خیس‌خورده و ریزشده.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 0,
+      "passiveMinutes": 60,
+      "advancePrepMinutes": 360,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.yogurt",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "ماست چکیده یا سفت"
+        },
+        {
+          "id": "ing.shallot",
+          "q": 50,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "موسیر خشک"
+        },
+        {
+          "id": "ing.mint_dried",
+          "optional": true,
+          "note": "نصف قاشق غذاخوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "موسیر را بشویید و در آب سرد خیس کنید. چند ساعت یا یک شب در یخچال بماند و در این مدت دو سه بار آبش را عوض کنید تا تندی‌اش گرفته شود."
+        },
+        {
+          "text": "موسیر را آبکش کنید، آبش را خوب بگیرید و ریز خرد کنید."
+        },
+        {
+          "text": "موسیر را با ماست و نمک هم بزنید و اگر دوست دارید کمی نعناع خشک اضافه کنید."
+        },
+        {
+          "text": "یک ساعت در یخچال بگذارید تا عطر موسیر به ماست برسد.",
+          "timerMinutes": 60
+        }
+      ],
+      "tips": "اگر موسیر را از قبل خیس کرده و در یخچال دارید، این ماست در چند دقیقه آماده می‌شود.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.halim_bademjan",
+      "nameFa": "حلیم بادمجان",
+      "summary": "بادمجان و عدس پخته و له‌شده با کشک، پیاز داغ و نعناع داغ.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 50,
+      "difficulty": "MEDIUM",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.eggplant",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.lentil",
+          "q": 100,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.kashk",
+          "q": 1,
+          "unit": "cup",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 3,
+          "unit": "pc",
+          "note": "حبه"
+        },
+        {
+          "id": "ing.mint_dried",
+          "q": 6,
+          "unit": "g",
+          "note": "حدود ۲ قاشق غذاخوری"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 8,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 30,
+          "unit": "g",
+          "optional": true,
+          "note": "خردشده"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را بشویید و با دو لیوان آب بپزید تا کاملاً نرم شود.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "هم‌زمان بادمجان‌ها را پوست بگیرید، طولی ببرید و در روغن سرخ کنید تا طلایی و نرم شوند.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "پیازها را خلالی خرد کنید و در روغن سرخ کنید تا پیاز داغ طلایی شود. نصفش را برای تزئین کنار بگذارید.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "سیر را خرد کنید و با زردچوبه یک دقیقه با باقی پیاز داغ تفت دهید. بادمجان را اضافه کنید و با گوشت‌کوب له کنید.",
+          "timerMinutes": 1
+        },
+        {
+          "text": "کشک را با نصف لیوان آب در قابلمهٔ کوچک هم بزنید و بگذارید چند دقیقه بجوشد. چند قاشق از آن را برای روی حلیم کنار بگذارید.",
+          "timerMinutes": 3
+        },
+        {
+          "text": "عدس پخته، بادمجان و باقی کشک جوشیده را مخلوط کنید و با حرارت ملایم ۱۰ دقیقه بپزید و مدام هم بزنید تا کش بیاید و یکدست شود. نمک و فلفل را بچشید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "نعناع خشک را در یکی دو قاشق روغن داغ چند ثانیه تفت دهید تا نعناع داغ آماده شود."
+        },
+        {
+          "text": "حلیم را در ظرف بکشید و با کشک جوشیده، پیاز داغ، نعناع داغ و گردو تزئین کنید."
+        }
+      ],
+      "tips": "کشک شور است؛ نمک را بعد از اضافه کردن کشک تنظیم کنید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.borani_laboo",
+      "nameFa": "بورانی لبو",
+      "summary": "لبوی پخته و خردشده با ماست؛ صورتی پررنگ و کمی شیرین.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 5,
+      "passiveMinutes": 90,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.beet",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "یا لبوی پخته‌شده"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "ترجیحاً ماست چکیده"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "حبه، رنده‌شده"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "۱ قاشق غذاخوری"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 30,
+          "unit": "g",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "چغندرها را بشویید و با پوست در قابلمه با آب فراوان بپزید تا چاقو راحت در آن فرو برود.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "لبو را آبکش کنید و بگذارید سرد شود. پوستش را بگیرید و مکعبی ریز خرد یا رنده کنید."
+        },
+        {
+          "text": "ماست را با سیر، نعناع خشک، نمک و فلفل هم بزنید و لبو را اضافه کنید."
+        },
+        {
+          "text": "بورانی را نیم ساعت در یخچال بگذارید و با گردو تزئین کنید.",
+          "timerMinutes": 30
+        }
+      ],
+      "tips": "اگر لبوی پخته آماده دارید، پخت را حذف کنید و بورانی در ده دقیقه آماده می‌شود.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.nimroo",
+      "nameFa": "نیمرو",
+      "summary": "تخم‌مرغ در کره؛ ساده‌ترین صبحانه.",
+      "servings": 2,
+      "prepMinutes": 2,
+      "cookMinutes": 5,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.butter",
+          "q": 20,
+          "unit": "g",
+          "note": "یا روغن"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کره را در تابه روی حرارت ملایم آب کنید."
+        },
+        {
+          "text": "تخم‌مرغ‌ها را آرام در تابه بشکنید و نمک و فلفل بزنید."
+        },
+        {
+          "text": "در تابه را بگذارید و با حرارت ملایم بپزید تا سفیده و زرده کاملاً ببندند.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "داغ با نان و گوجه‌فرنگی یا سبزی خوردن سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.khagineh",
+      "nameFa": "خاگینه",
+      "summary": "تخم‌مرغ و کمی آرد سرخ‌شده با شربت زعفرانی؛ صبحانه یا عصرانهٔ شیرین.",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.flour",
+          "q": 20,
+          "unit": "g",
+          "note": "دو قاشق غذاخوری"
+        },
+        {
+          "id": "ing.sugar",
+          "q": 100,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 100,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.rosewater",
+          "q": 1,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.saffron",
+          "scaling": "FIXED",
+          "note": "یک نیم‌چه، دم‌کرده"
+        },
+        {
+          "id": "ing.cardamom",
+          "optional": true,
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        }
+      ],
+      "steps": [
+        {
+          "text": "شکر و آب را در قابلمهٔ کوچک بریزید و بگذارید چند دقیقه بجوشد تا شربت کمی غلیظ شود. زعفران، هل و اگر دوست دارید گلاب را اضافه کنید و کنار بگذارید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "تخم‌مرغ‌ها را با آرد خوب بزنید تا هیچ گلوله‌ای نماند."
+        },
+        {
+          "text": "روغن را در تابه داغ کنید، مخلوط تخم‌مرغ را بریزید و در تابه را بگذارید. با حرارت ملایم بپزید تا زیرش طلایی شود.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "خاگینه را برگردانید و بگذارید طرف دیگرش هم طلایی شود و وسطش کاملاً ببندد.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "با قاشق چند سوراخ روی خاگینه درست کنید و شربت را رویش بریزید. یکی دو دقیقه صبر کنید تا شربت را به خود بکشد.",
+          "timerMinutes": 2
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.omlet_gharch",
+      "nameFa": "املت قارچ",
+      "summary": "قارچ تفت‌داده در کره با تخم‌مرغ.",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 12,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.mushroom",
+          "q": 250,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.butter",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "کوچک"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 10,
+          "unit": "g",
+          "optional": true,
+          "note": "ریزخردشده"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "قارچ‌ها را تمیز کنید و ورقه‌ای ببرید. اگر پیاز دارید، ریز خرد کنید."
+        },
+        {
+          "text": "کره را در تابه آب کنید و پیاز را چند دقیقه تفت دهید. قارچ را اضافه کنید و با حرارت تند تفت دهید تا آبش تمام شود و کمی طلایی شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "نمک و فلفل بزنید. تخم‌مرغ‌ها را هم بزنید و روی قارچ بریزید."
+        },
+        {
+          "text": "با حرارت ملایم بپزید تا تخم‌مرغ کاملاً ببندد. با جعفری تزئین کنید.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.omlet_sibzamini",
+      "nameFa": "املت سیب‌زمینی",
+      "summary": "سیب‌زمینی مکعبی سرخ‌شده که با تخم‌مرغ جمع می‌شود.",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 4,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "کوچک"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی را پوست بگیرید و مکعب‌های کوچک ببرید. اگر پیاز دارید، ریز خرد کنید."
+        },
+        {
+          "text": "سیب‌زمینی و پیاز را در روغن بریزید، در تابه را بگذارید و با حرارت متوسط بپزید و گاهی هم بزنید تا سیب‌زمینی نرم و طلایی شود.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "زردچوبه، نمک و فلفل را اضافه کنید. تخم‌مرغ‌ها را بزنید و روی سیب‌زمینی بریزید."
+        },
+        {
+          "text": "در تابه را بگذارید تا تخم‌مرغ کاملاً ببندد.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.nargesi_esfenaj",
+      "nameFa": "نرگسی اسفناج",
+      "summary": "اسفناج و پیاز داغ که تخم‌مرغ رویش می‌پزد.",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.spinach",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "حبه"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "اسفناج را بشویید و درشت خرد کنید. پیاز را خلالی خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا طلایی شود. زردچوبه و اگر دارید سیر خردشده را اضافه کنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "اسفناج را اضافه کنید و هم بزنید تا پلاسیده شود و آبش کشیده شود. نمک و فلفل بزنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "با قاشق چند گودی در اسفناج درست کنید و در هر کدام یک تخم‌مرغ بشکنید."
+        },
+        {
+          "text": "در تابه را بگذارید و با حرارت ملایم بپزید تا سفیده و زرده کاملاً ببندند.",
+          "timerMinutes": 5
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.omlet_felfel_dolmeh",
+      "nameFa": "املت فلفل دلمه‌ای",
+      "summary": "فلفل دلمه‌ای و پیاز تفت‌داده با تخم‌مرغ.",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.bell_pepper",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 1,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فلفل دلمه‌ای را تخم‌گیری کنید و نواری ببرید. پیاز را خلالی و اگر دارید گوجه را مکعبی خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا نرم شود، بعد فلفل دلمه‌ای را اضافه کنید و تفت دهید تا کمی نرم و طلایی شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "گوجه، زردچوبه، نمک و فلفل را اضافه کنید و دو دقیقه دیگر تفت دهید.",
+          "timerMinutes": 2
+        },
+        {
+          "text": "تخم‌مرغ‌ها را روی سبزیجات بشکنید. اگر دوست دارید هم بزنید. در تابه را بگذارید و با حرارت ملایم بپزید تا کاملاً ببندد.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.omlet_sosis",
+      "nameFa": "املت سوسیس",
+      "summary": "سوسیس و گوجه‌فرنگی تفت‌داده با تخم‌مرغ.",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.sausage",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "کوچک"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سوسیس را حلقه‌ای ببرید. گوجه و اگر دارید پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید، سوسیس را اضافه کنید و تفت دهید تا طلایی شود و کاملاً داغ شود.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "گوجه را اضافه کنید و بگذارید بپزد تا آبش کم شود. نمک و فلفل بزنید؛ سوسیس خودش نمک دارد.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "تخم‌مرغ‌ها را روی مخلوط بشکنید و با حرارت ملایم بپزید تا کاملاً ببندد.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.tokhmemorgh_piaz_dagh",
+      "nameFa": "تخم‌مرغ و پیاز داغ",
+      "summary": "پیاز داغ طلایی و زردچوبه‌دار با تخم‌مرغ.",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 18,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیازها را نازک و خلالی خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن با حرارت متوسط تفت دهید و مرتب هم بزنید تا طلایی شود.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "زردچوبه، نمک و فلفل را اضافه کنید و نیم دقیقه تفت دهید."
+        },
+        {
+          "text": "تخم‌مرغ‌ها را روی پیاز بشکنید و اگر دوست دارید هم بزنید. با حرارت ملایم بپزید تا کاملاً ببندد.",
+          "timerMinutes": 4
+        }
+      ],
+      "tips": "با نان سنگک یا لواش و سبزی خوردن خیلی خوشمزه است.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.omlet_kadu",
+      "nameFa": "املت کدو",
+      "summary": "کدو سبز و پیاز تفت‌داده با تخم‌مرغ و نعناع خشک.",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.zucchini",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.mint_dried",
+          "optional": true,
+          "note": "نصف قاشق غذاخوری"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کدوها را بشویید و مکعبی یا حلقه‌های نازک ببرید. پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا نرم شود. کدو و زردچوبه را اضافه کنید و تفت دهید تا کدو نرم و کمی طلایی شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "نمک، فلفل و نعناع را اضافه کنید. تخم‌مرغ‌ها را بزنید و روی کدو بریزید."
+        },
+        {
+          "text": "در تابه را بگذارید و با حرارت ملایم بپزید تا تخم‌مرغ کاملاً ببندد.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.fereni",
+      "nameFa": "فرنی",
+      "summary": "شیر و آرد برنج پخته با شکر؛ نرم و لطیف.",
+      "servings": 4,
+      "prepMinutes": 5,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.milk",
+          "q": 1,
+          "unit": "l",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.rice_flour",
+          "q": 60,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.sugar",
+          "q": 80,
+          "unit": "g"
+        },
+        {
+          "id": "ing.rosewater",
+          "q": 2,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.cardamom",
+          "optional": true,
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.cinnamon",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.pistachio_sliver",
+          "q": 10,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "steps": [
+        {
+          "text": "آرد برنج را با یک لیوان از شیر سرد هم بزنید تا هیچ گلوله‌ای نماند."
+        },
+        {
+          "text": "باقی شیر را در قابلمه روی حرارت متوسط بگذارید. مخلوط آرد را کم‌کم اضافه کنید و یکسره هم بزنید."
+        },
+        {
+          "text": "با حرارت ملایم بپزید و مدام هم بزنید تا غلیظ شود و طعم خامی آرد برود.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "شکر، گلاب و هل را اضافه کنید و دو دقیقه دیگر هم بزنید تا شکر حل شود.",
+          "timerMinutes": 2
+        },
+        {
+          "text": "فرنی را در کاسه بکشید و با دارچین یا خلال پسته تزئین کنید. داغ یا سرد سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.shir_berenj",
+      "nameFa": "شیربرنج",
+      "summary": "برنج پخته در شیر تا لعاب‌دار شود؛ با شکر یا مربا.",
+      "servings": 4,
+      "prepMinutes": 5,
+      "cookMinutes": 50,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.milk",
+          "q": 1,
+          "unit": "l",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.water",
+          "q": 500,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.sugar",
+          "q": 60,
+          "unit": "g",
+          "optional": true,
+          "note": "یا شیره و مربا هنگام سرو"
+        },
+        {
+          "id": "ing.rosewater",
+          "q": 1,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.cardamom",
+          "optional": true,
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.cinnamon",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.salt",
+          "note": "یک نیم‌چه"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را چند بار بشویید تا آبش زلال شود."
+        },
+        {
+          "text": "برنج را با آب و کمی نمک بپزید تا آب کشیده شود و برنج نرم شود.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "شیر را اضافه کنید و با حرارت ملایم بپزید و مرتب هم بزنید تا ته نگیرد. شیربرنج باید غلیظ و لعاب‌دار شود.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "اگر دوست دارید شکر، گلاب و هل را اضافه کنید و چند دقیقه دیگر هم بزنید."
+        },
+        {
+          "text": "در کاسه بکشید و با دارچین، شکر، شیره یا مربا سرو کنید."
+        }
+      ],
+      "tips": "اگر شیربرنج زیادی سفت شد، کمی شیر داغ اضافه کنید و هم بزنید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.kachi",
+      "nameFa": "کاچی",
+      "summary": "آرد تفت‌داده در کره با شربت زعفرانی؛ دسر داغ و شیرین.",
+      "servings": 4,
+      "prepMinutes": 5,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.flour",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.butter",
+          "q": 100,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "یا روغن"
+        },
+        {
+          "id": "ing.sugar",
+          "q": 150,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 500,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.rosewater",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.saffron",
+          "scaling": "FIXED",
+          "note": "یک نیم‌چه، دم‌کرده"
+        },
+        {
+          "id": "ing.cardamom",
+          "note": "نصف قاشق چای‌خوری",
+          "optional": true
+        },
+        {
+          "id": "ing.almond_sliver",
+          "q": 10,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "steps": [
+        {
+          "text": "شکر و آب را بجوشانید تا شکر حل شود. زعفران، گلاب و هل را اضافه کنید و شربت را داغ نگه دارید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "کره را در قابلمه آب کنید و آرد را اضافه کنید. با حرارت ملایم و یکسره هم بزنید تا آرد بوی خامی ندهد و کمی رنگ بگیرد.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "قابلمه را از روی حرارت بردارید و شربت داغ را کم‌کم و با احتیاط اضافه کنید، چون بخار تندی بلند می‌شود. سریع هم بزنید تا گلوله نشود."
+        },
+        {
+          "text": "دوباره روی حرارت ملایم بگذارید و چند دقیقه هم بزنید تا کاچی غلیظ و براق شود.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "در کاسه بکشید، با خلال بادام تزئین کنید و داغ سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.halim_gandom",
+      "nameFa": "حلیم گندم",
+      "summary": "گندم و گوشت پخته و کوبیده که با کره، دارچین و شکر سرو می‌شود.",
+      "servings": 6,
+      "prepMinutes": 20,
+      "cookMinutes": 60,
+      "passiveMinutes": 150,
+      "advancePrepMinutes": 480,
+      "difficulty": "HARD",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.wheat_whole",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.lamb_stew",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "یا گوشت گوساله"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 3,
+          "unit": "l"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.butter",
+          "q": 50,
+          "unit": "g",
+          "note": "برای سرو"
+        },
+        {
+          "id": "ing.cinnamon",
+          "note": "برای سرو"
+        },
+        {
+          "id": "ing.sugar",
+          "note": "برای سرو، به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "گندم را از شب قبل بشویید و در آب فراوان خیس کنید."
+        },
+        {
+          "text": "گوشت را با پیاز و آب در قابلمه بگذارید و بپزید تا کاملاً بپزد و خیلی نرم شود و راحت ریش‌ریش شود.",
+          "timerMinutes": 150
+        },
+        {
+          "text": "هم‌زمان گندم خیس‌خورده را آبکش کنید و با آب فراوان بپزید تا کاملاً باز و نرم شود. هر وقت آبش کم شد، آب جوش اضافه کنید.",
+          "timerMinutes": 150
+        },
+        {
+          "text": "گوشت را بیرون بیاورید، اگر استخوان دارد جدا کنید و گوشت را ریش‌ریش کنید یا با گوشت‌کوب بکوبید. آب گوشت را نگه دارید."
+        },
+        {
+          "text": "گوشت و آب گوشت را به گندم اضافه کنید و با حرارت ملایم بپزید و مرتب با کفگیر چوبی هم بزنید و بکوبید تا حلیم کش بیاید.",
+          "timerMinutes": 40
+        },
+        {
+          "text": "نمک را بچشید. حلیم را در کاسه بکشید و با کره، دارچین و شکر سرو کنید."
+        }
+      ],
+      "tips": "هم زدن را فراموش نکنید؛ حلیم غلیظ زود ته می‌گیرد.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.pure_sibzamini",
+      "nameFa": "پوره سیب‌زمینی",
+      "summary": "سیب‌زمینی آب‌پز و له‌شده با کره و شیر.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "درشت"
+        },
+        {
+          "id": "ing.butter",
+          "q": 40,
+          "unit": "g"
+        },
+        {
+          "id": "ing.milk",
+          "q": 150,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.nutmeg",
+          "optional": true,
+          "note": "یک نیم‌چه"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی‌ها را پوست بگیرید و چند تکه کنید. در آب نمک بپزید تا کاملاً نرم شوند.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "سیب‌زمینی را آبکش کنید و یکی دو دقیقه در قابلمه روی حرارت خیلی کم بگذارید تا آب اضافه‌اش بخار شود.",
+          "timerMinutes": 2
+        },
+        {
+          "text": "شیر را جداگانه داغ کنید. سیب‌زمینی را با گوشت‌کوب له کنید، کره و شیر را کم‌کم اضافه کنید و هم بزنید تا پوره نرم و یکدست شود."
+        },
+        {
+          "text": "نمک و فلفل را تنظیم کنید و اگر دوست دارید کمی جوز هندی بزنید. داغ سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.sibzamini_tanuri_panir",
+      "nameFa": "سیب‌زمینی تنوری با پنیر",
+      "summary": "سیب‌زمینی نیم‌پز که با کره و پنیر پیتزا در فر طلایی می‌شود.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "passiveMinutes": 38,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "درشت"
+        },
+        {
+          "id": "ing.pizza_cheese",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.butter",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 10,
+          "unit": "g",
+          "optional": true,
+          "note": "ریزخردشده"
+        },
+        {
+          "id": "ing.paprika",
+          "optional": true,
+          "note": "یک نیم‌چه"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را با دمای ۲۰۰ درجه روشن کنید. سیب‌زمینی‌ها را خوب بشویید و با پوست از وسط نصف کنید."
+        },
+        {
+          "text": "سیب‌زمینی‌ها را ۱۰ دقیقه در آب نمک بجوشانید تا نیم‌پز شوند. آبکش کنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "روی هر نیمه چند برش ضربدری بزنید، کره، نمک و فلفل بمالید و در سینی فر بچینید."
+        },
+        {
+          "text": "سیب‌زمینی‌ها را در فر بگذارید تا مغزشان نرم و رویشان طلایی شود.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "پنیر را روی سیب‌زمینی‌ها بریزید و دوباره در فر بگذارید تا پنیر آب شود و رنگ بگیرد. با جعفری و پاپریکا سرو کنید.",
+          "timerMinutes": 8
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.sandwich_sosis_piaz",
+      "nameFa": "ساندویچ سوسیس و پیاز",
+      "summary": "سوسیس و پیاز سرخ‌شده لای نان با گوجه و خیارشور.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.sausage",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.baguette",
+          "q": 4,
+          "unit": "pc",
+          "note": "یا نان ساندویچی"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 2,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.pickles",
+          "q": 80,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.ketchup",
+          "optional": true,
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سوسیس را حلقه‌ای یا طولی ببرید. پیاز را خلالی خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا نرم و کمی طلایی شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "سوسیس را اضافه کنید و تفت دهید تا هر دو طرفش رنگ بگیرد و کاملاً داغ شود. کمی فلفل بزنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "نان را کمی روی تابه یا در فر داغ کنید. گوجه را بشویید و حلقه‌ای ببرید. سوسیس و پیاز را لای نان بگذارید و با گوجه، خیارشور و سس گوجه‌فرنگی سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.khorak_tan_mahi",
+      "nameFa": "خوراک تن ماهی و گوجه",
+      "summary": "ماهی تن کنسروی با پیاز و گوجه‌فرنگی تفت‌داده؛ با نان یا پلو.",
+      "servings": 4,
+      "prepMinutes": 5,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.tuna_can",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.green_chili",
+          "q": 1,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را ریز خرد کنید و گوجه‌ها را رنده کنید یا پوست بگیرید و خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا طلایی شود. زردچوبه و رب را اضافه کنید و یک دقیقه تفت دهید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "گوجه و اگر دارید فلفل سبز خردشده را اضافه کنید و بگذارید بپزد تا آبش کم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "روغن کنسرو تن را بگیرید، ماهی را درشت تکه کنید و به مخلوط اضافه کنید. نمک و فلفل بزنید و چند دقیقه با حرارت ملایم بگذارید تا داغ شود و طعم بگیرد.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "با نان، پلو یا سیب‌زمینی سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.sandwich_morgh_gharch",
+      "nameFa": "ساندویچ مرغ و قارچ",
+      "summary": "سینهٔ مرغ و قارچ تفت‌داده لای نان با سس مایونز.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.chicken_breast",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.mushroom",
+          "q": 250,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.baguette",
+          "q": 4,
+          "unit": "pc",
+          "note": "یا نان ساندویچی"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.mayonnaise",
+          "q": 60,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.lettuce",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "چند برگ"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 2,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سینهٔ مرغ را نواری باریک ببرید. قارچ را ورقه‌ای و پیاز را خلالی خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا نرم شود. مرغ و زردچوبه را اضافه کنید و تفت دهید تا مرغ کاملاً بپزد و هیچ قسمتش صورتی نماند.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "قارچ را اضافه کنید و با حرارت تند تفت دهید تا آبش تمام شود. نمک و فلفل بزنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "نان را کمی روی تابه یا در فر داغ کنید. کاهو و گوجه را بشویید. کمی مایونز روی نان بمالید و مرغ و قارچ را با کاهو و گوجه لای آن بگذارید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.ardeh_shireh",
+      "nameFa": "ارده و شیره",
+      "summary": "ارده و شیرهٔ انگور هم‌زده؛ صبحانهٔ شیرین با نان.",
+      "servings": 4,
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.tahini",
+          "q": 6,
+          "unit": "tbsp",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.grape_molasses",
+          "q": 4,
+          "unit": "tbsp",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 20,
+          "unit": "g",
+          "optional": true,
+          "note": "خردشده"
+        },
+        {
+          "id": "ing.sangak",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "یا هر نان دیگر"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ارده را خوب هم بزنید تا روغنی که رویش جمع شده با بقیه یکدست شود."
+        },
+        {
+          "text": "ارده و شیره را در کاسه بریزید و با قاشق هم بزنید تا رنگش یکدست و کمی غلیظ شود. اگر شیرین‌تر دوست دارید، شیره را بیشتر کنید."
+        },
+        {
+          "text": "با گردو تزئین کنید و با نان تازه سرو کنید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    }
+  ]
+}
