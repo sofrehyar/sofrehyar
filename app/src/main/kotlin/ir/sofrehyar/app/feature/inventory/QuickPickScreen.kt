@@ -120,7 +120,8 @@ fun QuickPickScreen(onDone: (Int) -> Unit, onBack: () -> Unit, vm: QuickPickView
                             selected = on,
                             onClick = { vm.toggle(item.id) },
                             enabled = !have,
-                            label = { Text(if (have) "${item.name} (ثبت شده)" else item.name) },
+                            // A tick as well as the colour, so the choice is not carried by colour alone.
+                            label = { Text(if (have) "✓ ${item.name} (ثبت شده)" else if (on) "✓ ${item.name}" else item.name) },
                             modifier = Modifier.semantics {
                                 stateDescription = when {
                                     have -> "از قبل در موجودی"
