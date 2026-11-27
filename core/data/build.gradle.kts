@@ -15,8 +15,14 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
     testOptions { unitTests.isIncludeAndroidResources = true }
-    // content/*.json ships as-is at the root of assets; tests read the same files.
-    sourceSets["main"].assets.srcDir(rootProject.file("content"))
+}
+
+// content/*.json ships as-is at the root of assets; tests read the same files.
+// (Variant API: android.sourceSets in library modules hits an AGP 9 ClassCastException.)
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addStaticSourceDirectory(rootProject.file("content").absolutePath)
+    }
 }
 
 room { schemaDirectory("$projectDir/schemas") }
