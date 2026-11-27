@@ -10,6 +10,7 @@ mods=("$@"); [ ${#mods[@]} -eq 0 ] && mods=(core/common domain)
 SRC=(); TST=(); RES=()
 for m in "${mods[@]}"; do
   SRC+=("$m/src/main/kotlin"); [ -d "$m/src/test/kotlin" ] && TST+=("$m/src/test/kotlin")
+  [ -d "$m/src/testFixtures/kotlin" ] && TST+=("$m/src/testFixtures/kotlin")
   [ -d "$m/src/test/resources" ] && RES+=("$m/src/test/resources")
 done
 $KC/bin/kotlinc -nowarn -jvm-target 17 -cp "$CP" -d $OUT/main "${SRC[@]}" 2>&1 | grep -v "^warning" || true

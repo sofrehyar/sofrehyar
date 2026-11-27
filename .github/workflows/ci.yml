@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +23,17 @@ jobs:
 
       - name: Room tests (Robolectric) and app unit tests
         run: ./gradlew :core:data:testDebugUnitTest :app:testDebugUnitTest
+
+      - name: Publish screenshots to the screenshots branch
+        if: github.ref == 'refs/heads/main' && always()
+        run: |
+          ls app/build/screenshots/*.png >/dev/null 2>&1 || { echo "no screenshots"; exit 0; }
+          mkdir /tmp/shots && cp app/build/screenshots/*.png /tmp/shots/
+          cd /tmp/shots
+          git init -q -b screenshots
+          git add .
+          git -c user.name="sofrehyar CI" -c user.email="sofrehyar.app@gmail.com" commit -qm "Screenshots for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" screenshots
 
       - name: Test counts per module
         if: always()
