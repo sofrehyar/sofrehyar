@@ -93,6 +93,8 @@ data class RecipeDetailState(
     val servings: Int = 4,
     val suggestion: Suggestion? = null,
     val favorite: Boolean = false,
+    /** «تخم‌مرغ، لبنیات»; empty when none of the listed groups is used. */
+    val allergens: List<String> = emptyList(),
     /** Set while the «پختم» confirmation is open. */
     val plan: CookingPlan? = null,
 )
@@ -120,7 +122,9 @@ class RecipeDetailViewModel @Inject constructor(
         viewModelScope.launch {
             val recipe = recipes.recipe(id)
             if (recipe == null) { _state.update { it.copy(missing = true) }; return@launch }
-            _state.update { it.copy(recipe = recipe) }
+            val cat = catalog.ingredients().associateBy { it.id }
+            val allergens = RecipeRules.allergens(recipe, cat).sortedBy { it.ordinal }.map { it.faName }
+            _state.update { it.copy(recipe = recipe, allergens = allergens) }
             // Re-evaluate whenever the inventory, the preferences or the servings change.
             combine(inventory.observeAll(), preferences.observe(), servings) { _, prefs, n -> prefs to (n ?: prefs.servings) }
                 .collect { (prefs, n) ->

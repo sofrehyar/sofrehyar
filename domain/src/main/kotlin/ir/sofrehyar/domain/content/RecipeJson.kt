@@ -125,7 +125,66 @@ object RecipeRules {
     /** Words that make health or diet claims the app must not make (council resolution). */
     val BANNED_WORDS = listOf("رژیمی", "لاغری", "لاغر کننده", "کم‌کالری", "چربی‌سوز", "سم‌زدایی", "درمان", "شفا", "دیابت", "فشار خون", "کاهش وزن")
 
+    /** The only dish types a recipe may use; filters and variety rules depend on them. */
+    val DISH_TYPES = listOf(
+        "خورش", "پلو", "خوراک", "آش", "سوپ", "سالاد", "پیش‌غذا", "غذای تخم‌مرغی",
+        "کتلت و کوفته", "کوکو", "دمی", "ماکارونی", "صبحانه و شام سبک",
+    )
+
+    /**
+     * Release gate (council, phase 5): a release build never shows a DRAFT recipe. Debug builds
+     * show them, labelled, so the owner and testers can try them.
+     */
+    fun shippable(bundle: RecipeBundle, includeDrafts: Boolean): RecipeBundle =
+        if (includeDrafts) bundle
+        else {
+            val kept = bundle.recipes.filter { it.reviewLevel != ReviewLevel.DRAFT }
+            val ids = kept.map { it.id }.toSet()
+            bundle.copy(recipes = kept, substitutions = bundle.substitutions.filter { it.recipeId == null || it.recipeId in ids })
+        }
+
+    /** Allergen groups shown on every recipe (council: unflagged allergens never ship). */
+    enum class Allergen(val faName: String) { EGG("تخم‌مرغ"), DAIRY("لبنیات"), NUTS("مغزها"), GLUTEN("گندم و گلوتن"), FISH("ماهی"), SHELLFISH("میگو"), SESAME("کنجد") }
+
+    private val ALLERGEN_IDS: Map<String, Allergen> = buildMap {
+        listOf("ing.egg", "ing.mayonnaise").forEach { put(it, Allergen.EGG) }
+        listOf("ing.flour", "ing.pasta", "ing.ash_noodle", "ing.bulgur", "ing.lavash", "ing.barbari", "ing.sangak", "ing.toast_bread",
+            "ing.breadcrumbs", "ing.barley", "ing.wheat_whole", "ing.rice_noodle", "ing.taftoon", "ing.oat").forEach { put(it, Allergen.GLUTEN) }
+        listOf("ing.tuna_can").forEach { put(it, Allergen.FISH) }
+        put("ing.shrimp", Allergen.SHELLFISH)
+        listOf("ing.sesame", "ing.tahini").forEach { put(it, Allergen.SESAME) }
+    }
+
+    fun allergens(r: Recipe, catalog: Map<String, Ingredient>): Set<Allergen> = r.ingredients.mapNotNull { line ->
+        val ing = catalog[line.ingredientId] ?: return@mapNotNull null
+        ALLERGEN_IDS[ing.id] ?: when {
+            ing.categoryId == "cat.dairy" -> Allergen.DAIRY
+            ing.categoryId == "cat.nut" -> Allergen.NUTS
+            ing.id == "grp.fish" || ing.parentId == "grp.fish" -> Allergen.FISH
+            else -> null
+        }
+    }.toSet()
+
+    /** Words that show a step tells the cook when meat, chicken, fish or egg is done. */
+    private val DONENESS = Regex("کاملاً (بپز|پخت|ببند|سفید)|مغز[^.؛]{0,20}(بپزد|پخته)|صورتی")
+    private val NEEDS_DONENESS_CATEGORY = "cat.meat"
+
     private const val MEAT_CATEGORY = "cat.meat"
+    private val DRIED_BEANS = setOf("ing.red_bean", "ing.pinto_bean", "ing.white_bean", "ing.fava_dried", "ing.chickpea", "grp.beans")
+
+    /** Same dish type and ≥80% the same required ingredients: likely a duplicate. */
+    fun nearDuplicates(recipes: List<Recipe>): List<Pair<String, String>> {
+        val sets = recipes.associate { r -> r.id to r.ingredients.filter { !it.optional && it.amountType != AmountType.TO_TASTE }.map { it.ingredientId }.toSet() }
+        val out = mutableListOf<Pair<String, String>>()
+        for ((i, a) in recipes.withIndex()) for (b in recipes.drop(i + 1)) {
+            if (a.dishType != b.dishType) continue
+            val x = sets.getValue(a.id); val y = sets.getValue(b.id)
+            if (x.isEmpty() || y.isEmpty()) continue
+            if ((x intersect y).size.toDouble() / (x union y).size >= 0.8) out += a.id to b.id
+        }
+        return out
+    }
+
     private val ANIMAL_CATEGORIES = setOf("cat.meat", "cat.dairy")
     private val ANIMAL_EXTRA = setOf("ing.honey", "ing.butter", "ing.solid_oil")
 
@@ -154,7 +213,22 @@ object RecipeRules {
             if (r.baseServings !in 1..12) errors += "$p: servings out of range"
             if (r.prepMinutes < 0 || r.cookMinutes < 0 || r.passiveMinutes < 0 || r.advancePrepMinutes < 0) errors += "$p: negative time"
             if (r.totalMinutes <= 0) errors += "$p: total time is zero"
-            if (r.steps.size < 2) errors += "$p: at least two steps"
+            if (r.steps.size !in 3..12) errors += "$p: 3 to 12 steps"
+            if (r.dishType !in DISH_TYPES) errors += "$p: dish type «${r.dishType}» is not one of ${DISH_TYPES.joinToString("، ")}"
+            if (r.prepMinutes + r.cookMinutes !in 5..240) errors += "$p: prep + cook must be 5–240 minutes"
+            // Food-safety lint (council, phase 5). These dishes never ship without the cue.
+            val all = (r.steps.map { it.text } + r.tips.orEmpty()).joinToString(" ")
+            val used = r.ingredients.mapNotNull { catalog[it.ingredientId] }
+            if (used.any { it.categoryId == NEEDS_DONENESS_CATEGORY && it.id != "ing.tuna_can" && it.id != "ing.sausage" } && !DONENESS.containsMatchIn(all)) {
+                errors += "$p: meat, chicken or fish without a doneness cue («کاملاً بپزد», «مغزش پخته»...)"
+            }
+            if (used.any { it.id in DRIED_BEANS || it.parentId == "grp.beans" } && "خیس" !in all) {
+                errors += "$p: dried beans need soaking («خیس») and a full boil"
+            }
+            if (used.any { it.id == "ing.kashk" || it.id == "ing.qurut" } && !Regex("بجوش|جوشانده|بجوشد").containsMatchIn(all)) {
+                errors += "$p: kashk must be boiled"
+            }
+            if ("زودپز" in all && "فشار" !in all) errors += "$p: pressure cooker step without a pressure safety note"
             if (r.ingredients.none { it.role == IngredientRole.MAIN && !it.optional }) errors += "$p: no required MAIN ingredient"
             val handTags = r.tags intersect COMPUTED
             if (handTags.isNotEmpty()) errors += "$p: tags ${handTags.joinToString()} are computed, not written by hand"
@@ -187,6 +261,8 @@ object RecipeRules {
                 }
             }
         }
+        bundle.recipes.groupBy { it.nameFa }.filter { it.value.size > 1 }.keys.forEach { errors += "duplicate recipe name «$it»" }
+        nearDuplicates(bundle.recipes).forEach { (a, b) -> errors += "$a and $b look like the same dish (same type, ≥80% same ingredients)" }
         for (s in bundle.substitutions) {
             if (catalog[s.fromIngredientId] == null) errors += "substitution from unknown ${s.fromIngredientId}"
             if (catalog[s.toIngredientId] == null) errors += "substitution to unknown ${s.toIngredientId}"

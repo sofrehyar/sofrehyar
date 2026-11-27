@@ -17,7 +17,8 @@ enum class IngredientRole { MAIN, SUPPORTING }
 /** «پیش‌نویس» until the owner has cooked it; «پخت‌آزموده» only after a real cook test. */
 enum class ReviewLevel(val faLabel: String) {
     DRAFT("پیش‌نویس؛ هنوز آزمایش نشده"),
-    TEXT_REVIEWED("بازبینی متنی"),
+    /** Shippable without a cook test; the label says so plainly (council, phase 5). */
+    TEXT_REVIEWED("دستور رایج خانگی؛ هنوز در آشپزخانهٔ ما آزمایش نشده"),
     COOK_TESTED("پخت‌آزموده"),
 }
 

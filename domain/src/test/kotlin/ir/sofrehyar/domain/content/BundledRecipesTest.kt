@@ -92,4 +92,21 @@ class BundledRecipesTest {
         )
         assertTrue(r.main.size >= 10, "only ${r.main.map { it.recipe.nameFa }}")
     }
+
+    @Test
+    fun releaseBuildsNeverShowDrafts() {
+        val release = RecipeRules.shippable(bundle, includeDrafts = false)
+        assertTrue(release.recipes.none { it.reviewLevel == ReviewLevel.DRAFT })
+        assertEquals(bundle.recipes.size, RecipeRules.shippable(bundle, includeDrafts = true).recipes.size)
+    }
+
+    @Test
+    fun everyDishTypeIsControlledAndAllergensAreFound() {
+        assertTrue(bundle.recipes.all { it.dishType in RecipeRules.DISH_TYPES })
+        val kuku = bundle.recipes.single { it.id == "rec.kuku_sibzamini" }
+        assertTrue(RecipeRules.Allergen.EGG in RecipeRules.allergens(kuku, catalog))
+        val kashk = bundle.recipes.single { it.id == "rec.kashk_bademjan" }
+        assertTrue(RecipeRules.Allergen.DAIRY in RecipeRules.allergens(kashk, catalog))
+        assertTrue(RecipeRules.Allergen.NUTS in RecipeRules.allergens(kashk, catalog), "walnut, even when optional")
+    }
 }

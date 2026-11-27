@@ -326,6 +326,13 @@ fun RecipeDetailScreen(
                     Fact("آماده‌سازی", RecipeText.minutes(recipe.prepMinutes), Modifier.weight(1f))
                     Fact("پخت", RecipeText.minutes(recipe.cookMinutes + recipe.passiveMinutes), Modifier.weight(1f))
                 }
+                if (s.allergens.isNotEmpty()) {
+                    HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 10.dp))
+                    Text(
+                        "حساسیت‌زا: ${s.allergens.joinToString("، ")}",
+                        style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary,
+                    )
+                }
             }
             AppCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {

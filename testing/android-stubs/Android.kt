@@ -5,4 +5,5 @@ abstract class Context {
     abstract val applicationContext: Context
     abstract val assets: AssetManager
     abstract val filesDir: java.io.File
+    abstract val applicationInfo: android.content.pm.ApplicationInfo
 }

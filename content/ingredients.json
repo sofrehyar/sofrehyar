@@ -1,5 +1,5 @@
 {
-  "contentVersion": 3,
+  "contentVersion": 4,
   "_comment": "کاتالوگ اولیه مواد. اعدادی که reviewNote دارند تقریبی‌اند و پیش از انتشار باید آشپز تأیید کند.",
   "categories": [
     {
@@ -152,6 +152,14 @@
       "parent": "grp.chicken"
     },
     {
+      "id": "grp.fish",
+      "nameFa": "ماهی",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "group": true,
+      "cost": "EXPENSIVE"
+    },
+    {
       "id": "ing.trout",
       "nameFa": "ماهی قزل‌آلا",
       "category": "cat.meat",
@@ -160,7 +168,8 @@
       "storage": "FREEZER",
       "aliases": [
         "قزل‌آلا"
-      ]
+      ],
+      "parent": "grp.fish"
     },
     {
       "id": "ing.tuna_can",
@@ -521,7 +530,7 @@
     {
       "id": "ing.barberry",
       "nameFa": "زرشک",
-      "category": "cat.nut",
+      "category": "cat.fruit",
       "dimension": "MASS",
       "storage": "FREEZER"
     },
@@ -661,13 +670,23 @@
       "storage": "PANTRY"
     },
     {
+      "id": "grp.beans",
+      "nameFa": "لوبیا (قرمز، چیتی یا سفید)",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "group": true,
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
       "id": "ing.red_bean",
       "nameFa": "لوبیا قرمز",
       "category": "cat.legume",
       "dimension": "MASS",
       "cost": "CHEAP",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "parent": "grp.beans"
     },
     {
       "id": "ing.pinto_bean",
@@ -676,7 +695,8 @@
       "dimension": "MASS",
       "cost": "CHEAP",
       "perishable": false,
-      "storage": "PANTRY"
+      "storage": "PANTRY",
+      "parent": "grp.beans"
     },
     {
       "id": "ing.mung_bean",
@@ -936,6 +956,458 @@
       "nameFa": "پیاز داغ",
       "category": "cat.other",
       "dimension": "MASS"
+    },
+    {
+      "id": "ing.white_fish",
+      "nameFa": "ماهی سفید",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "parent": "grp.fish",
+      "cost": "EXPENSIVE",
+      "aliases": [
+        "ماهی جنوب",
+        "شیر ماهی"
+      ]
+    },
+    {
+      "id": "ing.shrimp",
+      "nameFa": "میگو",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.lamb_shank",
+      "nameFa": "ماهیچه گوسفندی",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "aliases": [
+        "ماهیچه"
+      ]
+    },
+    {
+      "id": "ing.chicken_wing",
+      "nameFa": "بال مرغ",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "parent": "grp.chicken"
+    },
+    {
+      "id": "ing.lamb_liver",
+      "nameFa": "جگر گوسفندی",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "cost": "EXPENSIVE",
+      "aliases": [
+        "جگر"
+      ]
+    },
+    {
+      "id": "ing.okra",
+      "nameFa": "بامیه",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.celery",
+      "nameFa": "کرفس",
+      "category": "cat.veg",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.leek",
+      "nameFa": "تره",
+      "category": "cat.herb",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.turnip",
+      "nameFa": "شلغم",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 150
+    },
+    {
+      "id": "ing.radish",
+      "nameFa": "تربچه",
+      "category": "cat.veg",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.rhubarb",
+      "nameFa": "ریواس",
+      "category": "cat.veg",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.shallot",
+      "nameFa": "موسیر",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.fava_fresh",
+      "nameFa": "باقلای سبز (تازه یا یخ‌زده)",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "storage": "FREEZER",
+      "aliases": [
+        "باقلا",
+        "باقالی"
+      ]
+    },
+    {
+      "id": "ing.green_garlic",
+      "nameFa": "سیر تازه (ساقه سبز)",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "aliases": [
+        "سیر سبز"
+      ]
+    },
+    {
+      "id": "ing.grape_leaves",
+      "nameFa": "برگ مو",
+      "category": "cat.veg",
+      "dimension": "MASS",
+      "aliases": [
+        "برگ انگور"
+      ]
+    },
+    {
+      "id": "ing.sweet_potato",
+      "nameFa": "سیب‌زمینی شیرین",
+      "category": "cat.veg",
+      "dimension": "COUNT",
+      "gramsPerPiece": 250
+    },
+    {
+      "id": "ing.basil",
+      "nameFa": "ریحان",
+      "category": "cat.herb",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.tarragon",
+      "nameFa": "ترخون",
+      "category": "cat.herb",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.mint_fresh",
+      "nameFa": "نعناع تازه",
+      "category": "cat.herb",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.fenugreek_fresh",
+      "nameFa": "شنبلیله تازه",
+      "category": "cat.herb",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.dill_dried",
+      "nameFa": "شوید خشک",
+      "category": "cat.herb",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.quince",
+      "nameFa": "به",
+      "category": "cat.fruit",
+      "dimension": "COUNT",
+      "gramsPerPiece": 300,
+      "aliases": [
+        "بِه"
+      ]
+    },
+    {
+      "id": "ing.orange",
+      "nameFa": "پرتقال",
+      "category": "cat.fruit",
+      "dimension": "COUNT",
+      "gramsPerPiece": 200
+    },
+    {
+      "id": "ing.pomegranate",
+      "nameFa": "انار",
+      "category": "cat.fruit",
+      "dimension": "COUNT",
+      "gramsPerPiece": 300
+    },
+    {
+      "id": "ing.sour_grape",
+      "nameFa": "غوره",
+      "category": "cat.fruit",
+      "dimension": "MASS",
+      "storage": "FREEZER"
+    },
+    {
+      "id": "ing.prune",
+      "nameFa": "آلو بخارا",
+      "category": "cat.fruit",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY",
+      "aliases": [
+        "آلو خشک",
+        "آلو"
+      ]
+    },
+    {
+      "id": "ing.dried_apricot",
+      "nameFa": "برگه زردآلو",
+      "category": "cat.fruit",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.banana",
+      "nameFa": "موز",
+      "category": "cat.fruit",
+      "dimension": "COUNT",
+      "gramsPerPiece": 120
+    },
+    {
+      "id": "ing.white_bean",
+      "nameFa": "لوبیا سفید",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "parent": "grp.beans",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.fava_dried",
+      "nameFa": "باقلای خشک",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.soy_chunks",
+      "nameFa": "سویا",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.barley",
+      "nameFa": "جو پوست‌کنده",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY",
+      "aliases": [
+        "جو"
+      ]
+    },
+    {
+      "id": "ing.rice_noodle",
+      "nameFa": "رشته پلویی",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.rice_flour",
+      "nameFa": "آرد برنج",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.chickpea_flour",
+      "nameFa": "آرد نخودچی",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.wheat_whole",
+      "nameFa": "گندم پوست‌کنده",
+      "category": "cat.grain",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.taftoon",
+      "nameFa": "نان تافتون",
+      "category": "cat.grain",
+      "dimension": "COUNT",
+      "gramsPerPiece": 150
+    },
+    {
+      "id": "ing.cardamom",
+      "nameFa": "هل",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.ginger",
+      "nameFa": "زنجبیل",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.bay_leaf",
+      "nameFa": "برگ بو",
+      "category": "cat.spice",
+      "dimension": "COUNT",
+      "gramsPerPiece": 0.2,
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.coriander_seed",
+      "nameFa": "تخم گشنیز",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.orange_peel",
+      "nameFa": "خلال پوست پرتقال",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.rice_spice",
+      "nameFa": "ادویه پلویی",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.sesame",
+      "nameFa": "کنجد",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.nigella",
+      "nameFa": "سیاه‌دانه",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.paprika",
+      "nameFa": "پاپریکا",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.oregano",
+      "nameFa": "پونه کوهی",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.rose_petal",
+      "nameFa": "گل محمدی خشک",
+      "category": "cat.spice",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.tamarind",
+      "nameFa": "تمر هندی",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.grape_molasses",
+      "nameFa": "شیره انگور",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "gramsPerMl": 1.4,
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.tahini",
+      "nameFa": "ارده",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "gramsPerMl": 1.0,
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.sour_orange_juice",
+      "nameFa": "آب نارنج",
+      "category": "cat.sauce",
+      "dimension": "VOLUME"
+    },
+    {
+      "id": "ing.mustard",
+      "nameFa": "خردل",
+      "category": "cat.sauce",
+      "dimension": "MASS",
+      "gramsPerMl": 1.0
+    },
+    {
+      "id": "ing.almond",
+      "nameFa": "بادام",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.peanut",
+      "nameFa": "بادام‌زمینی",
+      "category": "cat.nut",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
+    },
+    {
+      "id": "ing.cream_cheese",
+      "nameFa": "پنیر خامه‌ای",
+      "category": "cat.dairy",
+      "dimension": "MASS"
+    },
+    {
+      "id": "ing.qurut",
+      "nameFa": "قره‌قوروت",
+      "category": "cat.dairy",
+      "dimension": "MASS",
+      "perishable": false,
+      "storage": "PANTRY"
     }
   ]
 }

@@ -20,6 +20,9 @@ jobs:
 
       - name: Pure Kotlin tests (dates, Persian text, inventory rules, bundled catalog)
         run: ./gradlew :core:common:test :domain:test
+      - name: Release content gate (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 scripts/check_release_content.py
 
       - name: Room tests (Robolectric) and app unit tests
         run: ./gradlew :core:data:testDebugUnitTest :app:testDebugUnitTest

@@ -11,6 +11,7 @@ import ir.sofrehyar.core.data.db.RecipeEntity
 import ir.sofrehyar.core.data.db.SofrehyarDatabase
 import ir.sofrehyar.domain.content.RecipeBundle
 import ir.sofrehyar.domain.content.RecipeJson
+import ir.sofrehyar.domain.content.RecipeRules
 import ir.sofrehyar.domain.model.Recipe
 import ir.sofrehyar.domain.model.Substitution
 import ir.sofrehyar.domain.recommend.CookRecord
@@ -42,7 +43,8 @@ class AssetRecipeRepository @Inject constructor(
             val text = context.assets.open(ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
             // Validated against the catalog in CI (BundledRecipesTest); not re-checked here, because
             // this runs during installation, before catalog reads are allowed.
-            RecipeJson.parse(text).also { bundle = it }
+            val debuggable = context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
+            RecipeRules.shippable(RecipeJson.parse(text), includeDrafts = debuggable).also { bundle = it }
         }
     }
 
