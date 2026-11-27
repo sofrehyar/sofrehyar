@@ -144,10 +144,12 @@ class FakeCookingPreferences(initial: CookingPreferences = CookingPreferences())
 
 class InMemoryHistory : CookingHistoryRepository {
     val rows = mutableMapOf<Long, CookRecord>()
+    private val count = MutableStateFlow(0)
     private var next = 1L
     override suspend fun record(recipeId: String, recipeName: String, servings: Int, cookedEpochDay: Long, nowMillis: Long): Long {
-        val id = next++; rows[id] = CookRecord(recipeId, cookedEpochDay); return id
+        val id = next++; rows[id] = CookRecord(recipeId, cookedEpochDay); count.value = rows.size; return id
     }
-    override suspend fun delete(historyId: Long) { rows.remove(historyId) }
+    override suspend fun delete(historyId: Long) { rows.remove(historyId); count.value = rows.size }
+    override fun changes(): Flow<Int> = count
     override suspend fun recent(sinceEpochDay: Long) = rows.values.filter { it.cookedEpochDay >= sinceEpochDay }
 }

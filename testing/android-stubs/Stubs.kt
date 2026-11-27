@@ -41,6 +41,7 @@ abstract class RoomDatabase {
     class Builder<T : RoomDatabase> {
         fun addCallback(cb: Callback): Builder<T> = this
         fun allowMainThreadQueries(): Builder<T> = this
+        fun addMigrations(vararg m: androidx.room.migration.Migration): Builder<T> = this
         fun build(): T = TODO()
     }
 }

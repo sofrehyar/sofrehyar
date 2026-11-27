@@ -28,6 +28,8 @@ import ir.sofrehyar.domain.fakes.InMemoryHistory
 import ir.sofrehyar.domain.fakes.InMemoryInventory
 import ir.sofrehyar.domain.fakes.InMemoryRecipes
 import ir.sofrehyar.domain.fakes.TODAY
+import ir.sofrehyar.domain.inventory.IngredientSearch
+import ir.sofrehyar.domain.inventory.InventoryManager
 import ir.sofrehyar.domain.model.IngredientRef
 import ir.sofrehyar.domain.model.InventoryItem
 import ir.sofrehyar.domain.model.StorageType
@@ -67,6 +69,7 @@ class RecipeScreenshotTest {
     private val history = InMemoryHistory()
     private val service = SuggestionsService(recipes, catalog, inventory, settings, prefs, history, clock)
     private val cooking = CookingService(inventory, history, catalog, clock)
+    private val manager = InventoryManager(inventory, catalog, IngredientSearch(catalog), clock)
 
     private fun add(id: String, q: Quantity?, storage: StorageType, expiry: Long? = null) = runBlocking {
         inventory.insert(
@@ -101,7 +104,7 @@ class RecipeScreenshotTest {
     }
 
     private fun suggestionsVm() = SuggestionsViewModel(service, prefs, favorites, catalog)
-    private fun detailVm() = RecipeDetailViewModel(recipes, service, cooking, favorites, prefs, inventory)
+    private fun detailVm() = RecipeDetailViewModel(recipes, service, cooking, favorites, prefs, inventory, manager, catalog)
 
     @Test fun home() {
         seed()
@@ -159,5 +162,18 @@ class RecipeScreenshotTest {
         compose.waitForIdle()
         vm.startCooking()
         save("17_cook_dialog", dialog = true)
+    }
+
+    /** «دارم» adds the missing item with an unknown amount, and the line updates. */
+    @Test fun haveButtonAddsTheItem() {
+        seed()
+        val vm = detailVm()
+        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kashk_bademjan", {}, { _, _ -> }, {}, vm = vm) } }
+        compose.waitForIdle()
+        vm.markHave("ing.mint_dried")
+        compose.waitForIdle()
+        val added = inventory.items.single { (it.ref as IngredientRef.Catalog).ingredientId == "ing.mint_dried" }
+        kotlin.test.assertNull(added.quantity)
+        save("18_recipe_detail_after_have")
     }
 }

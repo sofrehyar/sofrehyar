@@ -54,7 +54,9 @@ class AssetRecipeRepository @Inject constructor(
     suspend fun syncRows(nowMillis: Long) {
         val b = load()
         val dao = db.recipeDao()
-        if (dao.meta(KEY_VERSION)?.toIntOrNull() == b.contentVersion) return
+        // Skip only when the version AND the id set match: a recipe added without a version bump
+        // must still get its row, or favouriting or cooking it would fail its foreign key.
+        if (dao.meta(KEY_VERSION)?.toIntOrNull() == b.contentVersion && dao.ids().toSet() == b.recipes.map { it.id }.toSet()) return
         db.withTransaction {
             dao.upsert(b.recipes.map { it.toRow(b.contentVersion, nowMillis) })
             val gone = dao.ids().toSet() - b.recipes.map { it.id }.toSet()
@@ -95,6 +97,8 @@ class RoomCookingHistoryRepository @Inject constructor(private val db: Sofrehyar
         db.historyDao().insert(CookingHistoryEntity(0, recipeId, recipeName, servings, nowMillis, cookedEpochDay))
 
     override suspend fun delete(historyId: Long) = db.historyDao().delete(historyId)
+
+    override fun changes(): Flow<Int> = db.historyDao().observeCount()
 
     override suspend fun recent(sinceEpochDay: Long): List<CookRecord> =
         db.historyDao().since((sinceEpochDay - 1) * 86_400_000L)

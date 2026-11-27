@@ -10,6 +10,12 @@ import ir.sofrehyar.domain.repository.RecipeRepository
 import ir.sofrehyar.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 /** Everything a screen needs to show suggestions for the current inventory and choices. */
 data class SuggestionsState(
@@ -28,6 +34,10 @@ class SuggestionsService(
     private val preferences: CookingPreferencesRepository,
     private val history: CookingHistoryRepository,
     private val clock: Clock,
+    /** Emits now and then (production: every minute) so a date change re-evaluates expiry. */
+    private val ticks: Flow<Unit> = flowOf(Unit),
+    /** Where the evaluation runs; production passes Dispatchers.Default to keep it off the main thread. */
+    private val computeOn: CoroutineContext = EmptyCoroutineContext,
 ) {
     private var engine: RecommendationEngine? = null
 
@@ -35,8 +45,13 @@ class SuggestionsService(
         engine ?: RecommendationEngine(catalog.ingredients().associateBy { it.id }, recipes.substitutions()).also { engine = it }
 
     fun observe(): Flow<SuggestionsState> =
-        combine(inventory.observeAll(), settings.observeInventorySettings(), preferences.observe()) { items, inv, prefs ->
-            val today = clock.todayEpochDay()
+        combine(
+            inventory.observeAll(),
+            settings.observeInventorySettings(),
+            preferences.observe(),
+            history.changes(),
+            ticks.map { clock.todayEpochDay() }.distinctUntilChanged(),
+        ) { items, inv, prefs, _, today ->
             val eng = engine()
             val all = recipes.recipes()
             val s = EngineSettings(
@@ -47,7 +62,7 @@ class SuggestionsService(
             val rec = eng.recommend(all, items, s, cooked, today)
             val byId = (rec.main + rec.excluded + rec.unsuitable).associateBy { it.recipe.id }
             SuggestionsState(prefs, rec, items.isEmpty(), byId)
-        }
+        }.flowOn(computeOn)
 
     /** One recipe for a chosen number of servings (recipe detail screen). */
     suspend fun evaluate(recipe: Recipe, servings: Int, prefs: CookingPreferences): Suggestion {

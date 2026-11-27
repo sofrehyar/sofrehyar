@@ -123,10 +123,16 @@ class RecommendationEngineTest {
         assertEquals(RecipeStatus.READY, kukuS.status); assertEquals(100, kukuS.score)
         assertEquals(RecipeStatus.PROBABLY, stewS.status); assertEquals(102, stewS.score) // +15 chicken, −3 paste, −10 time
         assertEquals(RecipeStatus.PARTIAL, omeletteS.status); assertEquals(70, omeletteS.score) // two MAIN shortages
-        assertTrue("سینه مرغ را زودتر مصرف می‌کند" in stewS.reasons)
+        assertTrue("از سینه مرغ نزدیک انقضا استفاده می‌کند" in stewS.reasons)
+        assertEquals(listOf("سینه مرغ"), stewS.usesExpiring)
         assertTrue("مقدار رب گوجه‌فرنگی را بررسی کنید" in stewS.reasons)
         assertTrue("۵ دقیقه بیشتر از وقت شما" in stewS.reasons)
-        assertEquals("فقط ۲ عدد تخم‌مرغ و ۱ عدد گوجه‌فرنگی کم دارید", omeletteS.reasons.last())
+        // Fixed order: unknown amounts, then the expiring bonus, then time.
+        assertEquals(
+            listOf("مقدار رب گوجه‌فرنگی را بررسی کنید", "از سینه مرغ نزدیک انقضا استفاده می‌کند", "۵ دقیقه بیشتر از وقت شما"),
+            stewS.reasons,
+        )
+        assertEquals("فقط ۲ عدد تخم‌مرغ و ۱ عدد گوجه‌فرنگی کم دارید", omeletteS.reasons.first())
 
         val estamboliS = r.excluded.single()
         assertEquals("استانبولی پلو", estamboliS.recipe.nameFa)
@@ -136,6 +142,7 @@ class RecommendationEngineTest {
         assertEquals("بورانی اسفناج", boraniS.recipe.nameFa)
         // Expired yogurt is not counted at all: missing, like the spinach.
         assertEquals(listOf(LineStatus.Missing, LineStatus.Missing), boraniS.lines.map { it.status })
+        assertTrue(boraniS.reasons.first().endsWith("در موجودی ثبت نشده"), boraniS.reasons.toString())
     }
 
     @Test
@@ -237,5 +244,12 @@ class RecommendationEngineTest {
         assertTrue(r.main.isEmpty())
         assertNull(r.main.firstOrNull())
         assertEquals(recipes.size, r.unsuitable.size + r.excluded.size)
+    }
+
+    @Test
+    fun persianListJoinsWithCommasAndVa() {
+        assertEquals("الف", RecommendationEngine.persianList(listOf("الف")))
+        assertEquals("الف و ب", RecommendationEngine.persianList(listOf("الف", "ب")))
+        assertEquals("الف، ب و ج", RecommendationEngine.persianList(listOf("الف", "ب", "ج")))
     }
 }

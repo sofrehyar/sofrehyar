@@ -23,6 +23,8 @@ import ir.sofrehyar.core.data.content.ContentGate
 import ir.sofrehyar.core.data.content.ContentInstaller
 import ir.sofrehyar.domain.recommend.CookingHistoryRepository
 import ir.sofrehyar.domain.recommend.CookingService
+import ir.sofrehyar.domain.recommend.TransactionRunner
+import androidx.room.withTransaction
 import ir.sofrehyar.domain.recommend.SuggestionsService
 import ir.sofrehyar.domain.repository.CookingPreferencesRepository
 import ir.sofrehyar.domain.repository.FavoritesRepository
@@ -38,6 +40,8 @@ import ir.sofrehyar.domain.repository.InventoryRepository
 import ir.sofrehyar.domain.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flow
 import java.time.LocalDate
 import javax.inject.Singleton
 
@@ -96,11 +100,23 @@ object DataModule {
     fun suggestions(
         recipes: RecipeRepository, catalog: CatalogRepository, inventory: InventoryRepository, settings: SettingsRepository,
         prefs: CookingPreferencesRepository, history: CookingHistoryRepository, clock: Clock,
-    ) = SuggestionsService(recipes, catalog, inventory, settings, prefs, history, clock)
+    ) = SuggestionsService(
+        recipes, catalog, inventory, settings, prefs, history, clock,
+        ticks = flow { while (true) { emit(Unit); delay(60_000) } },
+        computeOn = Dispatchers.Default,
+    )
 
     @Provides @Singleton
-    fun cooking(inventory: InventoryRepository, history: CookingHistoryRepository, catalog: CatalogRepository, clock: Clock) =
-        CookingService(inventory, history, catalog, clock)
+    fun cooking(
+        inventory: InventoryRepository, history: CookingHistoryRepository, catalog: CatalogRepository, clock: Clock,
+        settings: SettingsRepository, db: SofrehyarDatabase,
+    ) = CookingService(
+        inventory, history, catalog, clock,
+        settings = { settings.inventorySettings() },
+        transaction = object : TransactionRunner {
+            override suspend fun <T> run(block: suspend () -> T): T = db.withTransaction { block() }
+        },
+    )
 
     @Provides @Singleton
     fun contentInstaller(

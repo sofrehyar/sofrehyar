@@ -147,6 +147,9 @@ interface CookingHistoryDao {
     @Query("DELETE FROM cooking_history WHERE id = :id")
     suspend fun delete(id: Long)
 
+    @Query("SELECT COUNT(*) FROM cooking_history")
+    fun observeCount(): Flow<Int>
+
     @Query("SELECT * FROM cooking_history WHERE cookedAtMillis >= :sinceMillis")
     suspend fun since(sinceMillis: Long): List<CookingHistoryEntity>
 }

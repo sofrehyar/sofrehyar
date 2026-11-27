@@ -43,17 +43,17 @@ class FormatTest {
 
     @Test
     fun subtitlesMatchTheDesign() {
-        assertEquals("۵۰۰ گرم · یخچال", Format.subtitle(row(ExpiryState.SOON, 2, Quantity(500.0, MeasureUnit.GRAM))))
+        assertEquals("۵۰۰ گرم، یخچال", Format.subtitle(row(ExpiryState.SOON, 2, Quantity(500.0, MeasureUnit.GRAM))))
         assertEquals(
-            "مقدار ثبت نشده · یخچال · باز شده از ۳ روز پیش",
+            "مقدار ثبت نشده، یخچال، باز شده از ۳ روز پیش",
             Format.subtitle(row(ExpiryState.NO_DATE, null, opened = 3)),
         )
         assertEquals(
-            "۱ کیلوگرم · کابینت · بدون تاریخ انقضا",
+            "۱ کیلوگرم، کابینت، بدون تاریخ انقضا",
             Format.subtitle(row(ExpiryState.NO_DATE, null, Quantity(1.0, MeasureUnit.KILOGRAM), StorageType.PANTRY)),
         )
         // A cold item that needs a date gets the reminder line instead of «بدون تاریخ انقضا».
-        assertEquals("مقدار ثبت نشده · یخچال", Format.subtitle(row(ExpiryState.NO_DATE, null, reminder = true)))
+        assertEquals("مقدار ثبت نشده، یخچال", Format.subtitle(row(ExpiryState.NO_DATE, null, reminder = true)))
     }
 
     @Test

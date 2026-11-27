@@ -297,3 +297,24 @@ fun BottomActions(content: @Composable androidx.compose.foundation.layout.RowSco
         )
     }
 }
+
+/**
+ * One line of a list. The marker is a short bar, not «•»: next to Persian digits a dot reads
+ * as a zero («• ۴» looks like «۴۰»).
+ */
+@Composable
+fun ListLine(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Palette.TextSecondary,
+    style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodySmall,
+) {
+    Row(modifier, verticalAlignment = Alignment.Top) {
+        Box(
+            Modifier.padding(top = 9.dp).size(width = 8.dp, height = 2.dp)
+                .background(color.copy(alpha = 0.6f), RoundedCornerShape(1.dp)),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = style, color = color)
+    }
+}

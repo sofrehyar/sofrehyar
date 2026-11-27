@@ -45,7 +45,7 @@ object Format {
         else -> "${fa(days)} روز پیش"
     }
 
-    /** «۵۰۰ گرم · یخچال · باز شده از ۳ روز پیش». */
+    /** «۵۰۰ گرم، یخچال، باز شده از ۳ روز پیش». */
     fun subtitle(row: InventoryRow): String {
         val parts = mutableListOf<String>()
         parts += row.item.quantity?.format() ?: "مقدار ثبت نشده"
@@ -54,7 +54,7 @@ object Format {
         if (row.item.expiryEpochDay == null && !row.needsDateReminder && row.daysSinceOpened == null) {
             parts += "بدون تاریخ انقضا"
         }
-        return parts.joinToString(" · ")
+        return parts.joinToString("، ")
     }
 
     const val DATE_REMINDER = "تاریخ ثبت نشده؛ وضعیت را بررسی کنید"

@@ -27,7 +27,7 @@ enum class RecipeStatus(val faLabel: String) {
     READY("قابل تهیه"),
     PROBABLY("احتمالاً قابل تهیه"),
     PARTIAL("کمبود جزئی"),
-    UNSUITABLE("فعلاً نامناسب"),
+    UNSUITABLE("فعلاً مواد کافی نیست"),
 }
 
 /** Why a recipe that could be cooked is kept out of the main list (it still appears in search). */
@@ -46,6 +46,20 @@ sealed interface LineStatus {
     data class Substituted(val rule: Substitution) : LineStatus
     data object Optional : LineStatus
 }
+
+/**
+ * What cooking this dish takes from one ingredient, summed over every line that uses it and,
+ * for a substitute, converted with the rule's ratio. [base] is in the base unit (g, ml, piece)
+ * of [dimension]; null means nothing to deduct («به میزان لازم» or an unconvertible unit).
+ */
+data class IngredientNeed(
+    val ingredientId: String,
+    val dimension: Dimension,
+    val base: Double?,
+    val status: LineStatus,
+    /** Matching inventory items, in the order to use them. */
+    val itemIds: List<Long>,
+)
 
 data class LineResult(
     val ingredient: RecipeIngredient,
@@ -67,6 +81,10 @@ data class Suggestion(
     val reasons: List<String>,
     val exclusion: Exclusion? = null,
     val needsThawing: Boolean = false,
+    /** Names of inventory ingredients near expiry that this dish uses up (home «زودتر استفاده کنید» card). */
+    val usesExpiring: List<String> = emptyList(),
+    /** One entry per ingredient, for deducting after cooking. */
+    val needs: List<IngredientNeed> = emptyList(),
 ) {
     val shortLines: List<LineResult> get() = lines.filter { it.status is LineStatus.Short || it.status == LineStatus.Missing }
     val unknownLines: List<LineResult> get() = lines.filter { it.status == LineStatus.Unknown }
@@ -141,7 +159,13 @@ class RecommendationEngine(
             it.ref is IngredientRef.Catalog && InventoryRules.expiryState(it, today, settings.inventory).isUsable
         }
         val factor = servings.toDouble() / recipe.baseServings
-        val reasons = mutableListOf<String>()
+        // Reasons are collected by kind and joined in a fixed order: what is short comes first,
+        // because that is what the user most needs to know; good news comes after.
+        val shortReasons = mutableListOf<String>()
+        val unknownReasons = mutableListOf<String>()
+        val substituteReasons = mutableListOf<String>()
+        val expiringNames = mutableListOf<String>()
+        val laterReasons = mutableListOf<String>()
         var score = 100
         var needsThawing = false
         val bonusItems = mutableSetOf<Long>()
@@ -152,10 +176,20 @@ class RecommendationEngine(
 
         val lineResults = mutableListOf<LineResult>()
         val statusById = mutableMapOf<String, Pair<LineStatus, List<Long>>>()
+        val needs = mutableListOf<IngredientNeed>()
         for ((id, need) in aggregated) {
             statusById[id] = match(id, need, usable, settings, recipe, factor, today).also { (status, items) ->
-                if (status == LineStatus.Enough || status is LineStatus.Substituted) {
-                    val allocation = allocate(id, need, usable.filter { it.id in items }, today, settings)
+                // For a substitute, everything below works on the substitute's converted amount.
+                val target = if (status is LineStatus.Substituted) substituteNeed(id, need, status.rule) else need
+                needs += IngredientNeed(
+                    (status as? LineStatus.Substituted)?.rule?.toIngredientId ?: id,
+                    target.dimension,
+                    if (target.presenceOnly || target.unconvertible) null else target.base,
+                    status, items,
+                )
+                // Unknown amounts are allocated too: a frozen item of unknown amount still needs thawing.
+                if (status == LineStatus.Enough || status is LineStatus.Substituted || status == LineStatus.Unknown) {
+                    val allocation = allocate(id, target, usable.filter { it.id in items }, today, settings)
                     if (allocation.usesFreezer) needsThawing = true
                     for (a in allocation.parts) {
                         if (a.item.storage == StorageType.FREEZER || a.item.id in bonusItems) continue
@@ -170,7 +204,7 @@ class RecommendationEngine(
                         if (bonus > 0) {
                             score += bonus
                             bonusItems += a.item.id
-                            reasons += "${name(id)} را زودتر مصرف می‌کند"
+                            expiringNames += name(id)
                         }
                     }
                 }
@@ -198,11 +232,11 @@ class RecommendationEngine(
                 LineStatus.Unknown -> {
                     unknown++
                     score -= 3
-                    reasons += "مقدار ${name(id)} را بررسی کنید"
+                    unknownReasons += "مقدار ${name(id)} را بررسی کنید"
                 }
                 is LineStatus.Substituted -> {
                     score -= 5
-                    reasons += "به‌جای ${name(id)}: ${name(status.rule.toIngredientId)}"
+                    substituteReasons += "به‌جای ${name(id)}: ${name(status.rule.toIngredientId)}"
                 }
                 else -> {}
             }
@@ -215,10 +249,16 @@ class RecommendationEngine(
         }
         if (status == RecipeStatus.PARTIAL) {
             val missing = perIngredient.filter { it.second is LineStatus.Short || it.second == LineStatus.Missing }
-            reasons += "فقط " + missing.joinToString(" و ") { (id, s) ->
+            shortReasons += "فقط " + missing.joinToString(" و ") { (id, s) ->
                 val q = (s as? LineStatus.Short)?.missing
                 if (q != null) "${q.format()} ${name(id)}" else name(id)
             } + " کم دارید"
+        } else if (status == RecipeStatus.UNSUITABLE) {
+            // «ثبت نشده», not «ندارید»: the user may simply not have recorded it.
+            val absent = perIngredient.filter { it.second == LineStatus.Missing }.map { name(it.first) }
+            val short = perIngredient.filter { it.second is LineStatus.Short }.map { name(it.first) }
+            if (absent.isNotEmpty()) shortReasons += "${persianList(absent)} در موجودی ثبت نشده"
+            if (short.isNotEmpty()) shortReasons += "${persianList(short)} کم است"
         }
 
         val t = settings.maxMinutes
@@ -227,7 +267,7 @@ class RecommendationEngine(
             val over = recipe.totalMinutes - t
             if (over > 0) {
                 score -= 10
-                reasons += "${PersianDigits.toPersian(over)} دقیقه بیشتر از وقت شما"
+                laterReasons += "${PersianDigits.toPersian(over)} دقیقه بیشتر از وقت شما"
             }
             exclusion = when {
                 recipe.advancePrepMinutes > 0 -> Exclusion.ADVANCE_PREP
@@ -238,11 +278,15 @@ class RecommendationEngine(
         }
         if (history.any { it.recipeId == recipe.id && today - it.cookedEpochDay in 0..6 }) {
             score -= 10
-            reasons += "این هفته پخته‌اید"
+            laterReasons += "این هفته پخته‌اید"
         }
         if (recipe.dishType in settings.preferredDishTypes) score += 5
 
-        return Suggestion(recipe, servings, status, score, lineResults, reasons.distinct(), exclusion, needsThawing)
+        val names = expiringNames.distinct()
+        val reasons = shortReasons + unknownReasons + substituteReasons +
+            (if (names.isEmpty()) emptyList() else listOf("از ${persianList(names)} نزدیک انقضا استفاده می‌کند")) +
+            laterReasons
+        return Suggestion(recipe, servings, status, score, lineResults, reasons.distinct(), exclusion, needsThawing, names, needs)
     }
 
     // ---------------------------------------------------------------------------------------
@@ -320,18 +364,20 @@ class RecommendationEngine(
         }
         if (rule != null) {
             val subItems = candidates(rule.toIngredientId, usable)
-            val subNeed = AggregatedNeed(
-                dimensionOf(rule.toIngredientId),
-                need.base?.let { convertForSubstitute(it, id, rule) },
-                need.presenceOnly,
-                need.unconvertible,
-            )
+            val subNeed = substituteNeed(id, need, rule)
             if (check(subNeed, subItems, settings, today) == LineStatus.Enough) {
                 return LineStatus.Substituted(rule) to orderForUse(subItems, today, settings).map { it.id }
             }
         }
         return direct to orderForUse(items, today, settings).map { it.id }
     }
+
+    private fun substituteNeed(id: String, need: AggregatedNeed, rule: Substitution) = AggregatedNeed(
+        dimensionOf(rule.toIngredientId),
+        need.base?.let { convertForSubstitute(it, id, rule) },
+        need.presenceOnly,
+        need.unconvertible,
+    )
 
     private fun convertForSubstitute(base: Double, fromId: String, rule: Substitution): Double? {
         val from = Quantity(base / 1.0, baseUnit(dimensionOf(fromId)))
@@ -402,5 +448,12 @@ class RecommendationEngine(
             compareBy<Suggestion> { it.status.ordinal }
                 .thenByDescending { it.score }
                 .thenBy { PersianCollation.sortKey(it.recipe.nameFa) }
+
+        /** «الف»، «الف و ب»، «الف، ب و ج». */
+        fun persianList(items: List<String>): String = when (items.size) {
+            0 -> ""
+            1 -> items[0]
+            else -> items.dropLast(1).joinToString("، ") + " و " + items.last()
+        }
     }
 }

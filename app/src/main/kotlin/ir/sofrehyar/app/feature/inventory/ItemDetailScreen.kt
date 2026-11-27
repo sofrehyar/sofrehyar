@@ -100,7 +100,7 @@ fun ItemDetailScreen(
                 }
                 Text(
                     "آخرین تأیید: ${Format.daysAgo(today - item.lastConfirmedEpochDay)}" +
-                        if (row.isStale) " · مقدارش را دوباره نگاه کنید" else "",
+                        if (row.isStale) "، مقدارش را دوباره نگاه کنید" else "",
                     style = MaterialTheme.typography.bodySmall,
                     color = if (row.isStale) Palette.AmberText else Palette.TextSecondary,
                 )

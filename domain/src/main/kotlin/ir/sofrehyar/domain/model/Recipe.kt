@@ -21,7 +21,7 @@ enum class ReviewLevel(val faLabel: String) {
     COOK_TESTED("پخت‌آزموده"),
 }
 
-enum class Difficulty(val faName: String) { EASY("ساده"), MEDIUM("متوسط"), HARD("زمان‌بر") }
+enum class Difficulty(val faName: String) { EASY("ساده"), MEDIUM("متوسط"), HARD("پرزحمت") }
 
 data class RecipeIngredient(
     /** A catalog ingredient or a group such as «grp.stew_meat». */

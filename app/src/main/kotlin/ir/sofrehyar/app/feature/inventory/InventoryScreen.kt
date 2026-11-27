@@ -120,7 +120,7 @@ fun InventoryScreen(
                         }
                         AppCard(border = Palette.AmberBg, background = Palette.AmberBg, onClick = onOpenExpiring) {
                             Text("نیاز به توجه", style = MaterialTheme.typography.titleSmall, color = Palette.AmberText)
-                            Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Palette.AmberText)
+                            Text(parts.joinToString("، "), style = MaterialTheme.typography.bodySmall, color = Palette.AmberText)
                         }
                     }
                 }

@@ -14,14 +14,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ir.sofrehyar.app.ui.components.AppCard
+import ir.sofrehyar.app.ui.components.ListLine
 import ir.sofrehyar.app.ui.theme.Palette
 import ir.sofrehyar.core.common.PersianDigits
 import ir.sofrehyar.domain.model.Recipe
+import ir.sofrehyar.domain.model.IngredientRole
+import ir.sofrehyar.domain.recommend.Exclusion
+import ir.sofrehyar.domain.recommend.LineStatus
 import ir.sofrehyar.domain.recommend.RecipeStatus
+import ir.sofrehyar.domain.recommend.RecommendationEngine
 import ir.sofrehyar.domain.recommend.Suggestion
 
 object RecipeText {
@@ -37,13 +40,21 @@ object RecipeText {
     }
 
     fun meta(r: Recipe, servings: Int): String =
-        "${minutes(r.totalMinutes)} · ${PersianDigits.toPersian(servings)} نفر · ${r.difficulty.faName}"
+        "${minutes(r.totalMinutes)}، ${PersianDigits.toPersian(servings)} نفر، ${r.difficulty.faName}"
+
+    /** «با عدس و پیاز شما»: the main ingredients this dish takes from the inventory. */
+    fun uses(s: Suggestion): String? {
+        val names = s.lines
+            .filter { it.ingredient.role == IngredientRole.MAIN && (it.status == LineStatus.Enough || it.status is LineStatus.Substituted) }
+            .map { it.name }.distinct().take(3)
+        return if (names.isEmpty()) null else "با ${RecommendationEngine.persianList(names)} شما"
+    }
 
     fun statusHelper(s: RecipeStatus): String = when (s) {
         RecipeStatus.READY -> "همه مواد موجود است"
         RecipeStatus.PROBABLY -> "همه مواد را دارید، ولی مقدار بعضی ثبت نشده"
         RecipeStatus.PARTIAL -> "یکی دو ماده کم است یا مقدارش کافی نیست"
-        RecipeStatus.UNSUITABLE -> "چند ماده اصلی را ندارید"
+        RecipeStatus.UNSUITABLE -> "چند ماده اصلی در موجودی ثبت نشده"
     }
 }
 
@@ -71,7 +82,7 @@ fun RecipeCard(s: Suggestion, onOpen: () -> Unit, showStatus: Boolean = true, ma
     AppCard(onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(s.recipe.nameFa, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                Text(s.recipe.nameFa, style = MaterialTheme.typography.titleSmall)
                 Text(RecipeText.meta(s.recipe, s.servings), style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
             }
             if (showStatus) {
@@ -80,12 +91,15 @@ fun RecipeCard(s: Suggestion, onOpen: () -> Unit, showStatus: Boolean = true, ma
             }
         }
         val lines = buildList {
-            s.exclusion?.let { add(it.faReason) }
-            addAll(s.reasons.take(maxReasons))
-        }
+            // TOO_LONG already has the specific «N دقیقه بیشتر از وقت شما» among the reasons.
+            s.exclusion?.takeIf { it != Exclusion.TOO_LONG }?.let { add(it.faReason) }
+            addAll(s.reasons)
+            // A ready dish with nothing to say still tells the user why it is here.
+            if (isEmpty()) RecipeText.uses(s)?.let { add(it) }
+        }.take(maxReasons + if (s.exclusion != null && s.exclusion != Exclusion.TOO_LONG) 1 else 0)
         if (lines.isNotEmpty()) {
             Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                lines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary) }
+                lines.forEach { ListLine(it) }
             }
         }
     }

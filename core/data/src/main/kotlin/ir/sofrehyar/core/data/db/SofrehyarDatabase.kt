@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    version = 1,
+    version = 2,
     exportSchema = true,
     entities = [
         IngredientCategoryEntity::class,
@@ -40,6 +40,7 @@ abstract class SofrehyarDatabase : RoomDatabase() {
         fun build(context: Context): SofrehyarDatabase =
             Room.databaseBuilder(context.applicationContext, SofrehyarDatabase::class.java, NAME)
                 .addCallback(InventoryIntegrity)
+                .addMigrations(*Migrations.ALL)
                 .build()
 
         fun inMemory(context: Context): SofrehyarDatabase =

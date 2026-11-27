@@ -8,6 +8,9 @@ import ir.sofrehyar.domain.model.InventoryItem
 import ir.sofrehyar.domain.model.InventorySettings
 import ir.sofrehyar.domain.repository.Clock
 import ir.sofrehyar.domain.repository.InventoryRepository
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
 /** One planned deduction, shown to the user before anything changes. */
 data class Deduction(
@@ -35,6 +38,8 @@ interface CookingHistoryRepository {
     suspend fun record(recipeId: String, recipeName: String, servings: Int, cookedEpochDay: Long, nowMillis: Long): Long
     suspend fun delete(historyId: Long)
     suspend fun recent(sinceEpochDay: Long): List<CookRecord>
+    /** Emits whenever a cook is recorded or undone. */
+    fun changes(): Flow<Int>
 }
 
 /**
@@ -42,83 +47,109 @@ interface CookingHistoryRepository {
  * deduct only from the items used in matching, earliest expiry first; never from expired items;
  * «به میزان لازم» and staples are not deducted; using more than recorded sets the item to zero.
  */
+/** Runs a block atomically; the data layer backs it with a database transaction. */
+interface TransactionRunner {
+    suspend fun <T> run(block: suspend () -> T): T
+
+    companion object {
+        val NONE = object : TransactionRunner {
+            override suspend fun <T> run(block: suspend () -> T): T = block()
+        }
+    }
+}
+
 class CookingService(
     private val inventory: InventoryRepository,
     private val history: CookingHistoryRepository,
     private val catalogRepository: ir.sofrehyar.domain.repository.CatalogRepository,
     private val clock: Clock,
-    private val settings: InventorySettings = InventorySettings(),
+    private val settings: suspend () -> InventorySettings = { InventorySettings() },
+    private val transaction: TransactionRunner = TransactionRunner.NONE,
 ) {
 
+    /**
+     * One deduction per inventory item, however many recipe lines use it. Needs come from the
+     * engine already summed per ingredient and converted for substitutes; each item's remaining
+     * amount is tracked across ingredients so nothing is taken twice.
+     */
     suspend fun plan(s: Suggestion): CookingPlan {
         val catalog: Map<String, Ingredient> = catalogRepository.ingredients().associateBy { it.id }
         val today = clock.todayEpochDay()
+        val inv = settings()
         val items = inventory.getAll().associateBy { it.id }
-        val deductions = mutableListOf<Deduction>()
-        val ask = mutableListOf<Deduction>()
-        for (line in s.lines) {
-            val usable = line.status == LineStatus.Enough || line.status is LineStatus.Substituted || line.status == LineStatus.Unknown
-            if (!usable || line.itemIds.isEmpty()) continue
-            val ingredientId = (line.status as? LineStatus.Substituted)?.rule?.toIngredientId ?: line.ingredient.ingredientId
-            val need = line.need
-            val dim = catalog[ingredientId]?.dimension ?: continue
-            val recipeIngredient = catalog[line.ingredient.ingredientId] ?: continue
-            // The need is in the recipe line's unit; for a substitute, convert with the original's bridge.
-            val needBase = need?.toBaseIn(dim, recipeIngredient.bridge)
-            var left = needBase ?: continue // «به میزان لازم»: nothing to deduct
-            for (id in line.itemIds) {
+        val remaining = mutableMapOf<Long, Double>() // item id → amount left, in the item's own unit
+        val taken = linkedMapOf<Long, Double>()      // item id → amount to deduct, in the item's own unit
+        val ask = linkedMapOf<Long, Deduction>()
+        for (need in s.needs) {
+            val deductible = need.status == LineStatus.Enough || need.status is LineStatus.Substituted ||
+                need.status == LineStatus.Unknown || need.status is LineStatus.Short
+            if (!deductible) continue
+            var left = need.base ?: continue // «به میزان لازم»: nothing to deduct
+            for (id in need.itemIds) {
                 if (left <= 1e-9) break
                 val item = items[id] ?: continue
-                if (!InventoryRules.expiryState(item, today, settings).isUsable) continue
-                val itemIngredient = catalog[(item.ref as IngredientRef.Catalog).ingredientId] ?: continue
-                val q = item.quantity
-                val name = itemIngredient.nameFa
+                if (!InventoryRules.expiryState(item, today, inv).isUsable) continue
+                val ing = catalog[(item.ref as IngredientRef.Catalog).ingredientId] ?: continue
+                // Unknown or stale amount: ask instead of guessing.
+                val q = InventoryRules.effectiveQuantity(item, today, inv)
                 if (q == null) {
-                    ask += Deduction(item, name, null, finishes = false)
+                    ask.getOrPut(id) { Deduction(item, ing.nameFa, null, finishes = false) }
                     left = 0.0
                     continue
                 }
-                val haveBase = q.toBaseIn(dim, itemIngredient.bridge) ?: continue
-                val takeBase = minOf(haveBase, left)
-                // Express the deduction in the item's own unit.
-                val take = Quantity(takeBase * (q.amount / haveBase), q.unit)
-                deductions += Deduction(item, name, take, finishes = haveBase - takeBase < 1e-6)
-                left -= takeBase
+                val perUnit = (q.toBaseIn(need.dimension, ing.bridge) ?: continue) / q.amount
+                val have = remaining.getOrPut(id) { q.amount }
+                if (have <= 1e-9) continue
+                val takeOwn = minOf(have, left / perUnit)
+                remaining[id] = have - takeOwn
+                taken[id] = (taken[id] ?: 0.0) + takeOwn
+                left -= takeOwn * perUnit
             }
         }
-        return CookingPlan(s.recipe.id, s.recipe.nameFa, s.servings, deductions, ask.distinctBy { it.item.id })
+        val deductions = taken.map { (id, amount) ->
+            val item = items.getValue(id)
+            val ing = catalog.getValue((item.ref as IngredientRef.Catalog).ingredientId)
+            Deduction(item, ing.nameFa, Quantity(amount, item.quantity!!.unit), finishes = remaining.getValue(id) < 1e-6)
+        }
+        return CookingPlan(s.recipe.id, s.recipe.nameFa, s.servings, deductions, ask.values.filter { it.item.id !in taken })
     }
 
     /**
-     * Applies the plan. [finishedAsked] are the «ask» items the user said are finished.
-     * Returns what is needed to undo.
+     * Applies the plan in one transaction, and is not cancelled half-way if the screen closes.
+     * [finishedAsked] are the «ask» items the user said are finished. Returns what undo needs.
      */
-    suspend fun cook(plan: CookingPlan, finishedAsked: Set<Long>): CookResult {
-        val before = mutableListOf<InventoryItem>()
-        val now = clock.nowMillis()
-        val today = clock.todayEpochDay()
-        for (d in plan.deductions) {
-            val current = inventory.get(d.item.id) ?: continue
-            before += current
-            val q = current.quantity ?: continue
-            val left = q.minusClamped(d.amount!!)
-            if (left.isZero()) inventory.delete(current.id)
-            else inventory.update(current.copy(quantity = left, lastConfirmedEpochDay = today, updatedAtMillis = now))
+    suspend fun cook(plan: CookingPlan, finishedAsked: Set<Long>): CookResult = withContext(NonCancellable) {
+        transaction.run {
+            val now = clock.nowMillis()
+            val today = clock.todayEpochDay()
+            val before = linkedMapOf<Long, InventoryItem>()
+            val historyId = history.record(plan.recipeId, plan.recipeName, plan.servings, today, now)
+            for (d in plan.deductions) {
+                val current = inventory.get(d.item.id) ?: continue
+                before.getOrPut(current.id) { current }
+                val q = current.quantity ?: continue
+                val amount = d.amount ?: continue
+                if (amount.dimension != q.dimension) continue // unit changed since the plan was shown
+                val left = q.minusClamped(amount)
+                if (left.isZero()) inventory.delete(current.id)
+                else inventory.update(current.copy(quantity = left, lastConfirmedEpochDay = today, updatedAtMillis = now))
+            }
+            for (d in plan.ask) {
+                val current = inventory.get(d.item.id) ?: continue
+                before.getOrPut(current.id) { current }
+                if (current.id in finishedAsked) inventory.delete(current.id)
+                else inventory.update(current.copy(lastConfirmedEpochDay = today, updatedAtMillis = now))
+            }
+            CookResult(before.values.toList(), historyId)
         }
-        for (d in plan.ask) {
-            val current = inventory.get(d.item.id) ?: continue
-            before += current
-            if (current.id in finishedAsked) inventory.delete(current.id)
-            else inventory.update(current.copy(lastConfirmedEpochDay = today, updatedAtMillis = now))
-        }
-        val historyId = history.record(plan.recipeId, plan.recipeName, plan.servings, today, now)
-        return CookResult(before, historyId)
     }
 
-    suspend fun undo(result: CookResult) {
-        for (item in result.before) {
-            if (inventory.get(item.id) == null) inventory.restore(item) else inventory.update(item)
+    suspend fun undo(result: CookResult) = withContext(NonCancellable) {
+        transaction.run {
+            for (item in result.before) {
+                if (inventory.get(item.id) == null) inventory.restore(item) else inventory.update(item)
+            }
+            history.delete(result.historyId)
         }
-        history.delete(result.historyId)
     }
 }

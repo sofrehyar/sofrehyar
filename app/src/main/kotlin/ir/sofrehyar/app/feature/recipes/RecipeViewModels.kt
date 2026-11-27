@@ -6,6 +6,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import ir.sofrehyar.core.common.PersianText
 import ir.sofrehyar.domain.content.RecipeRules
 import ir.sofrehyar.domain.model.Recipe
+import ir.sofrehyar.domain.inventory.AddTarget
+import ir.sofrehyar.domain.inventory.InventoryManager
+import ir.sofrehyar.domain.inventory.ItemInput
 import ir.sofrehyar.domain.recommend.CookingPlan
 import ir.sofrehyar.domain.recommend.CookingService
 import ir.sofrehyar.domain.recommend.Suggestion
@@ -102,6 +105,8 @@ class RecipeDetailViewModel @Inject constructor(
     private val favorites: FavoritesRepository,
     private val preferences: CookingPreferencesRepository,
     private val inventory: InventoryRepository,
+    private val manager: InventoryManager,
+    private val catalog: CatalogRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(RecipeDetailState())
@@ -141,4 +146,10 @@ class RecipeDetailViewModel @Inject constructor(
     }
 
     fun dismissPlan() = _state.update { it.copy(plan = null) }
+
+    /** «دارم» on a line that is not in the inventory: add it with an unknown amount and no date. */
+    fun markHave(ingredientId: String) = viewModelScope.launch {
+        val ing = catalog.ingredient(ingredientId) ?: return@launch
+        manager.add(AddTarget.Catalog(ingredientId), ItemInput(quantity = null, storage = ing.defaultStorage))
+    }
 }

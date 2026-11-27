@@ -41,6 +41,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.material3.OutlinedButton
+import ir.sofrehyar.domain.recommend.Exclusion
+import ir.sofrehyar.domain.recommend.RecommendationEngine
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -53,6 +58,7 @@ import ir.sofrehyar.app.ui.components.BottomActions
 import ir.sofrehyar.app.ui.components.ChoiceChips
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.Hint
+import ir.sofrehyar.app.ui.components.ListLine
 import ir.sofrehyar.app.ui.components.PrimaryButton
 import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.components.TopBar
@@ -93,11 +99,13 @@ fun HomeScreen(
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             return@Column
         }
-        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (!s.inventoryIsEmpty) Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // A time limit is a filter that changes the list, so it shows as selected while active.
             ChoiceChips(
-                listOf(0 to "${PersianDigits.toPersian(s.preferences.servings)} نفر", 1 to timeLabel(s.preferences.maxMinutes)),
-                selected = null,
+                listOf(0 to "${PersianDigits.toPersian(s.preferences.servings)} نفر ▾", 1 to timeLabel(s.preferences.maxMinutes) + " ▾"),
+                selected = if (s.preferences.maxMinutes != null) 1 else null,
                 onSelect = { if (it == 0) pickServings = true else pickTime = true },
+                filled = true,
             )
         }
         LazyColumn(
@@ -117,13 +125,19 @@ fun HomeScreen(
                 }
                 return@LazyColumn
             }
-            val expiringBonus = s.recommendations.main.filter { sug -> sug.reasons.any { it.endsWith("را زودتر مصرف می‌کند") } }
-            if (expiringBonus.isNotEmpty()) {
+            val expiringDishes = s.recommendations.main.filter { it.usesExpiring.isNotEmpty() }
+            if (expiringDishes.isNotEmpty()) {
+                val names = expiringDishes.flatMap { it.usesExpiring }.distinct()
+                val dishes = expiringDishes.map { it.recipe.nameFa }
                 item {
                     AppCard(background = Palette.AmberBg, border = Palette.AmberBg, onClick = onOpenExpiring) {
-                        Text("بعضی مواد را زودتر مصرف کنید", style = MaterialTheme.typography.titleSmall, color = Palette.AmberText)
                         Text(
-                            "${PersianDigits.toPersian(expiringBonus.size)} غذا با آن‌ها · بالاتر نشان داده شده‌اند",
+                            "${RecommendationEngine.persianList(names.take(3))} را زودتر استفاده کنید",
+                            style = MaterialTheme.typography.titleSmall, color = Palette.AmberText,
+                        )
+                        Text(
+                            if (dishes.size <= 2) "${RecommendationEngine.persianList(dishes)} با این‌ها درست می‌شود"
+                            else "${RecommendationEngine.persianList(dishes.take(2))} و ${PersianDigits.toPersian(dishes.size - 2)} غذای دیگر با این‌ها درست می‌شود",
                             style = MaterialTheme.typography.bodySmall, color = Palette.AmberText,
                         )
                     }
@@ -146,7 +160,7 @@ fun HomeScreen(
                 }
             }
             if (s.recommendations.excluded.isNotEmpty()) {
-                item { SectionHeader("با وقت یا آماده‌سازی بیشتر", "این‌ها هم شدنی‌اند ولی با انتخاب‌های شما جور نیستند") }
+                item { SectionHeader("اگر وقت بیشتری دارید", "با زمانی که انتخاب کرده‌اید جور نیستند، ولی شاید بخواهید ببینید") }
                 items(s.recommendations.excluded, key = { "x-" + it.recipe.id }) { sug -> RecipeCard(sug, { onOpenRecipe(sug.recipe.id) }) }
             }
         }
@@ -272,7 +286,7 @@ fun RecipeDetailScreen(
                     Icon(
                         painterResource(R.drawable.ic_heart),
                         contentDescription = if (s.favorite) "برداشتن از علاقه‌مندی‌ها" else "افزودن به علاقه‌مندی‌ها",
-                        tint = if (s.favorite) Palette.RedText else Palette.Border,
+                        tint = if (s.favorite) Palette.RedText else Palette.TextSecondary,
                     )
                 }
             }
@@ -289,16 +303,16 @@ fun RecipeDetailScreen(
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 sug?.let { RecipeStatusChip(it.status) }
-                val (bg, fg) = if (recipe.reviewLevel == ReviewLevel.COOK_TESTED) Palette.GreenSoft to Palette.Green else Palette.Divider to Palette.TextSecondary
-                Text(
-                    recipe.reviewLevel.faLabel,
-                    Modifier.background(bg, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 3.dp),
-                    style = MaterialTheme.typography.labelMedium, color = fg,
-                )
             }
             Text(recipe.summary, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                "ⓘ " + recipe.reviewLevel.faLabel,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (recipe.reviewLevel == ReviewLevel.COOK_TESTED) Palette.Green else Palette.TextSecondary,
+            )
             AppCard {
                 Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                    Fact("کل زمان", RecipeText.minutes(recipe.totalMinutes))
                     Fact("آماده‌سازی", RecipeText.minutes(recipe.prepMinutes))
                     Fact("پخت", RecipeText.minutes(recipe.cookMinutes + recipe.passiveMinutes))
                     Fact("سختی", recipe.difficulty.faName)
@@ -307,11 +321,22 @@ fun RecipeDetailScreen(
             AppCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("تعداد نفرات", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                    TextButton(onClick = { vm.changeServings(-1) }, enabled = s.servings > 1, modifier = Modifier.semantics { contentDescription = "یک نفر کمتر" }) { Text("−", style = MaterialTheme.typography.titleMedium) }
-                    Text(PersianDigits.toPersian(s.servings), style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = { vm.changeServings(1) }, enabled = s.servings < 12, modifier = Modifier.semantics { contentDescription = "یک نفر بیشتر" }) { Text("+", style = MaterialTheme.typography.titleMedium) }
+                    StepButton("−", "یک نفر کمتر", enabled = s.servings > 1) { vm.changeServings(-1) }
+                    Text(
+                        PersianDigits.toPersian(s.servings),
+                        Modifier.padding(horizontal = 12.dp).semantics { stateDescription = "${PersianDigits.toPersian(s.servings)} نفر"; liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    StepButton("+", "یک نفر بیشتر", enabled = s.servings < 12) { vm.changeServings(1) }
                 }
-                sug?.reasons?.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary) }
+            }
+            sug?.takeIf { it.reasons.isNotEmpty() || it.exclusion != null }?.let { sg ->
+                val (bg, fg) = statusColors(sg.status)
+                AppCard(background = bg, border = bg) {
+                    Text("برای این غذا:", style = MaterialTheme.typography.titleSmall, color = fg)
+                    sg.exclusion?.takeIf { it != Exclusion.TOO_LONG }?.let { ListLine(it.faReason, color = fg) }
+                    sg.reasons.forEach { ListLine(it, color = fg) }
+                }
             }
 
             SectionHeader("مواد لازم")
@@ -320,12 +345,12 @@ fun RecipeDetailScreen(
                 val staples = lines.filter { it.status == LineStatus.Staple }
                 lines.filter { it.status != LineStatus.Staple }.forEachIndexed { i, line ->
                     if (i > 0) HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
-                    IngredientLine(line)
+                    IngredientLine(line, onHave = vm::markHave)
                 }
                 if (staples.isNotEmpty()) {
                     HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
                     Text(staples.joinToString("، ") { it.name }, style = MaterialTheme.typography.bodyMedium)
-                    Text("مواد پایه آشپزخانه · همیشه موجود حساب می‌شوند", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
+                    Text("مواد پایه آشپزخانه، همیشه موجود حساب می‌شوند", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
                 }
             }
 
@@ -374,25 +399,32 @@ private fun Fact(label: String, value: String) {
 }
 
 @Composable
-private fun IngredientLine(line: LineResult) {
+private fun IngredientLine(line: LineResult, onHave: (String) -> Unit) {
     val amount = line.need?.format() ?: line.ingredient.note ?: "به میزان لازم"
+    // Status words carry the meaning; colour only repeats it.
     val (statusText, color) = when (val st = line.status) {
-        LineStatus.Enough -> "موجود" to Palette.Green
-        LineStatus.Unknown -> "مقدار را بررسی کنید" to Palette.BlueText
-        is LineStatus.Short -> "کم: ${st.missing?.format() ?: ""}".trim() to Palette.AmberText
-        LineStatus.Missing -> "ندارید" to Palette.RedText
+        LineStatus.Enough -> "✓ موجود" to Palette.Green
+        LineStatus.Unknown -> "؟ مقدار را بررسی کنید" to Palette.BlueText
+        is LineStatus.Short -> (st.missing?.let { "! ${it.format()} کم دارید" } ?: "! کم دارید") to Palette.AmberText
+        LineStatus.Missing -> "– در موجودی ثبت نشده" to Palette.RedText
         is LineStatus.Substituted -> "به‌جایش: ${st.rule.effectNote}" to Palette.AmberText
         LineStatus.Optional -> "اختیاری" to Palette.TextSecondary
         LineStatus.Staple -> "همیشه موجود" to Palette.TextSecondary
     }
-    Column(Modifier.semantics(mergeDescendants = true) {}) {
-        Text(line.name, style = MaterialTheme.typography.bodyLarge)
-        val note = line.ingredient.note?.takeIf { line.need != null }
-        Text(
-            listOfNotNull(amount, note).joinToString(" · ") + " · $statusText",
-            style = MaterialTheme.typography.bodySmall,
-            color = color,
-        )
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+            Text(line.name, style = MaterialTheme.typography.bodyLarge)
+            val note = line.ingredient.note?.takeIf { line.need != null }
+            Text(statusText, style = MaterialTheme.typography.bodySmall, color = color, fontWeight = FontWeight.Medium)
+            Text(listOfNotNull(amount, note).joinToString("، "), style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
+        }
+        // «دارم»: the item may simply not be recorded. Adds it with an unknown amount.
+        if (line.status == LineStatus.Missing && !line.ingredient.ingredientId.startsWith("grp.")) {
+            TextButton(
+                onClick = { onHave(line.ingredient.ingredientId) },
+                modifier = Modifier.heightIn(min = TouchTarget).semantics { contentDescription = "${line.name} را دارم؛ به موجودی اضافه شود" },
+            ) { Text("دارم") }
+        }
     }
 }
 
@@ -402,7 +434,7 @@ private fun CookDialog(plan: CookingPlan, onDismiss: () -> Unit, onConfirm: (Set
     var finished by remember { mutableStateOf(setOf<Long>()) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("${plan.recipeName} را پختید؟") },
+        title = { Text("${plan.recipeName} را برای ${PersianDigits.toPersian(plan.servings)} نفر پختید؟") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (plan.deductions.isEmpty() && plan.ask.isEmpty()) {
@@ -410,9 +442,9 @@ private fun CookDialog(plan: CookingPlan, onDismiss: () -> Unit, onConfirm: (Set
                 } else if (plan.deductions.isNotEmpty()) {
                     Text("این مقدارها از موجودی کم می‌شود:", style = MaterialTheme.typography.bodyMedium)
                     plan.deductions.forEach { d ->
-                        Text(
-                            "• ${d.amount?.let(Quantity::format) ?: ""} ${d.name}" + if (d.finishes) " (تمام می‌شود)" else "",
-                            style = MaterialTheme.typography.bodySmall,
+                        ListLine(
+                            "${d.name}: ${d.amount?.let(Quantity::format) ?: ""}" + if (d.finishes) " (تمام می‌شود)" else "",
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
                 }
@@ -430,10 +462,26 @@ private fun CookDialog(plan: CookingPlan, onDismiss: () -> Unit, onConfirm: (Set
                         }
                     }
                 }
-                Hint("بعد از تأیید هم می‌توانید از پیام پایین صفحه بازگردانید.")
+                Hint("مواد پایه مثل روغن و نمک کم نمی‌شوند. اگر اشتباه شد، چند ثانیه فرصت دارید برگردانید.")
             }
         },
-        confirmButton = { TextButton(onClick = { onConfirm(finished) }) { Text("تأیید") } },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(finished) }) {
+                Text(if (plan.deductions.isEmpty() && plan.ask.isEmpty()) "بله، ثبت کن" else "بله، از موجودی کم کن")
+            }
+        },
         dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
     )
+}
+
+/** − / + for servings: outlined, 48 dp, with a spoken label. */
+@Composable
+private fun StepButton(symbol: String, label: String, enabled: Boolean, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.size(TouchTarget).semantics { contentDescription = label },
+        shape = RoundedCornerShape(12.dp),
+        contentPadding = PaddingValues(0.dp),
+    ) { Text(symbol, style = MaterialTheme.typography.titleLarge) }
 }

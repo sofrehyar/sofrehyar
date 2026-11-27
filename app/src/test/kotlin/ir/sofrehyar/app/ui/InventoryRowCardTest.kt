@@ -41,7 +41,7 @@ class InventoryRowCardTest {
         var removed = 0
         compose.setContent { SofrehyarTheme { InventoryRowCard(expiredYogurt, onOpen = {}, onRemove = { removed++ }) } }
         compose.onNodeWithText("ماست").assertIsDisplayed()
-        compose.onNodeWithText("۵۰۰ گرم · یخچال").assertIsDisplayed()
+        compose.onNodeWithText("۵۰۰ گرم، یخچال").assertIsDisplayed()
         compose.onNodeWithText("تاریخش گذشته").assertIsDisplayed()
         compose.onNodeWithText("دورش انداختم").performClick()
         compose.onNodeWithText("تمام شد").performClick()

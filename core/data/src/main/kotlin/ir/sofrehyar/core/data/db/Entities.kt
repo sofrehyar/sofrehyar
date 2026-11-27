@@ -215,7 +215,8 @@ data class CookingHistoryEntity(
     val recipeNameSnapshot: String,
     val servings: Int,
     val cookedAtMillis: Long,
-    val cookedEpochDay: Long,
+    /** Local (Tehran) calendar day of the cook; added in schema 2. */
+    @ColumnInfo(defaultValue = "0") val cookedEpochDay: Long,
 )
 
 @Entity(
