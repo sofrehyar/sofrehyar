@@ -311,11 +311,14 @@ fun RecipeDetailScreen(
                 color = if (recipe.reviewLevel == ReviewLevel.COOK_TESTED) Palette.Green else Palette.TextSecondary,
             )
             AppCard {
-                Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                    Fact("کل زمان", RecipeText.minutes(recipe.totalMinutes))
-                    Fact("آماده‌سازی", RecipeText.minutes(recipe.prepMinutes))
-                    Fact("پخت", RecipeText.minutes(recipe.cookMinutes + recipe.passiveMinutes))
-                    Fact("سختی", recipe.difficulty.faName)
+                // 2 × 2 so long times («۲ ساعت و ۳۰ دقیقه») never collide.
+                Row(Modifier.fillMaxWidth()) {
+                    Fact("کل زمان", RecipeText.minutes(recipe.totalMinutes), Modifier.weight(1f))
+                    Fact("سختی", recipe.difficulty.faName, Modifier.weight(1f))
+                }
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                    Fact("آماده‌سازی", RecipeText.minutes(recipe.prepMinutes), Modifier.weight(1f))
+                    Fact("پخت", RecipeText.minutes(recipe.cookMinutes + recipe.passiveMinutes), Modifier.weight(1f))
                 }
             }
             AppCard {
@@ -391,8 +394,8 @@ fun RecipeDetailScreen(
 }
 
 @Composable
-private fun Fact(label: String, value: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = Palette.TextSecondary)
         Text(value, style = MaterialTheme.typography.titleSmall)
     }
