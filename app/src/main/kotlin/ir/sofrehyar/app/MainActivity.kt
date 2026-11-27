@@ -1,23 +1,18 @@
 package ir.sofrehyar.app
 
 import android.os.Bundle
-import android.view.View
-import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
+import ir.sofrehyar.app.ui.App
+import ir.sofrehyar.app.ui.theme.SofrehyarTheme
 
-/** Placeholder until the Compose screens from the phase 2 design are built. */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContentView(
-            TextView(this).apply {
-                text = getString(R.string.phase3_placeholder)
-                textDirection = View.TEXT_DIRECTION_RTL
-                setPadding(48, 96, 48, 48)
-                textSize = 18f
-            },
-        )
+        setContent { SofrehyarTheme { App() } }
     }
 }

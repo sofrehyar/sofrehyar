@@ -1,5 +1,6 @@
 package ir.sofrehyar.domain.inventory
 
+import ir.sofrehyar.core.common.Dimension
 import ir.sofrehyar.core.common.PersianCollation
 import ir.sofrehyar.core.common.PersianText
 import ir.sofrehyar.domain.model.CustomIngredient
@@ -21,6 +22,8 @@ data class InventoryRow(
     val item: InventoryItem,
     val name: String,
     val categoryId: String,
+    /** How the ingredient is measured, so amount entry offers only fitting units. */
+    val dimension: Dimension,
     val isCustom: Boolean,
     val expiry: ExpiryState,
     val daysToExpiry: Long?,
@@ -85,14 +88,16 @@ class InventoryOverview(
         val customs: Map<Long, CustomIngredient> = catalog.customIngredients().associateBy { it.id }
         val categories: Map<String, IngredientCategory> = catalog.categories().associateBy { it.id }
         return items.mapNotNull { item ->
-            val (name, categoryId, isCustom) = when (val ref = item.ref) {
-                is IngredientRef.Catalog -> ingredients[ref.ingredientId]?.let { Triple(it.nameFa, it.categoryId, false) }
-                is IngredientRef.Custom -> customs[ref.customId]?.let { Triple(it.name, it.categoryId, true) }
+            val info = when (val ref = item.ref) {
+                is IngredientRef.Catalog -> ingredients[ref.ingredientId]?.let { RowInfo(it.nameFa, it.categoryId, it.dimension, false) }
+                is IngredientRef.Custom -> customs[ref.customId]?.let { RowInfo(it.name, it.categoryId, it.dimension, true) }
             } ?: return@mapNotNull null
+            val (name, categoryId, dimension, isCustom) = info
             InventoryRow(
                 item = item,
                 name = name,
                 categoryId = categoryId,
+                dimension = dimension,
                 isCustom = isCustom,
                 expiry = InventoryRules.expiryState(item, today, s),
                 daysToExpiry = item.expiryEpochDay?.let { it - today },
@@ -102,6 +107,8 @@ class InventoryOverview(
             )
         }
     }
+
+    private data class RowInfo(val name: String, val categoryId: String, val dimension: Dimension, val isCustom: Boolean)
 
     companion object {
         private val URGENCY = listOf(
