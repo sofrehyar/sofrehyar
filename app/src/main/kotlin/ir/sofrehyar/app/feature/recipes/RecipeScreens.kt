@@ -83,6 +83,7 @@ fun HomeScreen(
     onOpenExpiring: () -> Unit,
     onAddItem: () -> Unit,
     contentError: String?,
+    onQuickPick: () -> Unit = onAddItem,
     vm: SuggestionsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -119,8 +120,13 @@ fun HomeScreen(
                 item {
                     EmptyState(
                         "اول موجودی را ثبت کنید",
-                        "چند ماده‌ای که در خانه دارید را ثبت کنید تا ببینیم چه می‌شود پخت. لازم نیست همه را یک‌جا ثبت کنید.",
-                        action = { PrimaryButton("افزودن ماده", onAddItem) },
+                        "چند ماده‌ای که در خانه دارید را تیک بزنید تا ببینیم چه می‌شود پخت. مقدار و تاریخ لازم نیست.",
+                        action = {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                PrimaryButton("انتخاب سریع مواد", onQuickPick, Modifier.fillMaxWidth())
+                                SecondaryButton("افزودن تکی با مقدار و تاریخ", onAddItem, Modifier.fillMaxWidth())
+                            }
+                        },
                     )
                 }
                 return@LazyColumn

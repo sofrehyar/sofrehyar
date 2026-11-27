@@ -41,6 +41,7 @@ import ir.sofrehyar.app.ui.components.AppCard
 import ir.sofrehyar.app.ui.components.ChoiceChips
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.PrimaryButton
+import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.components.SmallAction
 import ir.sofrehyar.app.ui.components.StatusChip
 import ir.sofrehyar.app.ui.components.TopBar
@@ -57,6 +58,7 @@ fun InventoryScreen(
     onOpenReview: () -> Unit,
     onRemove: (InventoryRow) -> Unit,
     vm: InventoryViewModel = hiltViewModel(),
+    onQuickPick: () -> Unit = onAdd,
 ) {
     val rows by vm.rows.collectAsStateWithLifecycle()
     val summary by vm.summary.collectAsStateWithLifecycle()
@@ -75,7 +77,12 @@ fun InventoryScreen(
                 EmptyState(
                     title = "هنوز چیزی ثبت نکرده‌اید",
                     body = "مواد یخچال و کابینت را ثبت کنید تا ببینیم با آن‌ها چه می‌شود پخت. مقدار و تاریخ اختیاری است.",
-                    action = { PrimaryButton("افزودن اولین ماده", onAdd) },
+                    action = {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            PrimaryButton("انتخاب سریع مواد", onQuickPick, Modifier.fillMaxWidth())
+                            SecondaryButton("افزودن تکی با مقدار و تاریخ", onAdd, Modifier.fillMaxWidth())
+                        }
+                    },
                 )
                 return@Column
             }

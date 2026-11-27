@@ -62,4 +62,34 @@ class BundledRecipesTest {
         val usable = r.main.filter { it.status != RecipeStatus.UNSUITABLE }
         assertTrue(usable.size >= 5, "only ${usable.map { it.recipe.nameFa }}")
     }
+
+    /** Every «انتخاب سریع» entry is a real, addable catalog ingredient and never a staple. */
+    @Test
+    fun quickPickListMatchesTheCatalog() {
+        val ids = ir.sofrehyar.domain.inventory.QuickPick.ALL_IDS
+        assertEquals(ids.size, ids.toSet().size, "duplicates")
+        for (id in ids) {
+            val ing = catalog[id]
+            assertTrue(ing != null, "$id is not in ingredients.json")
+            assertTrue(!ing!!.isGroup && !ing.isRetired, "$id cannot be added")
+            assertTrue(id !in ir.sofrehyar.domain.repository.CookingPreferences.DEFAULT_STAPLES, "$id is a staple")
+        }
+    }
+
+    /** With only the quick-pick list ticked, the bank must already offer real dishes. */
+    @Test
+    fun quickPickAloneGivesDishes() {
+        var id = 1L
+        val inventory = ir.sofrehyar.domain.inventory.QuickPick.ALL_IDS.map {
+            InventoryItem(
+                id = id++, ref = IngredientRef.Catalog(it), quantity = null, storage = StorageType.FRIDGE,
+                lastConfirmedEpochDay = 100, createdAtMillis = 0, updatedAtMillis = 0,
+            )
+        }
+        val r = RecommendationEngine(catalog, bundle.substitutions).recommend(
+            bundle.recipes, inventory, EngineSettings(servings = 4, staples = ir.sofrehyar.domain.repository.CookingPreferences.DEFAULT_STAPLES),
+            emptyList(), 100,
+        )
+        assertTrue(r.main.size >= 10, "only ${r.main.map { it.recipe.nameFa }}")
+    }
 }

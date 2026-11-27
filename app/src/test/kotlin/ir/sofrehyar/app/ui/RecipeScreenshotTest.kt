@@ -7,6 +7,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import ir.sofrehyar.app.feature.recipes.FavoritesScreen
 import ir.sofrehyar.app.feature.recipes.HomeScreen
@@ -175,5 +176,23 @@ class RecipeScreenshotTest {
         val added = inventory.items.single { (it.ref as IngredientRef.Catalog).ingredientId == "ing.mint_dried" }
         kotlin.test.assertNull(added.quantity)
         save("18_recipe_detail_after_have")
+    }
+
+    @Test fun quickPick() {
+        runBlocking { inventory.insert(InventoryItem(ref = IngredientRef.Catalog("ing.egg"), quantity = null, storage = StorageType.FRIDGE, lastConfirmedEpochDay = TODAY, createdAtMillis = 0, updatedAtMillis = 0)) }
+        val vm = ir.sofrehyar.app.feature.inventory.QuickPickViewModel(catalog, inventory, manager)
+        compose.setContent { SofrehyarTheme { ir.sofrehyar.app.feature.inventory.QuickPickScreen(onDone = {}, onBack = {}, vm = vm) } }
+        compose.waitForIdle()
+        vm.toggle("ing.onion"); vm.toggle("ing.rice"); vm.toggle("ing.tomato")
+        save("19_quick_pick")
+        vm.save()
+        compose.waitForIdle()
+        kotlin.test.assertEquals(4, inventory.items.size)
+    }
+
+    @Test fun homeEmptyOffersQuickPick() {
+        val vm = suggestionsVm()
+        compose.setContent { SofrehyarTheme { HomeScreen({}, {}, {}, {}, contentError = null, vm = vm) } }
+        compose.onNodeWithText("انتخاب سریع مواد").assertExists()
     }
 }

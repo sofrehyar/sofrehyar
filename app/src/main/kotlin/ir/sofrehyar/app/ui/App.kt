@@ -37,6 +37,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import ir.sofrehyar.app.R
 import ir.sofrehyar.app.feature.inventory.AddItemScreen
+import ir.sofrehyar.app.feature.inventory.QuickPickScreen
 import ir.sofrehyar.app.feature.inventory.AppViewModel
 import ir.sofrehyar.app.feature.inventory.ExpiringScreen
 import ir.sofrehyar.app.feature.inventory.InventoryEvent
@@ -65,6 +66,7 @@ enum class Tab(val label: String, val icon: Int) {
 sealed interface Route {
     data class TabRoot(val tab: Tab) : Route
     data object AddItem : Route
+    data object QuickPick : Route
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
@@ -74,6 +76,7 @@ sealed interface Route {
     fun encode(): String = when (this) {
         is TabRoot -> "tab:${tab.name}"
         AddItem -> "add"
+        QuickPick -> "quick"
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
@@ -84,6 +87,7 @@ sealed interface Route {
         fun decode(s: String): Route? = when {
             s.startsWith("tab:") -> Tab.entries.firstOrNull { it.name == s.removePrefix("tab:") }?.let(::TabRoot)
             s == "add" -> AddItem
+            s == "quick" -> QuickPick
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
             s == "expiring" -> Expiring
             s == "review" -> Review
@@ -178,6 +182,7 @@ fun App() {
                         when (key.tab) {
                             Tab.INVENTORY -> InventoryScreen(
                                 onAdd = { push(Route.AddItem) },
+                                onQuickPick = { push(Route.QuickPick) },
                                 onOpenItem = { push(Route.ItemDetail(it)) },
                                 onOpenExpiring = { push(Route.Expiring) },
                                 onOpenReview = { push(Route.Review) },
@@ -190,6 +195,7 @@ fun App() {
                                     onOpenInventory = { openTab(Tab.INVENTORY) },
                                     onOpenExpiring = { push(Route.Expiring) },
                                     onAddItem = { push(Route.AddItem) },
+                                    onQuickPick = { push(Route.QuickPick) },
                                     contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
                                 )
                             }
@@ -200,7 +206,23 @@ fun App() {
                             )
                         }
                     }
-                    entry<Route.AddItem> { AddItemScreen(onDone = { pop() }) }
+                    entry<Route.AddItem> {
+                        AddItemScreen(onDone = { pop() }, onQuickPick = { pop(); push(Route.QuickPick) })
+                    }
+                    entry<Route.QuickPick> {
+                        QuickPickScreen(
+                            onBack = { pop() },
+                            onDone = { n ->
+                                pop()
+                                scope.launch {
+                                    snackbar.currentSnackbarData?.dismiss()
+                                    snackbar.showSnackbar(
+                                        if (n == 0) "چیز تازه‌ای اضافه نشد" else "${Format.count(n)} ماده به موجودی اضافه شد",
+                                    )
+                                }
+                            },
+                        )
+                    }
                     entry<Route.ItemDetail> { key -> ItemDetailScreen(key.id, onBack = { pop() }, onRemove = appVm::remove) }
                     entry<Route.Expiring> {
                         ExpiringScreen(

@@ -66,7 +66,7 @@ internal fun fieldColors() = OutlinedTextFieldDefaults.colors(
 )
 
 @Composable
-fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel()) {
+fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel(), onQuickPick: (() -> Unit)? = null) {
     val s by vm.state.collectAsStateWithLifecycle()
     val today = remember { vm.clock.todayEpochDay() }
     var pickExpiry by remember { mutableStateOf(false) }
@@ -90,6 +90,15 @@ fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel()) {
                 )
             }
 
+            if (onQuickPick != null && s.query.isEmpty() && s.selected == null) {
+                Text(
+                    "چند ماده با هم؟ انتخاب سریع",
+                    Modifier.fillMaxWidth().heightIn(min = TouchTarget)
+                        .clickable(role = Role.Button, onClick = onQuickPick).padding(vertical = 12.dp),
+                    color = Palette.Green,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             FieldLabel("چه ماده‌ای؟")
             OutlinedTextField(
                 value = s.query,
