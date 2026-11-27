@@ -15,6 +15,9 @@ fun main(args: Array<String>) {
         val tests = cls.declaredMethods.filter { m -> m.annotations.any { it.annotationClass.qualifiedName == "org.junit.Test" } }
         if (tests.isEmpty()) continue
         for (m in tests.sortedBy { it.name }) {
+            if (m.returnType != Void.TYPE) {
+                failures += "${cls.simpleName}.${m.name}: test method must return void (JUnit rejects it)"; continue
+            }
             val instance = cls.getDeclaredConstructor().newInstance()
             try {
                 m.invoke(instance); passed++

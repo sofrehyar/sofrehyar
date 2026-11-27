@@ -36,7 +36,7 @@ class InventoryManagerTest {
     // ---- 1. Adding ----
 
     @Test
-    fun addCatalogItemStoresWhatTheUserEnteredAndConfirmsToday() = runBlocking {
+    fun addCatalogItemStoresWhatTheUserEnteredAndConfirmsToday() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.chicken_breast"), fridge(grams(800.0), expiry = TODAY + 2)))
         val item = inventory.get(id)!!
         assertEquals(IngredientRef.Catalog("ing.chicken_breast"), item.ref)
@@ -47,13 +47,13 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun quantityIsOptionalAndUnknownIsNotZero() = runBlocking {
+    fun quantityIsOptionalAndUnknownIsNotZero() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.rice"), ItemInput(null, StorageType.PANTRY)))
         assertNull(inventory.get(id)!!.quantity)
     }
 
     @Test
-    fun groupsRetiredAndUnknownIngredientsCannotBeAdded() = runBlocking {
+    fun groupsRetiredAndUnknownIngredientsCannotBeAdded() = runBlocking<Unit> {
         for (id in listOf("grp.stew_meat", "ing.old_cheese", "ing.nope")) {
             assertEquals(listOf(InventoryProblem.UNKNOWN_INGREDIENT), problems(manager.add(AddTarget.Catalog(id), fridge(null))))
         }
@@ -62,7 +62,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun newCustomIngredientIsCreatedOnceAndReused() = runBlocking {
+    fun newCustomIngredientIsCreatedOnceAndReused() = runBlocking<Unit> {
         val target = AddTarget.NewCustom("  سس   انار ", "cat.other", Dimension.MASS)
         val first = saved(manager.add(target, fridge(null)))
         val second = saved(manager.add(AddTarget.NewCustom("سس‌انار", "cat.other", Dimension.MASS), fridge(null)))
@@ -74,7 +74,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun customNameThatIsReallyInTheCatalogIsRedirected() = runBlocking {
+    fun customNameThatIsReallyInTheCatalogIsRedirected() = runBlocking<Unit> {
         // Typed on an Arabic keyboard, with a stray space: still «کره» from the catalog.
         val r = manager.add(AddTarget.NewCustom("كره ", "cat.dairy", Dimension.MASS), fridge(null))
         assertEquals(listOf(InventoryProblem.CUSTOM_MATCHES_CATALOG), problems(r))
@@ -85,7 +85,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun customNameAndCategoryAreValidated() = runBlocking {
+    fun customNameAndCategoryAreValidated() = runBlocking<Unit> {
         assertEquals(
             listOf(InventoryProblem.CUSTOM_NAME_BLANK),
             problems(manager.add(AddTarget.NewCustom("   ", "cat.other", Dimension.MASS), fridge(null))),
@@ -103,7 +103,7 @@ class InventoryManagerTest {
     // ---- 2. Editing quantity ----
 
     @Test
-    fun updateQuantityRefreshesConfirmation() = runBlocking {
+    fun updateQuantityRefreshesConfirmation() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.potato"), fridge(grams(1000.0))))
         clock.today = TODAY + 5
         saved(manager.updateQuantity(id, Quantity(0.5, MeasureUnit.KILOGRAM)))
@@ -116,7 +116,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun zeroTooLargeAndWrongUnitAreRejected() = runBlocking {
+    fun zeroTooLargeAndWrongUnitAreRejected() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.potato"), fridge(grams(1000.0))))
         assertEquals(listOf(InventoryProblem.QUANTITY_ZERO), problems(manager.updateQuantity(id, grams(0.0))))
         assertEquals(
@@ -132,7 +132,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun otherDimensionIsAcceptedOnlyWithACatalogBridge() = runBlocking {
+    fun otherDimensionIsAcceptedOnlyWithACatalogBridge() = runBlocking<Unit> {
         // Eggs have gramsPerPiece in the catalog, so grams are usable.
         saved(manager.add(AddTarget.Catalog("ing.egg"), fridge(grams(300.0))))
         // Onions have no bridge: grams would be useless for matching.
@@ -145,7 +145,7 @@ class InventoryManagerTest {
     // ---- 3. Deleting ----
 
     @Test
-    fun removeReturnsSnapshotAndUndoRestoresTheSameItem() = runBlocking {
+    fun removeReturnsSnapshotAndUndoRestoresTheSameItem() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.yogurt"), fridge(grams(500.0), expiry = TODAY + 1)))
         val snapshot = assertNotNull(manager.remove(id))
         assertNull(inventory.get(id))
@@ -159,13 +159,13 @@ class InventoryManagerTest {
     // ---- 5. Expiry dates ----
 
     @Test
-    fun expiryBeforePurchaseIsRejected() = runBlocking {
+    fun expiryBeforePurchaseIsRejected() = runBlocking<Unit> {
         val r = manager.add(AddTarget.Catalog("ing.yogurt"), fridge(null, expiry = TODAY - 3, purchase = TODAY - 1))
         assertEquals(listOf(InventoryProblem.EXPIRY_BEFORE_PURCHASE), problems(r))
     }
 
     @Test
-    fun alreadyExpiredItemNeedsConfirmationThenSaves() = runBlocking {
+    fun alreadyExpiredItemNeedsConfirmationThenSaves() = runBlocking<Unit> {
         val input = fridge(grams(500.0), expiry = TODAY - 1)
         val r = assertIs<SaveResult.Rejected>(manager.add(AddTarget.Catalog("ing.yogurt"), input))
         assertEquals(listOf(InventoryProblem.ALREADY_EXPIRED), r.problems)
@@ -174,7 +174,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun impossibleDatesAreRejected() = runBlocking {
+    fun impossibleDatesAreRejected() = runBlocking<Unit> {
         fun p(input: ItemInput) = runBlocking { problems(manager.add(AddTarget.Catalog("ing.yogurt"), input)) }
         assertEquals(listOf(InventoryProblem.PURCHASE_IN_FUTURE), p(fridge(null, purchase = TODAY + 1)))
         assertEquals(listOf(InventoryProblem.EXPIRY_TOO_FAR), p(fridge(null, expiry = TODAY + 4000)))
@@ -190,7 +190,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun editingAnItemWhoseDateHasSincePassedDoesNotAskAgain() = runBlocking {
+    fun editingAnItemWhoseDateHasSincePassedDoesNotAskAgain() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.yogurt"), fridge(grams(500.0), expiry = TODAY + 1)))
         clock.today = TODAY + 3
         saved(manager.edit(id, fridge(grams(250.0), expiry = TODAY + 1)))
@@ -198,7 +198,7 @@ class InventoryManagerTest {
     }
 
     @Test
-    fun movingBetweenFridgeAndFreezerAsksForTheDateAgain() = runBlocking {
+    fun movingBetweenFridgeAndFreezerAsksForTheDateAgain() = runBlocking<Unit> {
         val id = saved(manager.add(AddTarget.Catalog("ing.chicken_breast"), fridge(grams(800.0), expiry = TODAY + 2)))
         val toFreezer = ItemInput(grams(800.0), StorageType.FREEZER, expiryEpochDay = TODAY + 2)
         assertEquals(listOf(InventoryProblem.STORAGE_CHANGED_CHECK_DATE), problems(manager.edit(id, toFreezer)))
@@ -212,7 +212,7 @@ class InventoryManagerTest {
     // ---- 15. Expired items ----
 
     @Test
-    fun removeExpiredRemovesOnlyItemsPastTheirDate() = runBlocking {
+    fun removeExpiredRemovesOnlyItemsPastTheirDate() = runBlocking<Unit> {
         val yogurt = saved(manager.add(AddTarget.Catalog("ing.yogurt"), fridge(grams(500.0), expiry = TODAY - 1).copy(confirmExpired = true)))
         val lastDay = saved(manager.add(AddTarget.Catalog("ing.chicken_breast"), fridge(grams(800.0), expiry = TODAY)))
         val noDate = saved(manager.add(AddTarget.Catalog("ing.rice"), ItemInput(null, StorageType.PANTRY)))
@@ -224,7 +224,7 @@ class InventoryManagerTest {
     // ---- Review flow ----
 
     @Test
-    fun reviewAnswersUpdateConfirmQuantityOrRemove() = runBlocking {
+    fun reviewAnswersUpdateConfirmQuantityOrRemove() = runBlocking<Unit> {
         val a = saved(manager.add(AddTarget.Catalog("ing.potato"), fridge(grams(1000.0))))
         val b = saved(manager.add(AddTarget.Catalog("ing.onion"), fridge(Quantity(4.0, MeasureUnit.PIECE))))
         val c = saved(manager.add(AddTarget.Catalog("ing.rice"), ItemInput(grams(2000.0), StorageType.PANTRY)))

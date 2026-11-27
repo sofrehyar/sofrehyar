@@ -135,7 +135,7 @@ class RoomDataTest {
 
     /** Council review: a search on first launch must not block installation, and vice versa. */
     // runBlocking, not runTest: virtual time would fire the timeout while Room works on its own threads.
-    @Test fun searchDuringFirstInstallNeitherDeadlocksNorCachesAnEmptyCatalog() = kotlinx.coroutines.runBlocking {
+    @Test fun searchDuringFirstInstallNeitherDeadlocksNorCachesAnEmptyCatalog() = kotlinx.coroutines.runBlocking<Unit> {
         val gate = ContentGate()
         val repo = RoomCatalogRepository(db, gate)
         val search = ir.sofrehyar.domain.inventory.IngredientSearch(repo)
@@ -151,7 +151,7 @@ class RoomDataTest {
         assertEquals("برنج", search.search("برنج").first().name, "cache was refreshed after install")
     }
 
-    @Test fun brokenContentStillOpensTheGate() = kotlinx.coroutines.runBlocking {
+    @Test fun brokenContentStillOpensTheGate() = kotlinx.coroutines.runBlocking<Unit> {
         val gate = ContentGate()
         val repo = RoomCatalogRepository(db, gate)
         val installer = ir.sofrehyar.core.data.content.ContentInstaller(

@@ -75,7 +75,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun dateReminderOnlyForColdHighRiskItemsWithoutDate() = runBlocking {
+    fun dateReminderOnlyForColdHighRiskItemsWithoutDate() = runBlocking<Unit> {
         val protein = catalog.category("cat.protein")
         val grain = catalog.category("cat.grain")
         assertTrue(InventoryRules.needsDateReminder(item(null), protein))
@@ -87,7 +87,7 @@ class InventoryReadTest {
     // ---- 4. Search ----
 
     @Test
-    fun searchFindsByPrefixWordAliasAndKeyboardVariants() = runBlocking {
+    fun searchFindsByPrefixWordAliasAndKeyboardVariants() = runBlocking<Unit> {
         assertEquals("سیب‌زمینی", search.search("سیب").first().name)
         assertEquals("سیب‌زمینی", search.search("سیب زمینی").first().name)
         assertEquals(setOf("سینه مرغ", "تخم‌مرغ"), search.search("مرغ").map { it.name }.toSet())
@@ -99,7 +99,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun searchHidesGroupsAndRetiredAndHandlesEmptyQuery() = runBlocking {
+    fun searchHidesGroupsAndRetiredAndHandlesEmptyQuery() = runBlocking<Unit> {
         assertTrue(search.search("گوشت").none { it.name == "گوشت خورشتی" })
         assertTrue(search.search("گوشت").isNotEmpty())
         assertTrue(search.search("پنیر").isEmpty())
@@ -109,7 +109,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun searchIncludesCustomItemsAfterTheyAreAdded() = runBlocking {
+    fun searchIncludesCustomItemsAfterTheyAreAdded() = runBlocking<Unit> {
         assertTrue(search.search("لواشک").isEmpty())
         manager.add(AddTarget.NewCustom("لواشک", "cat.other", Dimension.MASS), ItemInput(null, StorageType.PANTRY))
         val hit = search.search("لواش").single()
@@ -138,7 +138,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun rowsAreOrderedByUrgencyThenAlphabetically() = runBlocking {
+    fun rowsAreOrderedByUrgencyThenAlphabetically() = runBlocking<Unit> {
         seed()
         val names = overview.observeRows(MutableStateFlow(InventoryFilter())).first().map { it.name }
         assertEquals(
@@ -148,7 +148,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun filtersByStorageQueryAndExpiring() = runBlocking {
+    fun filtersByStorageQueryAndExpiring() = runBlocking<Unit> {
         seed()
         suspend fun names(f: InventoryFilter) = overview.observeRows(MutableStateFlow(f)).first().map { it.name }
         assertEquals(listOf("گوشت گوساله خورشتی"), names(InventoryFilter(storage = StorageType.FREEZER)))
@@ -158,7 +158,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun expiringScreenGroups() = runBlocking {
+    fun expiringScreenGroups() = runBlocking<Unit> {
         seed()
         val g = overview.observeExpiring().first()
         assertEquals(listOf("ماست"), g.expired.map { it.name })
@@ -167,21 +167,21 @@ class InventoryReadTest {
     }
 
     @Test
-    fun expiringGroupsFollowTheWarnSetting() = runBlocking {
+    fun expiringGroupsFollowTheWarnSetting() = runBlocking<Unit> {
         seed()
         settings.state.value = InventorySettings(warnDays = 10)
         assertEquals(listOf("سینه مرغ", "تخم‌مرغ"), overview.observeExpiring().first().soon.map { it.name })
     }
 
     @Test
-    fun emptyInventoryGivesEmptyScreens() = runBlocking {
+    fun emptyInventoryGivesEmptyScreens() = runBlocking<Unit> {
         assertTrue(overview.observeRows(MutableStateFlow(InventoryFilter())).first().isEmpty())
         assertTrue(overview.observeExpiring().first().isEmpty)
         assertTrue(overview.reviewQueue().isEmpty())
     }
 
     @Test
-    fun reviewQueueHasStaleUnexpiredItemsRiskyFirst() = runBlocking {
+    fun reviewQueueHasStaleUnexpiredItemsRiskyFirst() = runBlocking<Unit> {
         val ids = seed()
         clock.today = TODAY + 15
         val queue = overview.reviewQueue().map { it.item.id }
@@ -193,7 +193,7 @@ class InventoryReadTest {
     }
 
     @Test
-    fun rowsShowReminderStalenessAndOpenedDays() = runBlocking {
+    fun rowsShowReminderStalenessAndOpenedDays() = runBlocking<Unit> {
         val id = (
             manager.add(
                 AddTarget.Catalog("ing.chicken_breast"),

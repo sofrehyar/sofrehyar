@@ -43,7 +43,7 @@ class CustomAndEdgeCaseTest {
     )
 
     @Test
-    fun customItemCanBeEditedAndKeepsItsOwnDimension() = runBlocking {
+    fun customItemCanBeEditedAndKeepsItsOwnDimension() = runBlocking<Unit> {
         val id = addCustom()
         saved(manager.updateQuantity(id, Quantity(0.25, MeasureUnit.LITER)))
         assertEquals(Quantity(0.25, MeasureUnit.LITER), inventory.get(id)!!.quantity)
@@ -59,7 +59,7 @@ class CustomAndEdgeCaseTest {
     }
 
     @Test
-    fun customItemExpiryRulesAndRemovalWorkLikeCatalogItems() = runBlocking {
+    fun customItemExpiryRulesAndRemovalWorkLikeCatalogItems() = runBlocking<Unit> {
         val id = addCustom(expiry = TODAY + 1)
         val row = overview.rows().single()
         assertTrue(row.isCustom)
@@ -74,7 +74,7 @@ class CustomAndEdgeCaseTest {
     }
 
     @Test
-    fun editRejectsMissingItemZeroAndNewlyPastDateUntilConfirmed() = runBlocking {
+    fun editRejectsMissingItemZeroAndNewlyPastDateUntilConfirmed() = runBlocking<Unit> {
         val q = Quantity(500.0, MeasureUnit.GRAM)
         assertEquals(listOf(InventoryProblem.ITEM_NOT_FOUND), problems(manager.edit(404, ItemInput(q, StorageType.FRIDGE))))
         val id = saved(manager.add(AddTarget.Catalog("ing.yogurt"), ItemInput(q, StorageType.FRIDGE, expiryEpochDay = TODAY + 3)))
@@ -103,7 +103,7 @@ class CustomAndEdgeCaseTest {
     }
 
     @Test
-    fun staleBoundaryFollowsTheSettingInTheReviewQueue() = runBlocking {
+    fun staleBoundaryFollowsTheSettingInTheReviewQueue() = runBlocking<Unit> {
         settings.state.value = InventorySettings(staleDays = 7)
         saved(manager.add(AddTarget.Catalog("ing.rice"), ItemInput(null, StorageType.PANTRY)))
         clock.today = TODAY + 6
@@ -113,7 +113,7 @@ class CustomAndEdgeCaseTest {
     }
 
     @Test
-    fun blankOrZwnjOnlyQueriesShowEverythingInTheListAndNothingInSearch() = runBlocking {
+    fun blankOrZwnjOnlyQueriesShowEverythingInTheListAndNothingInSearch() = runBlocking<Unit> {
         saved(manager.add(AddTarget.Catalog("ing.rice"), ItemInput(null, StorageType.PANTRY)))
         saved(manager.add(AddTarget.Catalog("ing.potato"), ItemInput(null, StorageType.PANTRY)))
         for (q in listOf("", "   ", "‌", " ‌ ")) {
@@ -123,7 +123,7 @@ class CustomAndEdgeCaseTest {
     }
 
     @Test
-    fun reusingACustomItemKeepsItsOwnDimension() = runBlocking {
+    fun reusingACustomItemKeepsItsOwnDimension() = runBlocking<Unit> {
         addCustom() // «سس انار» as VOLUME
         // Same name typed again with the form left on MASS: the existing VOLUME item is reused,
         // so a quantity in grams is refused rather than stored against a volume item.
@@ -142,14 +142,14 @@ class CustomAndEdgeCaseTest {
     }
 
     @Test
-    fun aGroupNameCannotBecomeACustomItem() = runBlocking {
+    fun aGroupNameCannotBecomeACustomItem() = runBlocking<Unit> {
         val r = manager.add(AddTarget.NewCustom("گوشت خورشتی", "cat.protein", Dimension.MASS), ItemInput(null, StorageType.FRIDGE))
         assertEquals(listOf(InventoryProblem.CUSTOM_IS_GROUP), problems(r))
         assertTrue(catalog.customs.isEmpty())
     }
 
     @Test
-    fun searchHitsCarryTheDimensionSoTheFormCanPickAUnit() = runBlocking {
+    fun searchHitsCarryTheDimensionSoTheFormCanPickAUnit() = runBlocking<Unit> {
         assertEquals(Dimension.COUNT, search.search("تخم").first().dimension)
         assertEquals(Dimension.MASS, search.search("برنج").first().dimension)
     }

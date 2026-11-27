@@ -40,7 +40,7 @@ class CatalogSyncTest {
     )
 
     @Test
-    fun firstInstallAppliesEverything() = runBlocking {
+    fun firstInstallAppliesEverything() = runBlocking<Unit> {
         val store = FakeStore()
         val r = assertIs<CatalogSync.Result.Applied>(CatalogSync(store).sync(v1))
         assertEquals(v1.ingredients.size, store.ingredients.size)
@@ -49,7 +49,7 @@ class CatalogSyncTest {
     }
 
     @Test
-    fun sameOrOlderVersionIsANoOp() = runBlocking {
+    fun sameOrOlderVersionIsANoOp() = runBlocking<Unit> {
         val store = FakeStore()
         val sync = CatalogSync(store)
         sync.sync(v1)
@@ -58,7 +58,7 @@ class CatalogSyncTest {
     }
 
     @Test
-    fun removedIngredientStillInInventoryIsRetiredNotDeleted() = runBlocking {
+    fun removedIngredientStillInInventoryIsRetiredNotDeleted() = runBlocking<Unit> {
         val store = FakeStore()
         val sync = CatalogSync(store)
         sync.sync(v1)
@@ -109,7 +109,7 @@ class CatalogSyncTest {
     }
 
     @Test
-    fun syncRefusesInvalidContentAndLeavesTheStoreUntouched() = runBlocking {
+    fun syncRefusesInvalidContentAndLeavesTheStoreUntouched() = runBlocking<Unit> {
         val store = FakeStore()
         val bad = v1.copy(aliases = listOf(IngredientAlias("ing.ghost", "شبح")))
         assertFailsWith<CatalogValidationException> { CatalogSync(store).sync(bad) }
