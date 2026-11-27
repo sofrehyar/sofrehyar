@@ -91,19 +91,15 @@ class ScreenshotTest {
 
     @Test fun inventory() {
         seed()
-        compose.setContent {
-            SofrehyarTheme {
-                InventoryScreen({}, {}, {}, {}, onRemove = {}, vm = InventoryViewModel(overview, manager))
-            }
-        }
+        val vm = InventoryViewModel(overview, manager)
+        compose.setContent { SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, vm = vm) } }
         save("01_inventory")
     }
 
     @Test fun inventoryEmpty() {
         clock.today = TODAY
-        compose.setContent {
-            SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, vm = InventoryViewModel(overview, manager)) }
-        }
+        val vm = InventoryViewModel(overview, manager)
+        compose.setContent { SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, vm = vm) } }
         save("02_inventory_empty")
     }
 
@@ -132,9 +128,8 @@ class ScreenshotTest {
 
     @Test fun expiring() {
         seed()
-        compose.setContent {
-            SofrehyarTheme { ExpiringScreen({}, {}, {}, {}, vm = InventoryViewModel(overview, manager)) }
-        }
+        val vm = InventoryViewModel(overview, manager)
+        compose.setContent { SofrehyarTheme { ExpiringScreen({}, {}, {}, {}, vm = vm) } }
         save("06_expiring")
     }
 
