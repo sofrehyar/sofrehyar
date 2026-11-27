@@ -102,9 +102,23 @@ class InventoryViewModel @Inject constructor(
  * completes, and «بازگردانی» on the snackbar still works.
  */
 @HiltViewModel
-class AppViewModel @Inject constructor(private val manager: InventoryManager) : ViewModel() {
+class AppViewModel @Inject constructor(
+    private val manager: InventoryManager,
+    gate: ir.sofrehyar.core.data.content.ContentGate,
+) : ViewModel() {
     private val _events = Channel<InventoryEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
+
+    private val _contentError = MutableStateFlow<String?>(null)
+    /** Shown on the home screen if installing the ingredient list failed, so it never fails silently. */
+    val contentError: StateFlow<String?> = _contentError.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            gate.await()
+            _contentError.value = gate.lastError?.let { "${it::class.simpleName}: ${it.message}" }
+        }
+    }
 
     /** «تمام شد»، «دورش انداختم»، «اشتباه ثبت شده بود». */
     fun remove(row: InventoryRow) = viewModelScope.launch {

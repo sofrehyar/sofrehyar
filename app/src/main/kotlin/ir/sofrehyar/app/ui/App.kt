@@ -17,6 +17,8 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -169,11 +171,15 @@ fun App() {
                                 onOpenReview = { push(Route.Review) },
                                 onRemove = appVm::remove,
                             )
-                            Tab.HOME -> ComingNext(
-                                "خانه",
-                                "پیشنهاد غذا با موتور و بانک رسپی در مرحله بعد ساخته می‌شود. فعلاً موجودی‌تان را ثبت کنید.",
-                                "رفتن به موجودی",
-                            ) { openTab(Tab.INVENTORY) }
+                            Tab.HOME -> {
+                                val error by appVm.contentError.collectAsStateWithLifecycle()
+                                ComingNext(
+                                    "خانه",
+                                    error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید:\n$it" }
+                                        ?: "پیشنهاد غذا با موتور و بانک رسپی در مرحله بعد ساخته می‌شود. فعلاً موجودی‌تان را ثبت کنید.",
+                                    "رفتن به موجودی",
+                                ) { openTab(Tab.INVENTORY) }
+                            }
                             Tab.RECIPES -> ComingNext("رسپی‌ها", "بانک رسپی در مرحله بعد اضافه می‌شود.")
                             Tab.FAVORITES -> ComingNext(
                                 "علاقه‌مندی‌ها",
