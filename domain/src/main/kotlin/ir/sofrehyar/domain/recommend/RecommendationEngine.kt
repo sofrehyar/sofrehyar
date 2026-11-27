@@ -135,11 +135,27 @@ class RecommendationEngine(
             .map { evaluate(it, settings.servings, inventory, settings, history, today) }
         val main = evaluated.filter { it.exclusion == null && it.status != RecipeStatus.UNSUITABLE }
         return Recommendations(
-            main = main.sortedWith(ORDER),
+            main = diversify(main.sortedWith(ORDER)),
             excluded = evaluated.filter { it.exclusion != null && it.status != RecipeStatus.UNSUITABLE }.sortedWith(ORDER),
             unsuitable = evaluated.filter { it.status == RecipeStatus.UNSUITABLE }.sortedWith(ORDER),
         )
     }
+
+    /**
+     * Variety on the home list (council, phase 5): within each status group, at most
+     * [MAX_SAME_TYPE] dishes of one dish type in the first [VARIETY_WINDOW]; the rest keep their
+     * order and come right after. Status groups are never mixed.
+     */
+    fun diversify(sorted: List<Suggestion>): List<Suggestion> =
+        sorted.groupBy { it.status }.toSortedMap().values.flatMap { group ->
+            val head = mutableListOf<Suggestion>()
+            val deferred = mutableListOf<Suggestion>()
+            for (s in group) {
+                val sameType = head.count { it.recipe.dishType == s.recipe.dishType }
+                if (head.size < VARIETY_WINDOW && sameType >= MAX_SAME_TYPE) deferred += s else head += s
+            }
+            head + deferred
+        }
 
     private fun usesExcluded(r: Recipe, excluded: Set<String>): Boolean =
         r.ingredients.any { line ->
@@ -443,6 +459,9 @@ class RecommendationEngine(
     }
 
     companion object {
+        const val MAX_SAME_TYPE = 2
+        const val VARIETY_WINDOW = 6
+
         /** Status group first, then score, then name for a stable order. */
         val ORDER: Comparator<Suggestion> =
             compareBy<Suggestion> { it.status.ordinal }

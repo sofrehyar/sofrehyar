@@ -210,6 +210,7 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
     val results by vm.searchResults.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
     val tag by vm.tag.collectAsStateWithLifecycle()
+    val dishType by vm.dishType.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
         TopBar("رسپی‌ها", onBack = null)
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -227,6 +228,11 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 listOf<Pair<String?, String>>(null to "همه", RecipeRules.TAG_QUICK to "سریع", RecipeRules.TAG_ECONOMICAL to "اقتصادی", RecipeRules.TAG_VEGETARIAN to "گیاهی"),
                 tag, vm::setTag, filled = true,
             )
+            // Dish type: a second, scrollable row; tapping the chosen one again shows all.
+            ChoiceChips(
+                listOf<Pair<String?, String>>(null to "همه غذاها") + RecipeRules.DISH_TYPES.map { it to it },
+                dishType, { vm.setDishType(if (it == dishType) null else it) },
+            )
         }
         val list = results
         when {
@@ -236,8 +242,12 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (query.isNotBlank()) {
-                    item { Text("${PersianDigits.toPersian(list.size)} نتیجه برای «${query.trim()}»", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary) }
+                item {
+                    Text(
+                        if (query.isNotBlank()) "${PersianDigits.toPersian(list.size)} نتیجه برای «${query.trim()}»"
+                        else "${PersianDigits.toPersian(list.size)} غذا",
+                        style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary,
+                    )
                 }
                 items(list, key = { it.recipe.id }) { s -> RecipeCard(s, { onOpenRecipe(s.recipe.id) }) }
             }

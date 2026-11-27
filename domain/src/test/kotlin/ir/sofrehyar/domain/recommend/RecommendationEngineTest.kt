@@ -252,4 +252,18 @@ class RecommendationEngineTest {
         assertEquals("الف و ب", RecommendationEngine.persianList(listOf("الف", "ب")))
         assertEquals("الف، ب و ج", RecommendationEngine.persianList(listOf("الف", "ب", "ج")))
     }
+
+    @Test
+    fun homeListKeepsVarietyWithinEachStatusGroup() {
+        fun sug(id: String, type: String, score: Int, status: RecipeStatus = RecipeStatus.READY) = Suggestion(
+            recipe(id, id, 4, 10, 10, type = type, lines = arrayOf(line("ing.egg", 1.0, PIECE, MAIN))),
+            4, status, score, emptyList(), emptyList(),
+        )
+        val list = listOf(
+            sug("k1", "کوکو", 110), sug("k2", "کوکو", 109), sug("k3", "کوکو", 108), sug("p1", "پلو", 100),
+            sug("x1", "خورش", 90, RecipeStatus.PARTIAL), sug("x2", "کوکو", 80, RecipeStatus.PARTIAL),
+        )
+        val out = engine.diversify(list).map { it.recipe.id }
+        assertEquals(listOf("k1", "k2", "p1", "k3", "x1", "x2"), out)
+    }
 }

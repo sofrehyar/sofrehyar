@@ -51,15 +51,19 @@ class SuggestionsViewModel @Inject constructor(
     private val _tag = MutableStateFlow<String?>(null)
     val tag: StateFlow<String?> = _tag.asStateFlow()
 
+    private val _dishType = MutableStateFlow<String?>(null)
+    val dishType: StateFlow<String?> = _dishType.asStateFlow()
+
     private val _tagsById = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
 
     /** Recipe list: every recipe, filtered by search text (name or ingredient) and computed tag. */
     val searchResults: StateFlow<List<Suggestion>?> =
-        combine(state.filterNotNull(), _query, _tag, _tagsById) { s, q, tag, tags ->
+        combine(state.filterNotNull(), _query, _tag, _tagsById, _dishType) { s, q, tag, tags, type ->
             val key = PersianText.key(q)
             val all = (s.recommendations.main + s.recommendations.excluded + s.recommendations.unsuitable)
             all.filter { sug ->
                 (tag == null || tag in tags[sug.recipe.id].orEmpty()) &&
+                    (type == null || sug.recipe.dishType == type) &&
                     (key.isEmpty() || matches(sug, key))
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -81,6 +85,7 @@ class SuggestionsViewModel @Inject constructor(
 
     fun setQuery(q: String) = _query.update { q }
     fun setTag(t: String?) = _tag.update { t }
+    fun setDishType(t: String?) = _dishType.update { t }
     fun tagsOf(id: String): Set<String> = _tagsById.value[id].orEmpty()
 
     fun setServings(n: Int) = viewModelScope.launch { preferences.setServings(n.coerceIn(1, 12)) }
