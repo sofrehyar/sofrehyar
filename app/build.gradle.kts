@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "ir.sofrehyar.app"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "ir.sofrehyar.app"
         minSdk = 24
