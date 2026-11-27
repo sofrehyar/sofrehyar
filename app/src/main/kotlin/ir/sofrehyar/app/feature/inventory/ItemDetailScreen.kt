@@ -32,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.sofrehyar.app.ui.Format
 import ir.sofrehyar.app.ui.components.AppCard
+import ir.sofrehyar.app.ui.components.BottomActions
 import ir.sofrehyar.app.ui.components.ChoiceChips
 import ir.sofrehyar.app.ui.components.DangerButton
 import ir.sofrehyar.app.ui.components.EmptyState
@@ -44,7 +45,10 @@ import ir.sofrehyar.app.ui.components.StatusChip
 import ir.sofrehyar.app.ui.components.TextAction
 import ir.sofrehyar.app.ui.components.TopBar
 import ir.sofrehyar.app.ui.theme.Palette
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import ir.sofrehyar.core.common.MeasureUnit
+import ir.sofrehyar.core.common.PersianDigits
 import ir.sofrehyar.core.common.Quantity
 import ir.sofrehyar.domain.inventory.InventoryProblem
 import ir.sofrehyar.domain.model.StorageType
@@ -101,7 +105,6 @@ fun ItemDetailScreen(
                     color = if (row.isStale) Palette.AmberText else Palette.TextSecondary,
                 )
                 if (row.isStale) TextAction("هنوز همین‌قدر است", vm::confirm)
-                if (s.amountUnreadable) ProblemText("این مقدار را نتوانستیم بخوانیم. فقط عدد بنویسید، مثلاً ۱٫۵")
             }
 
             AppCard {
@@ -144,10 +147,10 @@ fun ItemDetailScreen(
 
             s.problems.filter { it.blocking && it != InventoryProblem.STORAGE_CHANGED_CHECK_DATE }.forEach { ProblemText(it.message) }
 
-            Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrimaryButton("تمام شد", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1f))
-                DangerButton("اشتباه ثبت شده بود", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1f))
-            }
+        }
+        BottomActions {
+            SecondaryButton("تمام شد", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1.3f))
+            DangerButton("اشتباه ثبت شده بود", { vm.markRemoved(); onRemove(row); onBack() }, Modifier.weight(1f))
         }
 
         if (editingAmount) {
@@ -156,7 +159,7 @@ fun ItemDetailScreen(
                 initial = item.quantity,
                 units = MeasureUnit.forDimension(row.dimension),
                 onDismiss = { editingAmount = false },
-                onSave = { text, unit -> vm.setQuantity(text, unit); editingAmount = false },
+                onSave = { q -> vm.setQuantity(q); editingAmount = false },
             )
         }
 
@@ -200,17 +203,21 @@ private fun DateRow(label: String, epochDay: Long?, chip: @Composable () -> Unit
     }
 }
 
-/** Amount entry used by item detail and the quick review «کم شده». Empty = unknown. */
+/**
+ * Amount entry used by item detail and the quick review «کم شده». Empty means unknown; text
+ * that is not a positive number keeps the dialog open with a message instead of erasing data.
+ */
 @Composable
 fun AmountDialog(
     title: String,
     initial: Quantity?,
     units: List<MeasureUnit>,
     onDismiss: () -> Unit,
-    onSave: (String, MeasureUnit) -> Unit,
+    onSave: (Quantity?) -> Unit,
 ) {
     var text by remember { mutableStateOf(initial?.let { Quantity.formatAmount(it.amount) } ?: "") }
     var unit by remember { mutableStateOf(initial?.unit ?: units.first()) }
+    var error by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -218,17 +225,34 @@ fun AmountDialog(
             Column {
                 OutlinedTextField(
                     value = text,
-                    onValueChange = { text = it },
+                    onValueChange = { text = it; error = null },
                     singleLine = true,
+                    placeholder = { Text("مثلاً ۲۵۰") },
+                    isError = error != null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
+                    colors = fieldColors(),
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "مقدار" },
                 )
                 ChoiceChips(units.map { it to it.faName }, unit, { unit = it }, Modifier.padding(top = 8.dp))
+                error?.let { ProblemText(it) }
                 Hint("اگر نمی‌دانید خالی بگذارید.")
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(text, unit) }) { Text("ذخیره") } },
+        confirmButton = {
+            TextButton(onClick = {
+                if (text.isBlank()) {
+                    onSave(null)
+                } else {
+                    val v = PersianDigits.parseAmount(text)
+                    when {
+                        v == null -> error = "این مقدار را نتوانستیم بخوانیم. فقط عدد بنویسید، مثلاً ۱٫۵"
+                        v == 0.0 -> error = "مقدار صفر است. اگر تمام شده، «تمام شد» را بزنید."
+                        else -> onSave(Quantity(v, unit))
+                    }
+                }
+            }) { Text("ذخیره") }
+        },
         dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
     )
 }

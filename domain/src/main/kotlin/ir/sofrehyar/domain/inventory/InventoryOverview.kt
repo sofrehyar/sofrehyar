@@ -30,7 +30,10 @@ data class InventoryRow(
     val isStale: Boolean,
     val needsDateReminder: Boolean,
     val daysSinceOpened: Long?,
-)
+) {
+    /** Computed once per row, not on every comparison while sorting. */
+    val sortKey: String = PersianCollation.sortKey(name)
+}
 
 data class InventoryFilter(
     val query: String = "",
@@ -76,7 +79,7 @@ class InventoryOverview(
             .sortedWith(
                 compareByDescending<InventoryRow> { it.categoryId in highRisk }
                     .thenBy { it.item.lastConfirmedEpochDay }
-                    .thenBy { PersianCollation.sortKey(it.name) },
+                    .thenBy { it.sortKey },
             )
     }
 
@@ -120,7 +123,7 @@ class InventoryOverview(
         val ROW_ORDER: Comparator<InventoryRow> =
             compareBy<InventoryRow> { URGENCY.indexOf(it.expiry) }
                 .thenBy { it.item.expiryEpochDay ?: Long.MAX_VALUE }
-                .thenBy { PersianCollation.sortKey(it.name) }
+                .thenBy { it.sortKey }
                 .thenBy { it.item.id }
 
         fun filterRows(rows: List<InventoryRow>, f: InventoryFilter): List<InventoryRow> {

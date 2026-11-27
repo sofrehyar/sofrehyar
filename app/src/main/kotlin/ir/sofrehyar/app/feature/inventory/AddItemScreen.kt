@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -34,6 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.sofrehyar.app.ui.Format
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import ir.sofrehyar.app.ui.components.BottomActions
 import ir.sofrehyar.app.ui.components.ChoiceChips
 import ir.sofrehyar.app.ui.components.FieldLabel
 import ir.sofrehyar.app.ui.components.Hint
@@ -58,7 +62,7 @@ internal val StorageOptions = listOf(
 internal fun fieldColors() = OutlinedTextFieldDefaults.colors(
     unfocusedContainerColor = Palette.Card,
     focusedContainerColor = Palette.Card,
-    unfocusedBorderColor = Palette.Border,
+    unfocusedBorderColor = Palette.InputBorder,
 )
 
 @Composable
@@ -90,9 +94,10 @@ fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel()) {
             OutlinedTextField(
                 value = s.query,
                 onValueChange = vm::onQuery,
-                modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text("مثلاً مرغ، پیاز، برنج") },
                 singleLine = true,
+                // TalkBack reads the purpose of the field, not just «کادر ویرایش».
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "چه ماده‌ای؟" },
                 shape = RoundedCornerShape(12.dp),
                 colors = fieldColors(),
             )
@@ -142,24 +147,25 @@ fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel()) {
             }
 
             FieldLabel("مقدار", optional = true)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = s.amountText,
                     onValueChange = vm::onAmount,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.width(120.dp).semantics { contentDescription = "مقدار (اختیاری)" },
+                    placeholder = { Text("مثلاً ۵۰۰") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     isError = s.amountUnreadable,
                     shape = RoundedCornerShape(12.dp),
                     colors = fieldColors(),
                 )
+                ChoiceChips(
+                    options = vm.unitsFor(s).map { it to it.faName },
+                    selected = s.unit,
+                    onSelect = vm::onUnit,
+                    modifier = Modifier.weight(1f),
+                )
             }
-            ChoiceChips(
-                options = vm.unitsFor(s).map { it to it.faName },
-                selected = s.unit,
-                onSelect = vm::onUnit,
-                modifier = Modifier.padding(top = 8.dp),
-            )
             if (s.amountUnreadable) ProblemText("این مقدار را نتوانستیم بخوانیم. فقط عدد بنویسید، مثلاً ۱٫۵")
             Hint("اگر نمی‌دانید خالی بگذارید؛ غذاها «احتمالاً قابل تهیه» نشان داده می‌شوند.")
 
@@ -179,22 +185,25 @@ fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel()) {
                     TextButton(onClick = { vm.onExpiry(null) }) { Text("بدون تاریخ") }
                 }
             }
-            Hint("برنامه هیچ‌وقت تاریخ انقضا را حدس نمی‌زند.")
+            Hint("تاریخ را از روی بسته وارد کنید؛ سفره‌یار خودش تاریخی حدس نمی‌زند.")
 
             FieldLabel("یادداشت", optional = true)
             OutlinedTextField(
                 value = s.note,
                 onValueChange = vm::onNote,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "یادداشت (اختیاری)" },
+                placeholder = { Text("مثلاً: بسته دوم، برای مهمانی") },
                 shape = RoundedCornerShape(12.dp),
                 colors = fieldColors(),
             )
 
             s.problems.filter { it.blocking }.forEach { ProblemText(it.message) }
-            Row(Modifier.padding(vertical = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrimaryButton("ذخیره", { vm.save() }, Modifier.weight(1f), enabled = !s.saving && s.query.isNotBlank())
-                SecondaryButton("ذخیره و بعدی", { vm.save(andNext = true) }, Modifier.weight(1f), enabled = !s.saving && s.query.isNotBlank())
-            }
+            androidx.compose.foundation.layout.Spacer(Modifier.heightIn(min = 16.dp))
+        }
+        // Fixed above the keyboard, so saving never needs scrolling.
+        BottomActions {
+            PrimaryButton("ذخیره", { vm.save(andNext = false) }, Modifier.weight(1f), enabled = !s.saving && s.query.isNotBlank())
+            SecondaryButton("ذخیره و بعدی", { vm.save(andNext = true) }, Modifier.weight(1f), enabled = !s.saving && s.query.isNotBlank())
         }
     }
 
@@ -212,11 +221,11 @@ fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel()) {
 
     if (s.needsExpiredConfirmation && s.problems.contains(InventoryProblem.ALREADY_EXPIRED)) {
         AlertDialog(
-            onDismissRequest = { vm.onExpiry(s.expiryEpochDay) },
+            onDismissRequest = vm::dismissExpiredQuestion,
             title = { Text("تاریخش گذشته است") },
             text = { Text("تاریخ انقضای این ماده گذشته است و در پیشنهاد غذا حساب نمی‌شود. باز هم ثبت شود؟") },
             confirmButton = { TextButton(onClick = { vm.save(confirmExpired = true) }) { Text("بله، ثبت شود") } },
-            dismissButton = { TextButton(onClick = { vm.onExpiry(s.expiryEpochDay) }) { Text("تاریخ را عوض می‌کنم") } },
+            dismissButton = { TextButton(onClick = vm::dismissExpiredQuestion) { Text("تاریخ را عوض می‌کنم") } },
         )
     }
 }

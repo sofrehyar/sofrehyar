@@ -1,7 +1,8 @@
 package ir.sofrehyar.app.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -19,9 +20,19 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import ir.sofrehyar.app.R
 import ir.sofrehyar.app.feature.inventory.AddItemScreen
 import ir.sofrehyar.app.feature.inventory.AppViewModel
@@ -43,45 +54,72 @@ enum class Tab(val label: String, val icon: Int) {
     FAVORITES("علاقه‌مندی‌ها", R.drawable.ic_heart),
 }
 
+/** Back-stack keys. Each entry gets its own ViewModel store, cleared when it is popped. */
 sealed interface Route {
     data class TabRoot(val tab: Tab) : Route
-    /** [visit] gives each visit its own ViewModel, so a finished form never reopens half-filled. */
-    data class AddItem(val visit: Long = System.nanoTime()) : Route
+    data object AddItem : Route
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
-    data class Review(val visit: Long = System.nanoTime()) : Route
+    data object Review : Route
+
+    /** Compact string form so the back stack survives rotation and process death. */
+    fun encode(): String = when (this) {
+        is TabRoot -> "tab:${tab.name}"
+        AddItem -> "add"
+        is ItemDetail -> "item:$id"
+        Expiring -> "expiring"
+        Review -> "review"
+    }
+
+    companion object {
+        fun decode(s: String): Route? = when {
+            s.startsWith("tab:") -> Tab.entries.firstOrNull { it.name == s.removePrefix("tab:") }?.let(::TabRoot)
+            s == "add" -> AddItem
+            s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
+            s == "expiring" -> Expiring
+            s == "review" -> Review
+            else -> null
+        }
+    }
 }
 
-/**
- * A plain back stack: the app has a handful of screens and no deep links, so a navigation
- * library would add size and risk without benefit yet. Back from a non-home tab goes home.
- */
+private val BackStackSaver = listSaver<SnapshotStateList<Route>, String>(
+    save = { stack -> stack.map { it.encode() } },
+    restore = { saved -> mutableStateListOf<Route>().apply { addAll(saved.mapNotNull(Route::decode)) } },
+)
+
 @Composable
 fun App() {
     val appVm: AppViewModel = hiltViewModel()
-    val stack = remember { mutableStateListOf<Route>(Route.TabRoot(Tab.HOME)) }
+    val stack = rememberSaveable(saver = BackStackSaver) { mutableStateListOf<Route>(Route.TabRoot(Tab.HOME)) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     fun push(r: Route) { stack.add(r) }
     fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
-    fun openTab(t: Tab) { stack.clear(); stack.add(Route.TabRoot(Tab.HOME)); if (t != Tab.HOME) stack.add(Route.TabRoot(t)) }
+    fun openTab(t: Tab) {
+        stack.clear()
+        stack.add(Route.TabRoot(Tab.HOME))
+        if (t != Tab.HOME) stack.add(Route.TabRoot(t))
+    }
 
-    LaunchedEffect(Unit) {
-        appVm.events.collect { e ->
-            val message = when (e) {
-                is InventoryEvent.Removed -> "${e.name} از موجودی حذف شد"
-                is InventoryEvent.RemovedMany -> "${Format.count(e.count)} قلم حذف شد"
-            }
-            scope.launch {
-                snackbar.currentSnackbarData?.dismiss()
-                val r = snackbar.showSnackbar(message, actionLabel = "بازگردانی", duration = SnackbarDuration.Long)
-                if (r == SnackbarResult.ActionPerformed) appVm.undo(e)
+    // Collected only while the app is visible, so an undo offer is never shown to nobody.
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            appVm.events.collect { e ->
+                val message = when (e) {
+                    is InventoryEvent.Removed -> "${e.name} از موجودی حذف شد"
+                    is InventoryEvent.RemovedMany -> "${Format.count(e.count)} قلم حذف شد"
+                }
+                scope.launch {
+                    snackbar.currentSnackbarData?.dismiss()
+                    val r = snackbar.showSnackbar(message, actionLabel = "بازگردانی", duration = SnackbarDuration.Long)
+                    if (r == SnackbarResult.ActionPerformed) appVm.undo(e)
+                }
             }
         }
     }
-
-    BackHandler(enabled = stack.size > 1) { pop() }
 
     val top = stack.last()
     val currentTab = (stack.lastOrNull { it is Route.TabRoot } as? Route.TabRoot)?.tab ?: Tab.HOME
@@ -110,34 +148,49 @@ fun App() {
             }
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
-            when (top) {
-                is Route.TabRoot -> when (top.tab) {
-                    Tab.INVENTORY -> InventoryScreen(
-                        onAdd = { push(Route.AddItem()) },
-                        onOpenItem = { push(Route.ItemDetail(it)) },
-                        onOpenExpiring = { push(Route.Expiring) },
-                        onOpenReview = { push(Route.Review()) },
-                        onRemove = appVm::remove,
-                    )
-                    Tab.HOME -> ComingNext(
-                        "خانه",
-                        "پیشنهاد غذا با موتور و بانک رسپی در مرحله بعد ساخته می‌شود. فعلاً موجودی‌تان را ثبت کنید.",
-                        "رفتن به موجودی",
-                    ) { openTab(Tab.INVENTORY) }
-                    Tab.RECIPES -> ComingNext("رسپی‌ها", "بانک رسپی در مرحله بعد اضافه می‌شود.")
-                    Tab.FAVORITES -> ComingNext("علاقه‌مندی‌ها", "بعد از اضافه شدن رسپی‌ها، غذاهای موردعلاقه‌تان اینجا می‌آیند.")
-                }
-                is Route.AddItem -> AddItemScreen(onDone = ::pop, vm = hiltViewModel(key = "add-${top.visit}"))
-                is Route.ItemDetail -> ItemDetailScreen(top.id, onBack = ::pop, onRemove = appVm::remove)
-                Route.Expiring -> ExpiringScreen(
-                    onBack = ::pop,
-                    onOpenItem = { push(Route.ItemDetail(it)) },
-                    onRemove = appVm::remove,
-                    onRemoveAllExpired = appVm::removeAllExpired,
-                )
-                is Route.Review -> ReviewScreen(onBack = ::pop, vm = hiltViewModel(key = "review-${top.visit}"))
-            }
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+            NavDisplay(
+                backStack = stack,
+                onBack = { pop() },
+                entryDecorators = listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberViewModelStoreNavEntryDecorator(),
+                ),
+                entryProvider = entryProvider {
+                    entry<Route.TabRoot> { key ->
+                        when (key.tab) {
+                            Tab.INVENTORY -> InventoryScreen(
+                                onAdd = { push(Route.AddItem) },
+                                onOpenItem = { push(Route.ItemDetail(it)) },
+                                onOpenExpiring = { push(Route.Expiring) },
+                                onOpenReview = { push(Route.Review) },
+                                onRemove = appVm::remove,
+                            )
+                            Tab.HOME -> ComingNext(
+                                "خانه",
+                                "پیشنهاد غذا با موتور و بانک رسپی در مرحله بعد ساخته می‌شود. فعلاً موجودی‌تان را ثبت کنید.",
+                                "رفتن به موجودی",
+                            ) { openTab(Tab.INVENTORY) }
+                            Tab.RECIPES -> ComingNext("رسپی‌ها", "بانک رسپی در مرحله بعد اضافه می‌شود.")
+                            Tab.FAVORITES -> ComingNext(
+                                "علاقه‌مندی‌ها",
+                                "بعد از اضافه شدن رسپی‌ها، غذاهای موردعلاقه‌تان اینجا می‌آیند.",
+                            )
+                        }
+                    }
+                    entry<Route.AddItem> { AddItemScreen(onDone = { pop() }) }
+                    entry<Route.ItemDetail> { key -> ItemDetailScreen(key.id, onBack = { pop() }, onRemove = appVm::remove) }
+                    entry<Route.Expiring> {
+                        ExpiringScreen(
+                            onBack = { pop() },
+                            onOpenItem = { push(Route.ItemDetail(it)) },
+                            onRemove = appVm::remove,
+                            onRemoveAllExpired = appVm::removeAllExpired,
+                        )
+                    }
+                    entry<Route.Review> { ReviewScreen(onBack = { pop() }, onRemove = appVm::remove) }
+                },
+            )
         }
     }
 }
@@ -145,7 +198,7 @@ fun App() {
 /** Honest placeholder for tabs built in later phases of this test build. */
 @Composable
 private fun ComingNext(title: String, body: String, actionLabel: String? = null, onAction: () -> Unit = {}) {
-    androidx.compose.foundation.layout.Column {
+    Column {
         TopBar(title, onBack = null)
         EmptyState(title = "به‌زودی", body = body, action = actionLabel?.let { { PrimaryButton(it, onAction) } })
     }

@@ -33,11 +33,11 @@ class FormatTest {
     @Test
     fun expiryChipsUsePlainWordsAndTheRightTone() {
         assertEquals(ChipText("تاریخش گذشته", Tone.RED), Format.expiryChip(row(ExpiryState.EXPIRED, -1)))
-        assertEquals(ChipText("امروز آخرین روز", Tone.AMBER), Format.expiryChip(row(ExpiryState.LAST_DAY, 0)))
+        assertEquals(ChipText("امروز روز آخر است", Tone.AMBER), Format.expiryChip(row(ExpiryState.LAST_DAY, 0)))
         assertEquals(ChipText("فردا", Tone.AMBER), Format.expiryChip(row(ExpiryState.SOON, 1)))
         assertEquals(ChipText("پس‌فردا", Tone.AMBER), Format.expiryChip(row(ExpiryState.SOON, 2)))
-        assertEquals(ChipText("۵ روز", Tone.NEUTRAL), Format.expiryChip(row(ExpiryState.WATCH, 5)))
-        assertEquals(ChipText("۱۲ روز", Tone.NEUTRAL), Format.expiryChip(row(ExpiryState.FINE, 12)))
+        assertEquals(ChipText("۵ روز مانده", Tone.NEUTRAL), Format.expiryChip(row(ExpiryState.WATCH, 5)))
+        assertEquals(ChipText("۱۲ روز مانده", Tone.NEUTRAL), Format.expiryChip(row(ExpiryState.FINE, 12)))
         assertNull(Format.expiryChip(row(ExpiryState.NO_DATE, null)))
     }
 
@@ -64,5 +64,16 @@ class FormatTest {
         assertEquals("دیروز", Format.daysAgo(1))
         assertEquals("۹ روز پیش", Format.daysAgo(9))
         assertEquals("جمعه ۶ آذر ۱۴۰۵", Format.date(20_784))
+    }
+
+    @Test
+    fun backStackRoutesSurviveSaving() {
+        val routes = listOf(
+            Route.TabRoot(Tab.HOME), Route.TabRoot(Tab.INVENTORY), Route.AddItem,
+            Route.ItemDetail(42), Route.Expiring, Route.Review,
+        )
+        for (r in routes) assertEquals(r, Route.decode(r.encode()))
+        assertNull(Route.decode("item:abc"))
+        assertNull(Route.decode("something-else"))
     }
 }

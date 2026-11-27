@@ -25,7 +25,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.sofrehyar.app.ui.ChipText
 import ir.sofrehyar.app.ui.Format
+import ir.sofrehyar.app.ui.Tone
+import ir.sofrehyar.app.ui.components.SmallAction
 import ir.sofrehyar.app.ui.components.AppCard
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.Hint
@@ -40,7 +43,6 @@ import ir.sofrehyar.core.common.MeasureUnit
 import ir.sofrehyar.domain.inventory.InventoryRow
 import ir.sofrehyar.domain.inventory.ReviewAnswer
 import ir.sofrehyar.core.common.PersianDigits
-import ir.sofrehyar.core.common.Quantity
 
 @Composable
 fun ExpiringScreen(
@@ -51,11 +53,11 @@ fun ExpiringScreen(
     vm: InventoryViewModel = hiltViewModel(),
 ) {
     val groups by vm.expiring.collectAsStateWithLifecycle()
-    val rows by vm.rows.collectAsStateWithLifecycle()
+    val rows by vm.allRows.collectAsStateWithLifecycle()
     var confirmAll by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
-        TopBar("زودتر مصرف کنید", onBack = onBack)
+        TopBar("نیاز به توجه", onBack = onBack)
         val g = groups
         if (g == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -72,7 +74,7 @@ fun ExpiringScreen(
         ) {
             val soon = g.lastDay + g.soon
             if (soon.isNotEmpty()) {
-                item { SectionHeader("نزدیک به انقضا", "تا چند روز دیگر · قابل تغییر در تنظیمات") }
+                item { SectionHeader("زودتر مصرف کنید", "این‌ها تا چند روز دیگر تاریخ دارند") }
                 items(soon, key = { "s" + it.item.id }) { row ->
                     AppCard(onClick = { onOpenItem(row.item.id) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -99,11 +101,11 @@ fun ExpiringScreen(
                                 Text(row.name, style = MaterialTheme.typography.titleSmall)
                                 Text(Format.subtitle(row), style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
                             }
-                            row.daysToExpiry?.let { Text(Format.expiredSince(it), style = MaterialTheme.typography.labelMedium, color = Palette.RedText) }
+                            row.daysToExpiry?.let { StatusChip(ChipText(Format.expiredSince(it), Tone.RED)) }
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            TextAction("دورش انداختم", { onRemove(row) }, color = Palette.RedText)
-                            TextAction("تمام شد", { onRemove(row) })
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                            SmallAction("دورش انداختم", { onRemove(row) }, color = Palette.Text)
+                            SmallAction("تمام شد", { onRemove(row) })
                         }
                     }
                 }
@@ -111,13 +113,13 @@ fun ExpiringScreen(
             if (noDateRisky.isNotEmpty()) {
                 item { SectionHeader("بدون تاریخ") }
                 items(noDateRisky, key = { "n" + it.item.id }) { row ->
-                    AppCard(onClick = { onOpenItem(row.item.id) }) {
-                        val opened = row.daysSinceOpened?.let { " از ${Format.daysAgo(it)} باز شده و" } ?: ""
+                    AppCard(onClick = { onOpenItem(row.item.id) }, background = Palette.Divider, border = Palette.Divider) {
+                        val opened = row.daysSinceOpened?.let { if (it == 0L) " امروز باز شده و" else " ${Format.daysAgo(it)} باز شده و" } ?: ""
                         Text(
-                            "${row.name}$opened تاریخ انقضا ندارد. وضعیتش را خودتان بررسی کنید؛ برنامه تاریخ را حدس نمی‌زند.",
+                            "${row.name}$opened تاریخ انقضایش ثبت نشده. اگر روی بسته هست، ثبتش کنید.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        TextAction("ثبت تاریخ", { onOpenItem(row.item.id) })
+                        TextAction("ثبت تاریخ ←", { onOpenItem(row.item.id) })
                     }
                 }
             }
@@ -137,15 +139,23 @@ fun ExpiringScreen(
 }
 
 @Composable
-fun ReviewScreen(onBack: () -> Unit, vm: ReviewViewModel = hiltViewModel()) {
+fun ReviewScreen(onBack: () -> Unit, onRemove: (InventoryRow) -> Unit, vm: ReviewViewModel = hiltViewModel()) {
     val queue by vm.queue.collectAsStateWithLifecycle()
     val total by vm.total.collectAsStateWithLifecycle()
     val problems by vm.problems.collectAsStateWithLifecycle()
     var askAmount by remember { mutableStateOf<InventoryRow?>(null) }
 
     Column(Modifier.fillMaxSize()) {
-        TopBar("یک نگاه سریع", onBack = onBack)
         val q = queue
+        TopBar("یک نگاه سریع", onBack = onBack, actions = {
+            if (!q.isNullOrEmpty()) {
+                Text(
+                    "${PersianDigits.toPersian(total - q.size + 1)} از ${PersianDigits.toPersian(total)}",
+                    Modifier.padding(horizontal = 12.dp),
+                    style = MaterialTheme.typography.labelLarge, color = Palette.TextSecondary,
+                )
+            }
+        })
         when {
             q == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             q.isEmpty() -> EmptyState(
@@ -155,11 +165,11 @@ fun ReviewScreen(onBack: () -> Unit, vm: ReviewViewModel = hiltViewModel()) {
             )
             else -> {
                 val row = q.first()
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        "${PersianDigits.toPersian(total - q.size + 1)} از ${PersianDigits.toPersian(total)}",
-                        style = MaterialTheme.typography.labelMedium, color = Palette.TextSecondary,
-                    )
+                Column(
+                    Modifier.fillMaxSize().padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     AppCard {
                         Text(row.name, style = MaterialTheme.typography.headlineSmall)
                         Text(Format.subtitle(row), style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
@@ -167,7 +177,8 @@ fun ReviewScreen(onBack: () -> Unit, vm: ReviewViewModel = hiltViewModel()) {
                     }
                     PrimaryButton("بله، هنوز دارم", { vm.answer(row, ReviewAnswer.StillHave) }, Modifier.fillMaxWidth())
                     SecondaryButton("کم شده؛ مقدار را می‌گویم", { askAmount = row }, Modifier.fillMaxWidth())
-                    SecondaryButton("تمام شد", { vm.answer(row, ReviewAnswer.Finished) }, Modifier.fillMaxWidth())
+                    // Through AppViewModel, so «بازگردانی» is offered like everywhere else.
+                    SecondaryButton("تمام شد", { onRemove(row); vm.skip(row) }, Modifier.fillMaxWidth())
                     TextAction("بعداً", { vm.skip(row) }, color = Palette.TextSecondary)
                     problems.forEach { ProblemText(it.message) }
                     Hint("قلم‌هایی که مدتی تأیید نشده‌اند، در پیشنهاد غذا با «مقدار نامشخص» حساب می‌شوند.")
@@ -182,8 +193,7 @@ fun ReviewScreen(onBack: () -> Unit, vm: ReviewViewModel = hiltViewModel()) {
             initial = null,
             units = MeasureUnit.forDimension(row.dimension),
             onDismiss = { askAmount = null },
-            onSave = { text, u ->
-                val q = if (text.isBlank()) null else PersianDigits.parseAmount(text)?.let { Quantity(it, u) }
+            onSave = { q ->
                 vm.answer(row, ReviewAnswer.Less(q))
                 askAmount = null
             },

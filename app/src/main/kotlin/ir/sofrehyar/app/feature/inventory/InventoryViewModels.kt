@@ -31,6 +31,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -61,12 +64,21 @@ class InventoryViewModel @Inject constructor(
     private val filter = MutableStateFlow(InventoryFilter())
     val currentFilter: StateFlow<InventoryFilter> = filter.asStateFlow()
 
+    /** One database read feeds the list, the counts and the expiring groups. */
+    private val all = overview.observeRows(flowOf(InventoryFilter()))
+        .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
+
     /** null until the first load, so the screen can tell «loading» from «empty». */
     val rows: StateFlow<List<InventoryRow>?> =
-        overview.observeRows(filter).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+        combine(all, filter) { rows, f -> InventoryOverview.filterRows(rows, f) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Every row, unfiltered (the expiring screen must not inherit the list's search). */
+    val allRows: StateFlow<List<InventoryRow>?> =
+        all.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val summary: StateFlow<InventorySummary?> =
-        overview.observeRows(flowOf(InventoryFilter()))
+        all
             .map { all ->
                 InventorySummary(
                     total = all.size,
@@ -77,7 +89,8 @@ class InventoryViewModel @Inject constructor(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val expiring: StateFlow<ExpiringGroups?> =
-        overview.observeExpiring().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+        all.map { InventoryOverview.groupExpiring(it) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun setQuery(query: String) = filter.update { it.copy(query = query) }
     fun setStorage(storage: StorageType?) = filter.update { it.copy(storage = storage) }
@@ -133,6 +146,8 @@ data class AddItemState(
     val savedName: String? = null,
     val savedCount: Int = 0,
     val closeAfterSave: Boolean = false,
+    /** Remembers «ذخیره و بعدی» while the «already expired» question is open. */
+    val pendingAndNext: Boolean = false,
 ) {
     val isNewCustom: Boolean get() = selected == null && query.isNotBlank()
     val needsExpiredConfirmation: Boolean
@@ -154,15 +169,19 @@ class AddItemViewModel @Inject constructor(
         viewModelScope.launch { _state.update { it.copy(categories = catalog.categories()) } }
     }
 
+    private var searchJob: Job? = null
+
     fun onQuery(text: String) {
-        _state.update { it.copy(query = text, selected = null, problems = emptyList()) }
-        viewModelScope.launch {
+        _state.update { it.copy(query = text, selected = null, problems = emptyList(), hits = if (text.isBlank()) emptyList() else it.hits) }
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
             val hits = search.search(text)
-            _state.update { if (it.query == text) it.copy(hits = hits) else it }
+            _state.update { if (it.query == text && it.selected == null) it.copy(hits = hits) else it }
         }
     }
 
     fun select(hit: IngredientHit) = viewModelScope.launch {
+        searchJob?.cancel()
         val defaultStorage = (hit.ref as? IngredientRef.Catalog)
             ?.let { catalog.ingredient(it.ingredientId)?.defaultStorage }
         _state.update {
@@ -197,7 +216,7 @@ class AddItemViewModel @Inject constructor(
      * [confirmExpired] is true when resubmitting after the «already expired» question.
      * [andNext] keeps the screen open with a fresh form («ذخیره و بعدی»).
      */
-    fun save(confirmExpired: Boolean = false, andNext: Boolean = false) {
+    fun save(confirmExpired: Boolean = false, andNext: Boolean = _state.value.pendingAndNext) {
         val s = _state.value
         if (s.saving) return
         val quantity: Quantity? = when {
@@ -229,10 +248,12 @@ class AddItemViewModel @Inject constructor(
                         it.copy(saving = false, savedName = name, savedCount = it.savedCount + 1, closeAfterSave = true)
                     }
                 }
-                is SaveResult.Rejected -> _state.update { it.copy(saving = false, problems = r.problems) }
+                is SaveResult.Rejected -> _state.update { it.copy(saving = false, problems = r.problems, pendingAndNext = andNext) }
             }
         }
     }
+
+    fun dismissExpiredQuestion() = _state.update { it.copy(problems = emptyList(), pendingAndNext = false) }
 
     fun clearSavedMessage() = _state.update { it.copy(savedName = null) }
 }
@@ -245,7 +266,6 @@ data class ItemDetailState(
     /** Set when the storage place changed and the user must look at the expiry date again. */
     val pendingStorage: StorageType? = null,
     val removed: Boolean = false,
-    val amountUnreadable: Boolean = false,
 )
 
 @HiltViewModel
@@ -293,14 +313,9 @@ class ItemDetailViewModel @Inject constructor(
         }
     }
 
-    fun setQuantity(text: String, unit: MeasureUnit) = viewModelScope.launch {
+    /** The amount dialog has already checked the text; null means «نامشخص». */
+    fun setQuantity(q: Quantity?) = viewModelScope.launch {
         val row = current() ?: return@launch
-        val q = if (text.isBlank()) null else PersianDigits.parseAmount(text)?.let { Quantity(it, unit) }
-        if (text.isNotBlank() && q == null) {
-            _state.update { it.copy(amountUnreadable = true) }
-            return@launch
-        }
-        _state.update { it.copy(amountUnreadable = false) }
         handle(manager.updateQuantity(row.item.id, q))
     }
 
@@ -366,8 +381,13 @@ class ReviewViewModel @Inject constructor(
     private val _problems = MutableStateFlow<List<InventoryProblem>>(emptyList())
     val problems: StateFlow<List<InventoryProblem>> = _problems.asStateFlow()
 
+    private val inFlight = mutableSetOf<Long>()
+
+    /** «تمام شد» is not handled here: the screen sends it through AppViewModel so it can be undone. */
     fun answer(row: InventoryRow, answer: ReviewAnswer) = viewModelScope.launch {
-        when (val r = manager.applyReview(row.item.id, answer)) {
+        if (!inFlight.add(row.item.id)) return@launch
+        val r = try { manager.applyReview(row.item.id, answer) } finally { inFlight.remove(row.item.id) }
+        when (r) {
             is SaveResult.Saved -> {
                 _problems.value = emptyList()
                 _queue.update { q -> q?.filterNot { it.item.id == row.item.id } }

@@ -29,6 +29,8 @@ object Palette {
     val TextSecondary = Color(0xFF5F5E57)
     val Hint = Color(0xFF7A7568)
     val Border = Color(0xFFE6E2D9)
+    /** Borders of inputs and unselected chips: ≥ 3:1 against white (WCAG 1.4.11). */
+    val InputBorder = Color(0xFF8A857A)
     val Divider = Color(0xFFF1EFEA)
     val AmberBg = Color(0xFFFBEFD9)
     val AmberText = Color(0xFF5C3D00)

@@ -20,7 +20,7 @@ object Format {
         val days = row.daysToExpiry ?: return null
         return when (row.expiry) {
             ExpiryState.EXPIRED -> ChipText("تاریخش گذشته", Tone.RED)
-            ExpiryState.LAST_DAY -> ChipText("امروز آخرین روز", Tone.AMBER)
+            ExpiryState.LAST_DAY -> ChipText("امروز روز آخر است", Tone.AMBER)
             ExpiryState.SOON -> ChipText(daysAhead(days), Tone.AMBER)
             ExpiryState.WATCH, ExpiryState.FINE -> ChipText(daysAhead(days), Tone.NEUTRAL)
             ExpiryState.NO_DATE -> null
@@ -30,7 +30,7 @@ object Format {
     fun daysAhead(days: Long): String = when (days) {
         1L -> "فردا"
         2L -> "پس‌فردا"
-        else -> "${fa(days)} روز"
+        else -> "${fa(days)} روز مانده"
     }
 
     /** Used on the expiring screen: «از دیروز», «از ۴ روز پیش». */

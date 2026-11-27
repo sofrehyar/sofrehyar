@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -111,8 +115,8 @@ fun DangerButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifie
         onClick = onClick,
         modifier = modifier.heightIn(min = TouchTarget),
         shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, Palette.RedBorder),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = Palette.RedBg, contentColor = Palette.RedText),
+        border = BorderStroke(1.dp, Palette.RedText),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = Palette.Card, contentColor = Palette.RedText),
     ) { Text(text, style = MaterialTheme.typography.labelLarge) }
 }
 
@@ -122,6 +126,7 @@ fun TextAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     Box(
         modifier
             .heightIn(min = TouchTarget)
+            .widthIn(min = TouchTarget)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,
@@ -135,6 +140,8 @@ fun <T> ChoiceChips(
     selected: T?,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    /** Filters use a filled dark chip, as in the design; form choices use the soft one. */
+    filled: Boolean = false,
 ) {
     Row(
         modifier.horizontalScroll(rememberScrollState()),
@@ -153,10 +160,21 @@ fun <T> ChoiceChips(
                 Text(
                     label,
                     Modifier
-                        .background(if (isSelected) Palette.GreenSoft else Palette.Card, shape)
-                        .border(1.dp, if (isSelected) Palette.Green else Palette.Border, shape)
+                        .background(
+                            when {
+                                isSelected && filled -> Palette.Green
+                                isSelected -> Palette.GreenSoft
+                                else -> Palette.Card
+                            },
+                            shape,
+                        )
+                        .border(1.dp, if (isSelected) Palette.Green else Palette.InputBorder, shape)
                         .padding(horizontal = 14.dp, vertical = 7.dp),
-                    color = if (isSelected) Palette.Green else Palette.Text,
+                    color = when {
+                        isSelected && filled -> Palette.Card
+                        isSelected -> Palette.Green
+                        else -> Palette.Text
+                    },
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                 )
@@ -217,7 +235,10 @@ fun ProblemText(text: String) {
             .padding(top = 8.dp)
             .background(Palette.RedBg, RoundedCornerShape(10.dp))
             .padding(10.dp)
-            .semantics { contentDescription = "خطا: $text" },
+            .semantics {
+                contentDescription = "خطا: $text"
+                liveRegion = LiveRegionMode.Polite
+            },
         style = MaterialTheme.typography.bodySmall,
         color = Palette.RedText,
     )
@@ -228,12 +249,12 @@ fun EmptyState(title: String, body: String, modifier: Modifier = Modifier, actio
     Column(
         modifier
             .fillMaxWidth()
-            .padding(32.dp),
+            .padding(horizontal = 32.dp, vertical = 64.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = Palette.TextSecondary)
+        Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = Palette.TextSecondary, textAlign = TextAlign.Center)
         if (action != null) {
             Spacer(Modifier.heightIn(min = 8.dp))
             action()
@@ -242,3 +263,37 @@ fun EmptyState(title: String, body: String, modifier: Modifier = Modifier, actio
 }
 
 val ScreenPadding = PaddingValues(horizontal = 16.dp)
+
+/** Small outlined action that sits inline in a row but still has a 48dp touch target. */
+@Composable
+fun SmallAction(text: String, onClick: () -> Unit, color: Color = Palette.Green, borderColor: Color = Palette.InputBorder) {
+    Box(
+        Modifier
+            .heightIn(min = TouchTarget)
+            .widthIn(min = TouchTarget)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            Modifier
+                .border(1.dp, borderColor, RoundedCornerShape(10.dp))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            color = color,
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}
+
+/** Fixed action bar at the bottom of a form, above the keyboard. */
+@Composable
+fun BottomActions(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    Column(Modifier.fillMaxWidth().background(Palette.Card)) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 1.dp).background(Palette.Border))
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            content = content,
+        )
+    }
+}

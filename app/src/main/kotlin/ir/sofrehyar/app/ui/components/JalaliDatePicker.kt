@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -72,9 +74,11 @@ fun JalaliDatePickerDialog(
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // In RTL the right-hand chevron (shown first) goes back a month.
+                val monthStart = JalaliDate(year, month, 1).toEpochDay()
+                val monthEnd = monthStart + JalaliDate.monthLength(year, month) - 1
                 IconButton(onClick = {
                     if (month == 1) { month = 12; year -= 1 } else month -= 1
-                }, modifier = Modifier.size(TouchTarget)) {
+                }, enabled = monthStart > minEpochDay, modifier = Modifier.size(TouchTarget)) {
                     Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = "ماه قبل")
                 }
                 Text(
@@ -85,14 +89,14 @@ fun JalaliDatePickerDialog(
                 )
                 IconButton(onClick = {
                     if (month == 12) { month = 1; year += 1 } else month += 1
-                }, modifier = Modifier.size(TouchTarget)) {
+                }, enabled = monthEnd < maxEpochDay, modifier = Modifier.size(TouchTarget)) {
                     Icon(painterResource(R.drawable.ic_chevron_left), contentDescription = "ماه بعد")
                 }
             }
             Row(Modifier.fillMaxWidth()) {
-                for (d in listOf("ش", "ی", "د", "س", "چ", "پ", "ج")) {
+                listOf("ش", "ی", "د", "س", "چ", "پ", "ج").forEachIndexed { i, d ->
                     Text(
-                        d, Modifier.weight(1f), textAlign = TextAlign.Center,
+                        d, Modifier.weight(1f).semantics { contentDescription = JalaliDate.WEEKDAY_NAMES[i] }, textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.labelSmall, color = Palette.TextSecondary,
                     )
                 }
@@ -111,30 +115,41 @@ fun JalaliDatePickerDialog(
                                 val enabled = epoch in minEpochDay..maxEpochDay
                                 val isSelected = epoch == selected
                                 val isToday = epoch == todayEpochDay
+                                val label = (if (isToday) "امروز، " else "") + JalaliDate.fromEpochDay(epoch).formatLong()
+                                // The whole cell is the touch target (≥ 48dp); the circle is decoration.
                                 Box(
                                     Modifier
-                                        .size(40.dp)
-                                        .then(
-                                            when {
-                                                isSelected -> Modifier.background(Palette.Green, CircleShape)
-                                                isToday -> Modifier.border(1.dp, Palette.Green, CircleShape)
-                                                else -> Modifier
-                                            },
-                                        )
+                                        .fillMaxSize()
                                         .clickable(enabled = enabled, role = Role.Button) { selected = epoch }
-                                        .semantics { contentDescription = JalaliDate.fromEpochDay(epoch).formatLong() },
+                                        .semantics {
+                                            contentDescription = label
+                                            this.selected = isSelected
+                                        },
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Text(
-                                        PersianDigits.toPersian(day),
-                                        color = when {
-                                            isSelected -> Palette.Card
-                                            !enabled -> Palette.Border
-                                            else -> Palette.Text
-                                        },
-                                        fontWeight = if (isToday || isSelected) FontWeight.Bold else FontWeight.Normal,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
+                                    Box(
+                                        Modifier
+                                            .size(40.dp)
+                                            .then(
+                                                when {
+                                                    isSelected -> Modifier.background(Palette.Green, CircleShape)
+                                                    isToday -> Modifier.border(1.dp, Palette.Green, CircleShape)
+                                                    else -> Modifier
+                                                },
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            PersianDigits.toPersian(day),
+                                            color = when {
+                                                isSelected -> Palette.Card
+                                                !enabled -> Palette.Border
+                                                else -> Palette.Text
+                                            },
+                                            fontWeight = if (isToday || isSelected) FontWeight.Bold else FontWeight.Normal,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                        )
+                                    }
                                 }
                             }
                         }

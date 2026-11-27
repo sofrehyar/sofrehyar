@@ -23,7 +23,6 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,9 +41,8 @@ import ir.sofrehyar.app.ui.components.AppCard
 import ir.sofrehyar.app.ui.components.ChoiceChips
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.PrimaryButton
-import ir.sofrehyar.app.ui.components.SecondaryButton
+import ir.sofrehyar.app.ui.components.SmallAction
 import ir.sofrehyar.app.ui.components.StatusChip
-import ir.sofrehyar.app.ui.components.TextAction
 import ir.sofrehyar.app.ui.components.TopBar
 import ir.sofrehyar.app.ui.theme.Palette
 import ir.sofrehyar.domain.inventory.ExpiryState
@@ -95,10 +93,7 @@ fun InventoryScreen(
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         shape = RoundedCornerShape(12.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            unfocusedContainerColor = Palette.Card, focusedContainerColor = Palette.Card,
-                            unfocusedBorderColor = Palette.Border,
-                        ),
+                        colors = fieldColors(),
                     )
                 }
                 item {
@@ -112,6 +107,7 @@ fun InventoryScreen(
                         ),
                         selected = filter.storage,
                         onSelect = vm::setStorage,
+                        filled = true,
                     )
                 }
                 val exp = expiring
@@ -120,17 +116,17 @@ fun InventoryScreen(
                         val soon = exp.lastDay.size + exp.soon.size
                         val parts = buildList {
                             if (soon > 0) add("${Format.count(soon)} قلم نزدیک انقضا")
-                            if (exp.expired.isNotEmpty()) add("${Format.count(exp.expired.size)} قلم تاریخ‌گذشته")
+                            if (exp.expired.isNotEmpty()) add("${Format.count(exp.expired.size)} قلم تاریخش گذشته")
                         }
                         AppCard(border = Palette.AmberBg, background = Palette.AmberBg, onClick = onOpenExpiring) {
-                            Text("زودتر مصرف کنید", style = MaterialTheme.typography.titleSmall, color = Palette.AmberText)
+                            Text("نیاز به توجه", style = MaterialTheme.typography.titleSmall, color = Palette.AmberText)
                             Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Palette.AmberText)
                         }
                     }
                 }
                 if (s.needsReview > 0) {
                     item {
-                        AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
+                        AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft, onClick = onOpenReview) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
                                     "${Format.count(s.needsReview)} قلم را یک نگاه بیندازیم؟",
@@ -138,7 +134,7 @@ fun InventoryScreen(
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = Palette.Green,
                                 )
-                                SecondaryButton("مرور سریع", onOpenReview)
+                                Text("مرور سریع ←", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
                             }
                         }
                     }
@@ -176,7 +172,11 @@ fun InventoryRowCard(row: InventoryRow, onOpen: () -> Unit, onRemove: () -> Unit
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(row.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                    Text(
+                        row.name,
+                        Modifier.weight(1f, fill = false).semantics { heading() },
+                        style = MaterialTheme.typography.titleSmall,
+                    )
                     if (row.isCustom) {
                         Spacer(Modifier.width(6.dp))
                         Text("خارج از فهرست", style = MaterialTheme.typography.labelSmall, color = Palette.TextSecondary)
@@ -188,10 +188,16 @@ fun InventoryRowCard(row: InventoryRow, onOpen: () -> Unit, onRemove: () -> Unit
                 }
             }
             Format.expiryChip(row)?.let { StatusChip(it) }
+            if (!expired) {
+                Spacer(Modifier.width(4.dp))
+                SmallAction("تمام شد", onRemove)
+            }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
-            if (expired) TextAction("دورش انداختم", onRemove, color = Palette.RedText)
-            TextAction("تمام شد", onRemove)
+        if (expired) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                SmallAction("دورش انداختم", onRemove, color = Palette.Text)
+                SmallAction("تمام شد", onRemove)
+            }
         }
     }
 }

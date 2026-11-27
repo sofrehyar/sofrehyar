@@ -136,7 +136,7 @@ class ScreenshotTest {
     @Test fun review() {
         seed()
         val vm = ReviewViewModel(overview, manager)
-        compose.setContent { SofrehyarTheme { ReviewScreen(onBack = {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { ReviewScreen(onBack = {}, onRemove = {}, vm = vm) } }
         save("07_review")
     }
 
