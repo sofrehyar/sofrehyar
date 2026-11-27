@@ -16,6 +16,22 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Diagnose plugin repositories (temporary)
+        run: |
+          for u in \
+            https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/jvm/org.jetbrains.kotlin.jvm.gradle.plugin/2.4.20/org.jetbrains.kotlin.jvm.gradle.plugin-2.4.20.pom \
+            https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.20/kotlin-gradle-plugin-2.4.20.pom \
+            https://plugins.gradle.org/m2/org/jetbrains/kotlin/jvm/org.jetbrains.kotlin.jvm.gradle.plugin/2.4.20/org.jetbrains.kotlin.jvm.gradle.plugin-2.4.20.pom \
+            https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.4.1/gradle-9.4.1.pom \
+            https://repo.maven.apache.org/maven2/com/google/devtools/ksp/com.google.devtools.ksp.gradle.plugin/2.3.12/com.google.devtools.ksp.gradle.plugin-2.3.12.pom \
+            https://repo.maven.apache.org/maven2/com/google/dagger/hilt-android-gradle-plugin/2.59.2/hilt-android-gradle-plugin-2.59.2.pom \
+            https://dl.google.com/dl/android/maven2/androidx/room/room-gradle-plugin/2.8.5/room-gradle-plugin-2.8.5.pom; do
+            echo "$(curl -s -o /dev/null -w '%{http_code}' -L "$u") $u"
+          done
+          curl -s https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -oE '<version>2\.[34][^<]*' | tail -8
+          curl -s https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml | grep -oE '<version>9\.[0-9.]+<' | tail -6
+          curl -s https://repo.maven.apache.org/maven2/com/google/devtools/ksp/symbol-processing-gradle-plugin/maven-metadata.xml | grep -oE '<version>2\.3\.[0-9]+<' | tail -4
+
       - name: Pure Kotlin tests (dates, Persian text, inventory rules, bundled catalog)
         run: ./gradlew :core:common:test :domain:test
 
