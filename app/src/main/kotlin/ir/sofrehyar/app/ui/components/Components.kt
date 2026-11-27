@@ -318,3 +318,30 @@ fun ListLine(
         Text(text, style = style, color = color)
     }
 }
+
+/**
+ * «انتخاب سریع چند ماده»: a full-width card, not a text link, so it reads as a control.
+ * Owner feedback: the earlier small link had to be hunted for.
+ */
+@Composable
+fun QuickPickCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .background(Palette.GreenSoft, RoundedCornerShape(14.dp))
+            .border(1.dp, Palette.Green, RoundedCornerShape(14.dp))
+            .clickable(onClickLabel = "باز کردن انتخاب سریع", role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) {}
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(R.drawable.ic_checklist), contentDescription = null, tint = Palette.Green, modifier = Modifier.size(24.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text("انتخاب سریع چند ماده", style = MaterialTheme.typography.titleSmall, color = Palette.Green)
+            Text("از مواد رایج تیک بزنید؛ بدون مقدار و تاریخ", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
+        }
+        Text("←", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+    }
+}

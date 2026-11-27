@@ -1,6 +1,15 @@
 package ir.sofrehyar.app.feature.inventory
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import ir.sofrehyar.app.ui.components.TextAction
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -95,17 +104,27 @@ class QuickPickViewModel @Inject constructor(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun QuickPickScreen(onDone: (Int) -> Unit, onBack: () -> Unit, vm: QuickPickViewModel = hiltViewModel()) {
+fun QuickPickScreen(
+    onDone: (Int) -> Unit,
+    onBack: () -> Unit,
+    onAddSingle: () -> Unit = {},
+    vm: QuickPickViewModel = hiltViewModel(),
+) {
     val s by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(s.savedCount) { s.savedCount?.let(onDone) }
+    var confirmLeave by remember { mutableStateOf(false) }
+    // Picks are never dropped silently.
+    val back = { if (s.picked.isNotEmpty()) confirmLeave = true else onBack() }
+    BackHandler(enabled = s.picked.isNotEmpty()) { confirmLeave = true }
 
     Column(Modifier.fillMaxSize()) {
-        TopBar("انتخاب سریع", onBack = onBack)
+        TopBar("انتخاب سریع", onBack = back)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Hint("هرچه در خانه دارید تیک بزنید. مقدار و تاریخ لازم نیست؛ بعداً هم می‌شود اضافه کرد. نمک، فلفل، زردچوبه، روغن و آب همیشه موجود حساب می‌شوند.")
+            Hint("هرچه در خانه دارید تیک بزنید؛ مقدار و تاریخ را بعداً هم می‌شود اضافه کرد.")
+            Hint("نمک، فلفل، زردچوبه، روغن و آب را لازم نیست تیک بزنید.")
             for (g in s.groups) {
                 Text(
                     g.title,
@@ -119,16 +138,11 @@ fun QuickPickScreen(onDone: (Int) -> Unit, onBack: () -> Unit, vm: QuickPickView
                         FilterChip(
                             selected = on,
                             onClick = { vm.toggle(item.id) },
-                            enabled = !have,
                             // A tick as well as the colour, so the choice is not carried by colour alone.
                             label = { Text(if (have) "✓ ${item.name} (ثبت شده)" else if (on) "✓ ${item.name}" else item.name) },
-                            modifier = Modifier.semantics {
-                                stateDescription = when {
-                                    have -> "از قبل در موجودی"
-                                    on -> "انتخاب شده"
-                                    else -> "انتخاب نشده"
-                                }
-                            },
+                            // Already owned: shown ticked in full contrast (not the grey disabled style), not toggleable.
+                            modifier = if (have) Modifier.clearAndSetSemantics { contentDescription = "${item.name}، از قبل در موجودی" }
+                            else Modifier.semantics { stateDescription = if (on) "انتخاب شده" else "انتخاب نشده" },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Palette.GreenSoft,
                                 selectedLabelColor = Palette.Green,
@@ -137,16 +151,25 @@ fun QuickPickScreen(onDone: (Int) -> Unit, onBack: () -> Unit, vm: QuickPickView
                     }
                 }
             }
+            TextAction("ماده‌ای که می‌خواهید نیست؟ افزودن تکی", onAddSingle)
             Text(" ", Modifier.padding(bottom = 8.dp))
         }
         BottomActions {
             val n = s.picked.size
             PrimaryButton(
-                if (n == 0) "چیزی انتخاب نشده" else "افزودن ${PersianDigits.toPersian(n)} ماده",
+                if (n == 0) "موادی را که دارید تیک بزنید" else "افزودن ${PersianDigits.toPersian(n)} ماده به موجودی",
                 vm::save,
                 Modifier.weight(1f),
                 enabled = n > 0 && !s.saving,
             )
         }
+    }
+    if (confirmLeave) {
+        AlertDialog(
+            onDismissRequest = { confirmLeave = false },
+            text = { Text("انتخاب‌ها ثبت نشده‌اند. بدون ثبت برگردیم؟") },
+            confirmButton = { TextButton(onClick = { confirmLeave = false; vm.save() }) { Text("ثبت کن") } },
+            dismissButton = { TextButton(onClick = { confirmLeave = false; onBack() }) { Text("برگرد") } },
+        )
     }
 }

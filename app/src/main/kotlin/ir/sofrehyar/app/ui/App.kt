@@ -212,6 +212,7 @@ fun App() {
                     entry<Route.QuickPick> {
                         QuickPickScreen(
                             onBack = { pop() },
+                            onAddSingle = { pop(); push(Route.AddItem) },
                             onDone = { n ->
                                 pop()
                                 scope.launch {

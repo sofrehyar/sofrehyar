@@ -57,8 +57,8 @@ fun InventoryScreen(
     onOpenExpiring: () -> Unit,
     onOpenReview: () -> Unit,
     onRemove: (InventoryRow) -> Unit,
+    onQuickPick: () -> Unit,
     vm: InventoryViewModel = hiltViewModel(),
-    onQuickPick: () -> Unit = onAdd,
 ) {
     val rows by vm.rows.collectAsStateWithLifecycle()
     val summary by vm.summary.collectAsStateWithLifecycle()
@@ -116,6 +116,22 @@ fun InventoryScreen(
                         onSelect = vm::setStorage,
                         filled = true,
                     )
+                }
+                // While the inventory is small, a nudge towards quick pick; it goes away at 10 items.
+                if (s.total in 1..9) {
+                    item {
+                        AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft, onClick = onQuickPick) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    "چیزهای دیگری هم در خانه دارید؟",
+                                    Modifier.weight(1f),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Palette.Green,
+                                )
+                                Text("انتخاب سریع ←", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
+                            }
+                        }
+                    }
                 }
                 val exp = expiring
                 if (exp != null && !exp.isEmpty) {

@@ -43,6 +43,7 @@ import ir.sofrehyar.app.ui.components.FieldLabel
 import ir.sofrehyar.app.ui.components.Hint
 import ir.sofrehyar.app.ui.components.JalaliDatePickerDialog
 import ir.sofrehyar.app.ui.components.PrimaryButton
+import ir.sofrehyar.app.ui.components.QuickPickCard
 import ir.sofrehyar.app.ui.components.ProblemText
 import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.components.TopBar
@@ -91,13 +92,8 @@ fun AddItemScreen(onDone: () -> Unit, vm: AddItemViewModel = hiltViewModel(), on
             }
 
             if (onQuickPick != null && s.query.isEmpty() && s.selected == null) {
-                Text(
-                    "چند ماده با هم؟ انتخاب سریع",
-                    Modifier.fillMaxWidth().heightIn(min = TouchTarget)
-                        .clickable(role = Role.Button, onClick = onQuickPick).padding(vertical = 12.dp),
-                    color = Palette.Green,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                QuickPickCard(onQuickPick, Modifier.padding(top = 8.dp))
+                Hint("یا یکی‌یکی با مقدار و تاریخ:", Modifier.padding(top = 16.dp))
             }
             FieldLabel("چه ماده‌ای؟")
             OutlinedTextField(

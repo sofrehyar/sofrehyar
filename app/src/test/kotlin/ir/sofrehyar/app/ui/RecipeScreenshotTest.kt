@@ -195,4 +195,11 @@ class RecipeScreenshotTest {
         compose.setContent { SofrehyarTheme { HomeScreen({}, {}, {}, {}, contentError = null, vm = vm) } }
         compose.onNodeWithText("انتخاب سریع مواد").assertExists()
     }
+
+    @Test fun addItemShowsQuickPickCard() {
+        val vm = ir.sofrehyar.app.feature.inventory.AddItemViewModel(IngredientSearch(catalog), manager, catalog, clock)
+        compose.setContent { SofrehyarTheme { ir.sofrehyar.app.feature.inventory.AddItemScreen(onDone = {}, vm = vm, onQuickPick = {}) } }
+        compose.onNodeWithText("انتخاب سریع چند ماده").assertExists()
+        save("20_add_item_quick_pick_card")
+    }
 }

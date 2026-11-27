@@ -92,14 +92,14 @@ class ScreenshotTest {
     @Test fun inventory() {
         seed()
         val vm = InventoryViewModel(overview, manager)
-        compose.setContent { SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, onQuickPick = {}, vm = vm) } }
         save("01_inventory")
     }
 
     @Test fun inventoryEmpty() {
         clock.today = TODAY
         val vm = InventoryViewModel(overview, manager)
-        compose.setContent { SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { InventoryScreen({}, {}, {}, {}, onRemove = {}, onQuickPick = {}, vm = vm) } }
         save("02_inventory_empty")
     }
 
