@@ -14,3 +14,4 @@ fun stringPreferencesKey(name: String) = Preferences.Key<String>(name)
 fun booleanPreferencesKey(name: String) = Preferences.Key<Boolean>(name)
 suspend fun DataStore<Preferences>.edit(transform: suspend (MutablePreferences) -> Unit): Preferences = TODO()
 object PreferenceDataStoreFactory { fun create(produceFile: () -> java.io.File): DataStore<Preferences> = TODO() }
+fun stringSetPreferencesKey(name: String) = Preferences.Key<Set<String>>(name)

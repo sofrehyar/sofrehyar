@@ -36,7 +36,8 @@ class FirstLaunchSearchTest {
         val gate = ContentGate()
         val repo = RoomCatalogRepository(db, gate)
         val search = IngredientSearch(repo)
-        val installer = ContentInstaller(context, CatalogSync(RoomCatalogStore(db, repo)), search, gate, Dispatchers.IO)
+        val recipes = ir.sofrehyar.core.data.repository.AssetRecipeRepository(context, db)
+        val installer = ContentInstaller(context, CatalogSync(RoomCatalogStore(db, repo)), search, gate, Dispatchers.IO, recipes)
 
         val early = async(Dispatchers.IO) { search.search("مرغ") } // typed before installing finished
         withTimeout(20_000) { installer.installBundledContent() }
@@ -48,6 +49,9 @@ class FirstLaunchSearchTest {
             assertTrue(expected in names, "«$query» → $names")
         }
         assertEquals(true, search.search("ماست").isNotEmpty())
+        // Recipes load from the same APK assets and their rows exist for favourites to reference.
+        assertTrue(recipes.recipes().size >= 12)
+        assertEquals(recipes.recipes().size, db.recipeDao().ids().size)
         db.close()
     }
 }

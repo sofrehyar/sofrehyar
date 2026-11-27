@@ -15,6 +15,18 @@ import ir.sofrehyar.core.data.repository.RoomCatalogRepository
 import ir.sofrehyar.core.data.repository.RoomCatalogStore
 import ir.sofrehyar.core.data.repository.RoomInventoryRepository
 import ir.sofrehyar.core.data.settings.DataStoreSettingsRepository
+import ir.sofrehyar.core.data.settings.DataStoreCookingPreferences
+import ir.sofrehyar.core.data.repository.AssetRecipeRepository
+import ir.sofrehyar.core.data.repository.RoomFavoritesRepository
+import ir.sofrehyar.core.data.repository.RoomCookingHistoryRepository
+import ir.sofrehyar.core.data.content.ContentGate
+import ir.sofrehyar.core.data.content.ContentInstaller
+import ir.sofrehyar.domain.recommend.CookingHistoryRepository
+import ir.sofrehyar.domain.recommend.CookingService
+import ir.sofrehyar.domain.recommend.SuggestionsService
+import ir.sofrehyar.domain.repository.CookingPreferencesRepository
+import ir.sofrehyar.domain.repository.FavoritesRepository
+import ir.sofrehyar.domain.repository.RecipeRepository
 import ir.sofrehyar.domain.content.CatalogStore
 import ir.sofrehyar.domain.content.CatalogSync
 import ir.sofrehyar.domain.inventory.IngredientSearch
@@ -74,4 +86,25 @@ object DataModule {
         InventoryOverview(inventory, catalog, settings, clock)
 
     @Provides fun catalogSync(store: CatalogStore) = CatalogSync(store)
+
+    @Provides fun recipeRepository(impl: AssetRecipeRepository): RecipeRepository = impl
+    @Provides fun favoritesRepository(impl: RoomFavoritesRepository): FavoritesRepository = impl
+    @Provides fun historyRepository(impl: RoomCookingHistoryRepository): CookingHistoryRepository = impl
+    @Provides fun cookingPreferences(impl: DataStoreCookingPreferences): CookingPreferencesRepository = impl
+
+    @Provides @Singleton
+    fun suggestions(
+        recipes: RecipeRepository, catalog: CatalogRepository, inventory: InventoryRepository, settings: SettingsRepository,
+        prefs: CookingPreferencesRepository, history: CookingHistoryRepository, clock: Clock,
+    ) = SuggestionsService(recipes, catalog, inventory, settings, prefs, history, clock)
+
+    @Provides @Singleton
+    fun cooking(inventory: InventoryRepository, history: CookingHistoryRepository, catalog: CatalogRepository, clock: Clock) =
+        CookingService(inventory, history, catalog, clock)
+
+    @Provides @Singleton
+    fun contentInstaller(
+        context: Context, sync: CatalogSync, search: IngredientSearch, gate: ContentGate, io: CoroutineDispatcher,
+        recipes: AssetRecipeRepository,
+    ) = ContentInstaller(context, sync, search, gate, io, recipes)
 }

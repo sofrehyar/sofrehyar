@@ -102,3 +102,51 @@ interface CatalogDao {
     @Upsert
     suspend fun putMeta(meta: ContentMetaEntity)
 }
+
+@Dao
+interface RecipeDao {
+    @Query("SELECT id FROM recipe")
+    suspend fun ids(): List<String>
+
+    @Upsert
+    suspend fun upsert(recipes: List<RecipeEntity>)
+
+    @Query("UPDATE recipe SET isRetired = 1 WHERE id IN (:ids)")
+    suspend fun retire(ids: List<String>)
+
+    @Query("DELETE FROM recipe WHERE id IN (:ids)")
+    suspend fun delete(ids: List<String>)
+
+    @Query("SELECT recipeId FROM favorite_recipe UNION SELECT recipeId FROM cooking_history WHERE recipeId IS NOT NULL")
+    suspend fun referencedIds(): List<String>
+
+    @Query("SELECT value FROM content_meta WHERE `key` = :key")
+    suspend fun meta(key: String): String?
+
+    @Upsert
+    suspend fun putMeta(meta: ContentMetaEntity)
+}
+
+@Dao
+interface FavoriteDao {
+    @Query("SELECT recipeId FROM favorite_recipe ORDER BY addedAtMillis DESC")
+    fun observeIds(): Flow<List<String>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun add(f: FavoriteRecipeEntity)
+
+    @Query("DELETE FROM favorite_recipe WHERE recipeId = :recipeId")
+    suspend fun remove(recipeId: String)
+}
+
+@Dao
+interface CookingHistoryDao {
+    @Insert
+    suspend fun insert(h: CookingHistoryEntity): Long
+
+    @Query("DELETE FROM cooking_history WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("SELECT * FROM cooking_history WHERE cookedAtMillis >= :sinceMillis")
+    suspend fun since(sinceMillis: Long): List<CookingHistoryEntity>
+}

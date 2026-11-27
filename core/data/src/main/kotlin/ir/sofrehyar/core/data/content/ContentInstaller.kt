@@ -39,13 +39,14 @@ class ContentGate @Inject constructor() {
  * Runs at every app start. Cheap when the installed content is current (one meta row read);
  * otherwise applies the bundled catalog in a single transaction that never touches user tables.
  */
-@Singleton
-class ContentInstaller @Inject constructor(
+/** Created by DataModule (not @Inject) so the recipe repository can be passed in. */
+class ContentInstaller(
     private val context: Context,
     private val sync: CatalogSync,
     private val search: IngredientSearch,
     private val gate: ContentGate,
     private val io: CoroutineDispatcher,
+    private val recipes: ir.sofrehyar.core.data.repository.AssetRecipeRepository? = null,
 ) {
     suspend fun installBundledContent(): CatalogSync.Result? = withContext(io) {
         installFrom { context.assets.open(ASSET_INGREDIENTS).bufferedReader(Charsets.UTF_8).use { it.readText() } }
@@ -58,7 +59,10 @@ class ContentInstaller @Inject constructor(
      */
     internal suspend fun installFrom(readText: suspend () -> String): CatalogSync.Result? {
         val result = try {
-            sync.sync(CatalogJson.parse(readText()))
+            sync.sync(CatalogJson.parse(readText())).also {
+                // Recipe rows reference catalog ids, so they follow the catalog.
+                recipes?.syncRows(System.currentTimeMillis())
+            }
         } catch (e: Exception) {
             // CI validates the same file, so this means a broken build or a damaged install.
             gate.lastError = e

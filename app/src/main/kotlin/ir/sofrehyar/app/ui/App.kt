@@ -43,6 +43,11 @@ import ir.sofrehyar.app.feature.inventory.InventoryEvent
 import ir.sofrehyar.app.feature.inventory.InventoryScreen
 import ir.sofrehyar.app.feature.inventory.ItemDetailScreen
 import ir.sofrehyar.app.feature.inventory.ReviewScreen
+import ir.sofrehyar.app.feature.recipes.FavoritesScreen
+import ir.sofrehyar.app.feature.recipes.HomeScreen
+import ir.sofrehyar.app.feature.recipes.RecipeDetailScreen
+import ir.sofrehyar.app.feature.recipes.RecipesScreen
+import androidx.compose.ui.platform.LocalContext
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.PrimaryButton
 import ir.sofrehyar.app.ui.components.TopBar
@@ -63,6 +68,7 @@ sealed interface Route {
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
+    data class RecipeDetail(val id: String) : Route
 
     /** Compact string form so the back stack survives rotation and process death. */
     fun encode(): String = when (this) {
@@ -71,6 +77,7 @@ sealed interface Route {
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
+        is RecipeDetail -> "recipe:$id"
     }
 
     companion object {
@@ -80,6 +87,7 @@ sealed interface Route {
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
             s == "expiring" -> Expiring
             s == "review" -> Review
+            s.startsWith("recipe:") -> RecipeDetail(s.removePrefix("recipe:"))
             else -> null
         }
     }
@@ -100,6 +108,7 @@ fun App() {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val context = LocalContext.current
 
     fun push(r: Route) { stack.add(r) }
     fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
@@ -116,6 +125,9 @@ fun App() {
                 val message = when (e) {
                     is InventoryEvent.Removed -> "${e.name} از موجودی حذف شد"
                     is InventoryEvent.RemovedMany -> "${Format.count(e.count)} قلم حذف شد"
+                    is InventoryEvent.Cooked ->
+                        if (e.changed == 0) "پخت ${e.recipeName} ثبت شد"
+                        else "نوش جان! ${Format.count(e.changed)} قلم از موجودی به‌روز شد"
                 }
                 scope.launch {
                     snackbar.currentSnackbarData?.dismiss()
@@ -173,17 +185,18 @@ fun App() {
                             )
                             Tab.HOME -> {
                                 val error by appVm.contentError.collectAsStateWithLifecycle()
-                                ComingNext(
-                                    "خانه",
-                                    error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید:\n$it" }
-                                        ?: "پیشنهاد غذا با موتور و بانک رسپی در مرحله بعد ساخته می‌شود. فعلاً موجودی‌تان را ثبت کنید.",
-                                    "رفتن به موجودی",
-                                ) { openTab(Tab.INVENTORY) }
+                                HomeScreen(
+                                    onOpenRecipe = { push(Route.RecipeDetail(it)) },
+                                    onOpenInventory = { openTab(Tab.INVENTORY) },
+                                    onOpenExpiring = { push(Route.Expiring) },
+                                    onAddItem = { push(Route.AddItem) },
+                                    contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
+                                )
                             }
-                            Tab.RECIPES -> ComingNext("رسپی‌ها", "بانک رسپی در مرحله بعد اضافه می‌شود.")
-                            Tab.FAVORITES -> ComingNext(
-                                "علاقه‌مندی‌ها",
-                                "بعد از اضافه شدن رسپی‌ها، غذاهای موردعلاقه‌تان اینجا می‌آیند.",
+                            Tab.RECIPES -> RecipesScreen(onOpenRecipe = { push(Route.RecipeDetail(it)) })
+                            Tab.FAVORITES -> FavoritesScreen(
+                                onOpenRecipe = { push(Route.RecipeDetail(it)) },
+                                onBrowse = { openTab(Tab.RECIPES) },
                             )
                         }
                     }
@@ -198,6 +211,14 @@ fun App() {
                         )
                     }
                     entry<Route.Review> { ReviewScreen(onBack = { pop() }, onRemove = appVm::remove) }
+                    entry<Route.RecipeDetail> { key ->
+                        RecipeDetailScreen(
+                            key.id,
+                            onBack = { pop() },
+                            onCook = appVm::cook,
+                            onReport = { name -> reportRecipe(context, name) },
+                        )
+                    }
                 },
             )
         }
@@ -210,5 +231,18 @@ private fun ComingNext(title: String, body: String, actionLabel: String? = null,
     Column {
         TopBar(title, onBack = null)
         EmptyState(title = "به‌زودی", body = body, action = actionLabel?.let { { PrimaryButton(it, onAction) } })
+    }
+}
+
+/** «این رسپی ایراد دارد» opens the user's email app with the recipe name filled in. */
+private fun reportRecipe(context: android.content.Context, recipeName: String) {
+    val uri = android.net.Uri.parse(
+        "mailto:sofrehyar.app@gmail.com?subject=" + android.net.Uri.encode("ایراد رسپی: $recipeName"),
+    )
+    val intent = android.content.Intent(android.content.Intent.ACTION_SENDTO, uri)
+    try {
+        context.startActivity(intent)
+    } catch (_: android.content.ActivityNotFoundException) {
+        android.widget.Toast.makeText(context, "برنامه ایمیل پیدا نشد. نشانی: sofrehyar.app@gmail.com", android.widget.Toast.LENGTH_LONG).show()
     }
 }

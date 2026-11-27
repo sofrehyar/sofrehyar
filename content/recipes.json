@@ -1,0 +1,1081 @@
+{
+  "contentVersion": 1,
+  "_comment": "بانک رسپی. همه رسپی‌ها پیش‌نویس‌اند تا صاحب محصول بپزد و تأیید کند؛ مقدار ادویه‌ها راهنماست و از موجودی کم نمی‌شود.",
+  "recipes": [
+    {
+      "id": "rec.kuku_sibzamini",
+      "nameFa": "کوکو سیب‌زمینی",
+      "summary": "کوکوی ساده و سریع با سیب‌زمینی رنده‌شده و تخم‌مرغ.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "کوکو",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.egg",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "کوچک، رنده‌شده"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 6,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR",
+          "note": "برای سرخ کردن"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی‌ها را پوست بگیرید و با رنده درشت رنده کنید. آبشان را با دست خوب بگیرید تا کوکو آبکی نشود."
+        },
+        {
+          "text": "تخم‌مرغ‌ها را در کاسه بزنید، زردچوبه، نمک و فلفل را اضافه کنید. اگر پیاز دارید، رنده‌شده و آب‌گرفته‌اش را هم بریزید."
+        },
+        {
+          "text": "سیب‌زمینی را به مخلوط تخم‌مرغ اضافه کنید و هم بزنید تا یکدست شود."
+        },
+        {
+          "text": "روغن را در تابه روی حرارت متوسط داغ کنید. از مخلوط با قاشق در تابه بریزید و پهن کنید تا کوکوها حدود یک سانتی‌متر ضخامت داشته باشند."
+        },
+        {
+          "text": "هر طرف را حدود ۵ دقیقه سرخ کنید تا طلایی شود و مغزش بپزد. روی دستمال کاغذی بگذارید تا روغن اضافه گرفته شود.",
+          "timerMinutes": 10
+        }
+      ],
+      "tips": "اگر سیب‌زمینی را از قبل آب‌پز کرده‌اید، پخت کوتاه‌تر می‌شود؛ فقط کوکو را کمی ضخیم‌تر بگیرید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.omlet",
+      "nameFa": "املت گوجه‌فرنگی",
+      "summary": "گوجه‌فرنگی تفت‌داده با تخم‌مرغ؛ صبحانه یا شام سبک و سریع.",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "املت",
+      "ingredients": [
+        {
+          "id": "ing.tomato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "رسیده"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "optional": true,
+          "note": "کوچک"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "FIXED"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "گوجه‌ها را پوست بگیرید و ریز خرد کنید. اگر پیاز دارید، آن را هم ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا سبک طلایی شود. اگر پیاز ندارید، از این مرحله بگذرید.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "گوجه، زردچوبه، نمک و فلفل را اضافه کنید و بگذارید با حرارت متوسط بپزد تا آبش کم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "تخم‌مرغ‌ها را بشکنید و روی گوجه بریزید. بسته به سلیقه هم بزنید یا دست نزنید تا سفیده ببندد.",
+          "timerMinutes": 3
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.adasi",
+      "nameFa": "عدسی",
+      "summary": "عدس پخته با پیاز داغ؛ گرم و سیرکننده، مناسب صبحانه یا شام.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 45,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.lentil",
+          "q": 250,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "حدود یک و نیم پیمانه"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.potato",
+          "q": 1,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.golpar",
+          "optional": true,
+          "note": "به میزان لازم، برای سرو"
+        },
+        {
+          "id": "ing.water",
+          "note": "حدود یک لیتر"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را بشویید و در قابلمه با حدود یک لیتر آب روی حرارت بگذارید. کف روی آب را بگیرید."
+        },
+        {
+          "text": "اگر سیب‌زمینی دارید، پوست بگیرید، خرد کنید و اضافه کنید. بگذارید با حرارت ملایم بپزد تا عدس کاملاً نرم شود.",
+          "timerMinutes": 40
+        },
+        {
+          "text": "در همین فاصله پیاز را خلالی خرد کنید و در روغن سرخ کنید تا طلایی شود. زردچوبه را آخر کار اضافه کنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "نصف پیاز داغ را به عدسی اضافه کنید، نمک و فلفل بزنید و چند دقیقه دیگر بپزید تا جا بیفتد.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "موقع سرو بقیه پیاز داغ و اگر دوست دارید گلپر را رویش بریزید."
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.kashk_bademjan",
+      "nameFa": "کشک بادمجان",
+      "summary": "بادمجان سرخ‌کرده و له‌شده با کشک، پیاز داغ، سیر داغ و نعناع داغ.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "MEDIUM",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.eggplant",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.kashk",
+          "q": 1,
+          "unit": "cup",
+          "role": "MAIN",
+          "note": "کشک مایع"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 4,
+          "unit": "pc",
+          "note": "حبه"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "حدود یک قاشق غذاخوری"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 50,
+          "unit": "g",
+          "optional": true,
+          "note": "خردشده"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 8,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بادمجان‌ها را پوست بگیرید، طولی برش بزنید و کمی نمک بپاشید تا تلخی‌شان گرفته شود. بعد خشک کنید.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "بادمجان‌ها را در روغن سرخ کنید تا هر دو طرف طلایی و نرم شوند. روی دستمال کاغذی بگذارید."
+        },
+        {
+          "text": "پیاز را خلالی خرد کنید و در روغن سرخ کنید تا طلایی شود. زردچوبه را آخر کار اضافه کنید. یک سوم پیاز داغ را برای تزئین کنار بگذارید.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "بادمجان‌ها را به پیاز داغ اضافه کنید، با گوشت‌کوب له کنید، کمی آب بریزید و بگذارید با حرارت ملایم بپزد تا جا بیفتد.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "نصف کشک و اگر دارید گردو را اضافه کنید و چند دقیقه دیگر بپزید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "سیر را ریز خرد کنید و در کمی روغن بدون اینکه بسوزد تفت دهید. نعناع خشک را جدا در روغن داغ چند ثانیه تفت دهید و سریع از روی حرارت بردارید."
+        },
+        {
+          "text": "کشک بادمجان را در ظرف بکشید و با بقیه کشک، پیاز داغ، سیر داغ و نعناع داغ تزئین کنید."
+        }
+      ],
+      "tips": "نعناع داغ خیلی زود می‌سوزد و تلخ می‌شود؛ روغن را از روی حرارت بردارید و بعد نعناع را بریزید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.mirza_ghasemi",
+      "nameFa": "میرزا قاسمی",
+      "summary": "بادمجان کبابی با سیر، گوجه‌فرنگی و تخم‌مرغ؛ غذای گیلانی.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 40,
+      "difficulty": "MEDIUM",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.eggplant",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 5,
+          "unit": "pc",
+          "note": "حبه"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 4,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بادمجان‌ها را با چنگال چند جا سوراخ کنید و مستقیم روی شعله گاز یا در فر کباب کنید تا پوستشان کاملاً سیاه و مغزشان نرم شود.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "صبر کنید کمی خنک شوند، پوست بگیرید و گوشت بادمجان را ریز خرد یا له کنید."
+        },
+        {
+          "text": "سیر را ریز خرد کنید و در روغن تفت دهید تا عطرش بلند شود ولی رنگش تیره نشود. زردچوبه را اضافه کنید.",
+          "timerMinutes": 2
+        },
+        {
+          "text": "گوجه‌های پوست‌گرفته و خردشده را اضافه کنید و بپزید تا آبش کم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "بادمجان را اضافه کنید، نمک و فلفل بزنید و چند دقیقه تفت دهید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "تخم‌مرغ‌ها را وسط ماهیتابه بشکنید، کمی صبر کنید تا ببندد و بعد هم بزنید.",
+          "timerMinutes": 3
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.kuku_sabzi",
+      "nameFa": "کوکو سبزی",
+      "summary": "کوکوی معطر با سبزی تازه؛ با گردو و زرشک اگر دارید.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "MEDIUM",
+      "dishType": "کوکو",
+      "ingredients": [
+        {
+          "id": "ing.kuku_herbs",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "پاک‌کرده و ریز خردشده"
+        },
+        {
+          "id": "ing.egg",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 40,
+          "unit": "g",
+          "optional": true,
+          "note": "خردشده"
+        },
+        {
+          "id": "ing.barberry",
+          "q": 20,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.flour",
+          "q": 10,
+          "unit": "g",
+          "optional": true,
+          "note": "یک قاشق غذاخوری"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 6,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سبزی را بشویید و کاملاً خشک کنید؛ سبزی خیس کوکو را وا می‌دهد. بعد ریز خرد کنید."
+        },
+        {
+          "text": "تخم‌مرغ‌ها را با زردچوبه، نمک، فلفل و آرد بزنید. سبزی، و اگر دارید گردو و زرشک را اضافه کنید و هم بزنید."
+        },
+        {
+          "text": "روغن را در تابه‌ای با درب داغ کنید، مواد را بریزید و صاف کنید. درب را بگذارید و با حرارت ملایم بپزید تا زیرش سرخ شود.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "کوکو را چهار قسمت کنید، برگردانید و بگذارید طرف دیگر هم با درب بسته بپزد.",
+          "timerMinutes": 12
+        }
+      ],
+      "tips": "حرارت را ملایم نگه دارید تا وسط کوکو بپزد و رویش نسوزد.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.makaroni",
+      "nameFa": "ماکارونی با گوشت چرخ‌کرده",
+      "summary": "ماکارونی دمی با سس گوشت و رب گوجه‌فرنگی و ته‌دیگ.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "passiveMinutes": 40,
+      "difficulty": "MEDIUM",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.pasta",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "grp.ground_meat",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.potato",
+          "q": 2,
+          "unit": "pc",
+          "scaling": "FIXED",
+          "optional": true,
+          "note": "برای ته‌دیگ"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 5,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.saffron",
+          "optional": true,
+          "note": "کمی دم‌کرده"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را ریز خرد کنید و در روغن تفت دهید تا طلایی شود. زردچوبه را اضافه کنید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "گوشت چرخ‌کرده را اضافه کنید و تفت دهید تا رنگش عوض شود و آبش کشیده شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "رب را اضافه کنید و یکی دو دقیقه تفت دهید. نمک، فلفل و حدود یک پیمانه آب بریزید و بگذارید سس کمی غلیظ شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "ماکارونی را در آب جوش و نمک بریزید و بپزید تا نیم‌پز شود، بعد آبکش کنید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "کف قابلمه کمی روغن بریزید و اگر می‌خواهید ته‌دیگ سیب‌زمینی، سیب‌زمینی را حلقه‌ای بچینید. لایه‌لایه ماکارونی و سس بریزید."
+        },
+        {
+          "text": "درب قابلمه را با دم‌کنی بپوشانید و با حرارت ملایم بگذارید دم بکشد.",
+          "timerMinutes": 40
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.kotlet",
+      "nameFa": "کتلت",
+      "summary": "کتلت گوشت و سیب‌زمینی سرخ‌شده؛ گرم یا سرد، با نان و ترشی.",
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 30,
+      "difficulty": "MEDIUM",
+      "dishType": "کتلت",
+      "ingredients": [
+        {
+          "id": "grp.ground_meat",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN",
+          "note": "متوسط"
+        },
+        {
+          "id": "ing.egg",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.breadcrumbs",
+          "q": 50,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 8,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR",
+          "note": "برای سرخ کردن"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی و پیاز را پوست بگیرید، رنده کنید و آبشان را خوب بگیرید."
+        },
+        {
+          "text": "گوشت، سیب‌زمینی، پیاز، تخم‌مرغ، زردچوبه، نمک و فلفل را در کاسه بریزید و خوب ورز دهید تا مایه یکدست و چسبنده شود.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "دست‌هایتان را خیس یا چرب کنید، از مایه به اندازه یک گردو بردارید و به شکل کتلت پهن کنید. اگر پودر سوخاری دارید، دو طرف را به آن آغشته کنید."
+        },
+        {
+          "text": "روغن را داغ کنید و کتلت‌ها را با حرارت متوسط سرخ کنید تا هر طرف قهوه‌ای و مغزش کاملاً پخته شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "کتلت‌های سرخ‌شده را روی دستمال کاغذی بگذارید."
+        }
+      ],
+      "tips": "مغز کتلت گوشت باید کاملاً بپزد؛ اگر کتلت ضخیم است، حرارت را کم کنید و بیشتر وقت بدهید.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.estamboli",
+      "nameFa": "استانبولی پلو",
+      "summary": "پلوی رب‌دار با سیب‌زمینی؛ ساده، ارزان و خوش‌رنگ.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "passiveMinutes": 45,
+      "difficulty": "EASY",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "حدود سه پیمانه"
+        },
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 3,
+          "unit": "tbsp",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 5,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را چند بار بشویید تا آبش زلال شود. اگر وقت دارید، یک ساعت در آب و نمک خیس کنید."
+        },
+        {
+          "text": "پیاز را ریز خرد کنید و در روغن تفت دهید. زردچوبه و رب را اضافه کنید و تفت دهید تا رنگ رب باز شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "سیب‌زمینی را مکعبی خرد کنید، اضافه کنید و چند دقیقه تفت دهید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "حدود سه و نیم پیمانه آب، نمک و فلفل اضافه کنید و بگذارید جوش بیاید. برنج را بریزید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "بگذارید با حرارت متوسط بپزد تا آب کشیده شود.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "درب را با دم‌کنی بپوشانید و حرارت را کم کنید تا دم بکشد.",
+          "timerMinutes": 45
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.borani_esfenaj",
+      "nameFa": "بورانی اسفناج",
+      "summary": "اسفناج پخته با ماست و سیر؛ پیش‌غذای خنک.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 10,
+      "passiveMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.spinach",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "ترجیحاً ماست چکیده"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc",
+          "note": "حبه"
+        },
+        {
+          "id": "ing.fried_onion",
+          "optional": true,
+          "note": "برای تزئین"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "FIXED"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "اسفناج را بشویید و خرد کنید. در تابه با کمی روغن بپزید تا آبش کشیده و پلاسیده شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "سیر را ریز خرد کنید و یک دقیقه با اسفناج تفت دهید. بگذارید کاملاً خنک شود.",
+          "timerMinutes": 1
+        },
+        {
+          "text": "اسفناج خنک را با ماست، نمک و فلفل مخلوط کنید."
+        },
+        {
+          "text": "بورانی را تا موقع سرو در یخچال بگذارید و با پیاز داغ تزئین کنید.",
+          "timerMinutes": 30
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.loobia_polo",
+      "nameFa": "لوبیا پلو",
+      "summary": "پلو با لوبیا سبز و گوشت چرخ‌کرده در سس رب.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "passiveMinutes": 45,
+      "difficulty": "MEDIUM",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "حدود سه پیمانه"
+        },
+        {
+          "id": "ing.green_beans",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "grp.ground_meat",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.cinnamon",
+          "optional": true,
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.saffron",
+          "optional": true,
+          "note": "کمی دم‌کرده"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 5,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید و اگر وقت دارید در آب و نمک خیس کنید."
+        },
+        {
+          "text": "پیاز را خرد و تفت دهید، زردچوبه و گوشت را اضافه کنید و تفت دهید تا آبش کشیده شود.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "لوبیا سبز را حدود دو سانتی‌متری خرد کنید، اضافه کنید و چند دقیقه تفت دهید. رب، نمک، فلفل و دارچین را اضافه کنید و کمی آب بریزید تا لوبیا بپزد.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "برنج را در آب جوش و نمک بریزید تا نیم‌پز شود، بعد آبکش کنید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "کف قابلمه کمی روغن بریزید و برنج و مواد را لایه‌لایه بچینید. کمی آب و روغن رویش بریزید."
+        },
+        {
+          "text": "درب را با دم‌کنی بپوشانید و با حرارت ملایم دم بگذارید.",
+          "timerMinutes": 45
+        }
+      ],
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.gheymeh",
+      "nameFa": "خورش قیمه",
+      "summary": "خورش لپه و گوشت با لیمو عمانی؛ با سیب‌زمینی سرخ‌کرده سرو می‌شود.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "passiveMinutes": 120,
+      "difficulty": "HARD",
+      "dishType": "خورش",
+      "ingredients": [
+        {
+          "id": "grp.stew_meat",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "ریز خردشده"
+        },
+        {
+          "id": "ing.split_pea",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.dried_lime",
+          "q": 4,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "optional": true,
+          "note": "خلالی، برای سرو"
+        },
+        {
+          "id": "ing.cinnamon",
+          "optional": true,
+          "note": "یک چهارم قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.saffron",
+          "optional": true,
+          "note": "کمی دم‌کرده"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 6,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلالی خرد کنید و در روغن تفت دهید تا طلایی شود. زردچوبه را اضافه کنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "گوشت را اضافه کنید و تفت دهید تا رنگش عوض شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "رب را اضافه کنید و تفت دهید. حدود چهار پیمانه آب جوش بریزید و بگذارید با حرارت ملایم بپزد.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "لپه را جدا در آب بپزید تا نیم‌پز شود ولی له نشود، بعد آبکش کنید.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "لپه و لیمو عمانی سوراخ‌شده را به خورش اضافه کنید، نمک، فلفل و دارچین بزنید و بگذارید جا بیفتد.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "سیب‌زمینی را خلالی خرد کنید و جدا سرخ کنید. موقع سرو روی خورش بریزید."
+        }
+      ],
+      "tips": "لپه را جدا نیم‌پز کنید تا در خورش له نشود.",
+      "reviewLevel": "DRAFT"
+    },
+    {
+      "id": "rec.khorak_morgh",
+      "nameFa": "خوراک مرغ و سیب‌زمینی",
+      "summary": "مرغ و سیب‌زمینی در سس رب و پیاز؛ خوراک ساده یک‌قابلمه‌ای.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 40,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "grp.chicken",
+          "q": 700,
+          "unit": "g",
+          "role": "MAIN",
+          "note": "سینه یا ران، بی‌استخوان"
+        },
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 2,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 4,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلالی خرد کنید و در روغن تفت دهید. زردچوبه را اضافه کنید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "مرغ را تکه‌تکه کنید، اضافه کنید و تفت دهید تا رنگش سفید شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "رب را اضافه کنید و تفت دهید. نمک، فلفل و حدود یک پیمانه آب بریزید.",
+          "timerMinutes": 2
+        },
+        {
+          "text": "سیب‌زمینی را درشت خرد کنید، اضافه کنید و درب را بگذارید تا مرغ و سیب‌زمینی کاملاً بپزند.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "اگر دوست دارید آب لیمو اضافه کنید و چند دقیقه بدون درب بپزید تا سس غلیظ شود.",
+          "timerMinutes": 5
+        }
+      ],
+      "tips": "مرغ باید کاملاً بپزد؛ وسط تکه‌ها نباید صورتی بماند.",
+      "reviewLevel": "DRAFT"
+    }
+  ],
+  "substitutions": []
+}

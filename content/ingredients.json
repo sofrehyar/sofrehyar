@@ -1,5 +1,5 @@
 {
-  "contentVersion": 1,
+  "contentVersion": 3,
   "_comment": "کاتالوگ اولیه مواد. اعدادی که reviewNote دارند تقریبی‌اند و پیش از انتشار باید آشپز تأیید کند.",
   "categories": [
     {
@@ -119,18 +119,28 @@
       "storage": "FREEZER"
     },
     {
+      "id": "grp.chicken",
+      "nameFa": "مرغ",
+      "category": "cat.meat",
+      "dimension": "MASS",
+      "group": true,
+      "cost": "EXPENSIVE"
+    },
+    {
       "id": "ing.chicken_breast",
       "nameFa": "سینه مرغ",
       "category": "cat.meat",
       "dimension": "MASS",
-      "cost": "EXPENSIVE"
+      "cost": "EXPENSIVE",
+      "parent": "grp.chicken"
     },
     {
       "id": "ing.chicken_thigh",
       "nameFa": "ران مرغ",
       "category": "cat.meat",
       "dimension": "MASS",
-      "cost": "EXPENSIVE"
+      "cost": "EXPENSIVE",
+      "parent": "grp.chicken"
     },
     {
       "id": "ing.whole_chicken",
@@ -138,7 +148,8 @@
       "category": "cat.meat",
       "dimension": "MASS",
       "cost": "EXPENSIVE",
-      "storage": "FREEZER"
+      "storage": "FREEZER",
+      "parent": "grp.chicken"
     },
     {
       "id": "ing.trout",
@@ -812,7 +823,9 @@
       "storage": "PANTRY",
       "aliases": [
         "رب گوجه"
-      ]
+      ],
+      "gramsPerMl": 1.1,
+      "reviewNote": "چگالی رب؛ تقریبی؛ تأیید آشپز لازم است"
     },
     {
       "id": "ing.mayonnaise",

@@ -46,6 +46,7 @@ import javax.inject.Inject
 sealed interface InventoryEvent {
     data class Removed(val name: String, val snapshot: InventoryItem) : InventoryEvent
     data class RemovedMany(val count: Int, val snapshots: List<InventoryItem>) : InventoryEvent
+    data class Cooked(val recipeName: String, val changed: Int, val result: ir.sofrehyar.domain.recommend.CookResult) : InventoryEvent
 }
 
 /** Counts shown on the storage filter chips and the review card. */
@@ -105,6 +106,7 @@ class InventoryViewModel @Inject constructor(
 class AppViewModel @Inject constructor(
     private val manager: InventoryManager,
     gate: ir.sofrehyar.core.data.content.ContentGate,
+    private val cooking: ir.sofrehyar.domain.recommend.CookingService,
 ) : ViewModel() {
     private val _events = Channel<InventoryEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
@@ -131,10 +133,17 @@ class AppViewModel @Inject constructor(
         if (removed.isNotEmpty()) _events.send(InventoryEvent.RemovedMany(removed.size, removed))
     }
 
+    /** «پختم»: applies the confirmed plan; lives here so undo works after leaving the recipe. */
+    fun cook(plan: ir.sofrehyar.domain.recommend.CookingPlan, finishedAsked: Set<Long>) = viewModelScope.launch {
+        val r = cooking.cook(plan, finishedAsked)
+        _events.send(InventoryEvent.Cooked(plan.recipeName, r.before.size, r))
+    }
+
     fun undo(event: InventoryEvent) = viewModelScope.launch {
         when (event) {
             is InventoryEvent.Removed -> manager.undoRemove(event.snapshot)
             is InventoryEvent.RemovedMany -> event.snapshots.forEach { manager.undoRemove(it) }
+            is InventoryEvent.Cooked -> cooking.undo(event.result)
         }
     }
 }

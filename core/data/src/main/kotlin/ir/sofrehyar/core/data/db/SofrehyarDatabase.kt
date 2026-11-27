@@ -26,6 +26,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 abstract class SofrehyarDatabase : RoomDatabase() {
     abstract fun inventoryDao(): InventoryDao
     abstract fun catalogDao(): CatalogDao
+    abstract fun recipeDao(): RecipeDao
+    abstract fun favoriteDao(): FavoriteDao
+    abstract fun historyDao(): CookingHistoryDao
 
     companion object {
         const val NAME = "sofrehyar.db"

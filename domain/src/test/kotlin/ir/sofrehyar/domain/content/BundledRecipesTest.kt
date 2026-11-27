@@ -1,0 +1,65 @@
+package ir.sofrehyar.domain.content
+
+import ir.sofrehyar.core.common.MeasureUnit
+import ir.sofrehyar.core.common.Quantity
+import ir.sofrehyar.domain.model.IngredientRef
+import ir.sofrehyar.domain.model.InventoryItem
+import ir.sofrehyar.domain.model.ReviewLevel
+import ir.sofrehyar.domain.model.StorageType
+import ir.sofrehyar.domain.recommend.EngineSettings
+import ir.sofrehyar.domain.recommend.RecipeStatus
+import ir.sofrehyar.domain.recommend.RecommendationEngine
+import org.junit.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** Checks the real content/recipes.json against the real catalog. */
+class BundledRecipesTest {
+    private fun read(name: String) = javaClass.getResourceAsStream("/$name")!!.bufferedReader(Charsets.UTF_8).readText()
+    private val catalog = CatalogJson.parse(read("ingredients.json")).ingredients.associateBy { it.id }
+    private val bundle = RecipeJson.parse(read("recipes.json"))
+
+    @Test
+    fun everyRecipePassesValidation() {
+        assertEquals(emptyList(), RecipeRules.validate(bundle, catalog))
+        assertTrue(bundle.recipes.size >= 12)
+    }
+
+    @Test
+    fun noRecipeClaimsACookTestBeforeTheOwnerCooksIt() {
+        // Flip a recipe to COOK_TESTED only when the owner's checklist for it is complete.
+        assertTrue(bundle.recipes.none { it.reviewLevel == ReviewLevel.COOK_TESTED })
+    }
+
+    @Test
+    fun computedTagsAreSensible() {
+        val tags = bundle.recipes.associate { it.nameFa to RecipeRules.computedTags(it, catalog) }
+        assertTrue(RecipeRules.TAG_QUICK in tags.getValue("املت گوجه‌فرنگی"))
+        assertTrue(RecipeRules.TAG_VEGETARIAN in tags.getValue("کوکو سبزی"))
+        assertTrue(RecipeRules.TAG_VEGETARIAN !in tags.getValue("خورش قیمه"))
+        assertTrue(RecipeRules.TAG_NO_ANIMAL !in tags.getValue("کوکو سیب‌زمینی"), "eggs are animal products")
+        assertTrue(RecipeRules.TAG_ECONOMICAL in tags.getValue("استانبولی پلو"))
+        assertTrue(RecipeRules.TAG_ECONOMICAL !in tags.getValue("خوراک مرغ و سیب‌زمینی"))
+    }
+
+    /** Phase 4 acceptance: with the common onboarding checklist, at least 5 dishes are ready or nearly. */
+    @Test
+    fun commonChecklistGivesAtLeastFiveDishes() {
+        var id = 1L
+        fun item(ing: String, q: Quantity?) = InventoryItem(
+            id = id++, ref = IngredientRef.Catalog(ing), quantity = q, storage = StorageType.FRIDGE,
+            lastConfirmedEpochDay = 100, createdAtMillis = 0, updatedAtMillis = 0,
+        )
+        // Ticked from the onboarding checklist: present, amounts unknown.
+        // The 13 items of the onboarding checklist in the phase 2 design.
+        val inventory = listOf(
+            "ing.rice", "ing.egg", "ing.onion", "ing.potato", "ing.tomato", "ing.tomato_paste", "ing.lentil",
+            "ing.pinto_bean", "ing.pasta", "ing.yogurt", "ing.white_cheese", "ing.chicken_breast", "ing.lavash",
+        ).map { item(it, null) }
+        val staples = setOf("ing.salt", "ing.black_pepper", "ing.turmeric", "ing.vegetable_oil", "ing.water")
+        val r = RecommendationEngine(catalog, bundle.substitutions)
+            .recommend(bundle.recipes, inventory, EngineSettings(servings = 4, staples = staples), emptyList(), 100)
+        val usable = r.main.filter { it.status != RecipeStatus.UNSUITABLE }
+        assertTrue(usable.size >= 5, "only ${usable.map { it.recipe.nameFa }}")
+    }
+}

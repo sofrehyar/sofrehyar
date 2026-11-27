@@ -215,6 +215,7 @@ data class CookingHistoryEntity(
     val recipeNameSnapshot: String,
     val servings: Int,
     val cookedAtMillis: Long,
+    val cookedEpochDay: Long,
 )
 
 @Entity(

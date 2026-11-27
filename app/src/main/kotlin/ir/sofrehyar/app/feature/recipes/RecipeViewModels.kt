@@ -1,0 +1,144 @@
+package ir.sofrehyar.app.feature.recipes
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import ir.sofrehyar.core.common.PersianText
+import ir.sofrehyar.domain.content.RecipeRules
+import ir.sofrehyar.domain.model.Recipe
+import ir.sofrehyar.domain.recommend.CookingPlan
+import ir.sofrehyar.domain.recommend.CookingService
+import ir.sofrehyar.domain.recommend.Suggestion
+import ir.sofrehyar.domain.recommend.SuggestionsService
+import ir.sofrehyar.domain.recommend.SuggestionsState
+import ir.sofrehyar.domain.repository.CatalogRepository
+import ir.sofrehyar.domain.repository.CookingPreferencesRepository
+import ir.sofrehyar.domain.repository.FavoritesRepository
+import ir.sofrehyar.domain.repository.InventoryRepository
+import ir.sofrehyar.domain.repository.RecipeRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** Home, recipe list and favourites all read the same evaluated suggestions. */
+@HiltViewModel
+class SuggestionsViewModel @Inject constructor(
+    service: SuggestionsService,
+    private val preferences: CookingPreferencesRepository,
+    favorites: FavoritesRepository,
+    private val catalog: CatalogRepository,
+) : ViewModel() {
+
+    val state: StateFlow<SuggestionsState?> =
+        service.observe().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val favoriteIds: StateFlow<Set<String>> =
+        favorites.observeIds().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    private val _query = MutableStateFlow("")
+    val query: StateFlow<String> = _query.asStateFlow()
+    private val _tag = MutableStateFlow<String?>(null)
+    val tag: StateFlow<String?> = _tag.asStateFlow()
+
+    private val _tagsById = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
+
+    /** Recipe list: every recipe, filtered by search text (name or ingredient) and computed tag. */
+    val searchResults: StateFlow<List<Suggestion>?> =
+        combine(state.filterNotNull(), _query, _tag, _tagsById) { s, q, tag, tags ->
+            val key = PersianText.key(q)
+            val all = (s.recommendations.main + s.recommendations.excluded + s.recommendations.unsuitable)
+            all.filter { sug ->
+                (tag == null || tag in tags[sug.recipe.id].orEmpty()) &&
+                    (key.isEmpty() || matches(sug, key))
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    init {
+        viewModelScope.launch {
+            state.filterNotNull().collect { s ->
+                if (_tagsById.value.isEmpty()) {
+                    val cat = catalog.ingredients().associateBy { it.id }
+                    _tagsById.value = s.byId.mapValues { (_, sug) -> RecipeRules.computedTags(sug.recipe, cat) + sug.recipe.tags }
+                }
+            }
+        }
+    }
+
+    private fun matches(s: Suggestion, key: String): Boolean =
+        PersianText.matchScore(key, PersianText.key(s.recipe.nameFa)) > 0 ||
+            s.lines.any { !it.ingredient.optional && PersianText.matchScore(key, PersianText.key(it.name)) > 0 }
+
+    fun setQuery(q: String) = _query.update { q }
+    fun setTag(t: String?) = _tag.update { t }
+    fun tagsOf(id: String): Set<String> = _tagsById.value[id].orEmpty()
+
+    fun setServings(n: Int) = viewModelScope.launch { preferences.setServings(n.coerceIn(1, 12)) }
+    fun setMaxMinutes(m: Int?) = viewModelScope.launch { preferences.setMaxMinutes(m) }
+}
+
+data class RecipeDetailState(
+    val recipe: Recipe? = null,
+    val missing: Boolean = false,
+    val servings: Int = 4,
+    val suggestion: Suggestion? = null,
+    val favorite: Boolean = false,
+    /** Set while the «پختم» confirmation is open. */
+    val plan: CookingPlan? = null,
+)
+
+@HiltViewModel
+class RecipeDetailViewModel @Inject constructor(
+    private val recipes: RecipeRepository,
+    private val service: SuggestionsService,
+    private val cooking: CookingService,
+    private val favorites: FavoritesRepository,
+    private val preferences: CookingPreferencesRepository,
+    private val inventory: InventoryRepository,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(RecipeDetailState())
+    val state: StateFlow<RecipeDetailState> = _state.asStateFlow()
+    private val servings = MutableStateFlow<Int?>(null)
+    private var loadedId: String? = null
+
+    fun load(id: String) {
+        if (id == loadedId) return
+        loadedId = id
+        viewModelScope.launch {
+            val recipe = recipes.recipe(id)
+            if (recipe == null) { _state.update { it.copy(missing = true) }; return@launch }
+            _state.update { it.copy(recipe = recipe) }
+            // Re-evaluate whenever the inventory, the preferences or the servings change.
+            combine(inventory.observeAll(), preferences.observe(), servings) { _, prefs, n -> prefs to (n ?: prefs.servings) }
+                .collect { (prefs, n) ->
+                    val s = service.evaluate(recipe, n, prefs)
+                    _state.update { it.copy(servings = n, suggestion = s) }
+                }
+        }
+        viewModelScope.launch {
+            favorites.observeIds().map { id in it }.collect { f -> _state.update { it.copy(favorite = f) } }
+        }
+    }
+
+    fun changeServings(delta: Int) = servings.update { ((it ?: _state.value.servings) + delta).coerceIn(1, 12) }
+
+    fun toggleFavorite() = viewModelScope.launch {
+        val id = loadedId ?: return@launch
+        favorites.setFavorite(id, !_state.value.favorite)
+    }
+
+    fun startCooking() = viewModelScope.launch {
+        val s = _state.value.suggestion ?: return@launch
+        _state.update { it.copy(plan = cooking.plan(s)) }
+    }
+
+    fun dismissPlan() = _state.update { it.copy(plan = null) }
+}
