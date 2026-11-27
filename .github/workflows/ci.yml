@@ -22,6 +22,10 @@ jobs:
       - name: Room tests (Robolectric) and app unit tests
         run: ./gradlew :core:data:testDebugUnitTest :app:testDebugUnitTest
 
+      - name: Test counts per module
+        if: always()
+        run: python3 scripts/test_summary.py
+
       - name: Lint
         run: ./gradlew :app:lintDebug :core:data:lintDebug
 
