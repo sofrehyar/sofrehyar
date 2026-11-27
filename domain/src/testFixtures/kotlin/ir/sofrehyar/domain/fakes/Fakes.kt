@@ -14,6 +14,14 @@ import ir.sofrehyar.domain.repository.CatalogRepository
 import ir.sofrehyar.domain.repository.Clock
 import ir.sofrehyar.domain.repository.InventoryRepository
 import ir.sofrehyar.domain.repository.SettingsRepository
+import ir.sofrehyar.domain.model.Recipe
+import ir.sofrehyar.domain.model.Substitution
+import ir.sofrehyar.domain.recommend.CookRecord
+import ir.sofrehyar.domain.recommend.CookingHistoryRepository
+import ir.sofrehyar.domain.repository.CookingPreferences
+import ir.sofrehyar.domain.repository.CookingPreferencesRepository
+import ir.sofrehyar.domain.repository.FavoritesRepository
+import ir.sofrehyar.domain.repository.RecipeRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -111,4 +119,35 @@ object TestCatalog {
         IngredientAlias("ing.eggplant", "بادنجان"),
         IngredientAlias("ing.tomato", "گوجه"),
     )
+}
+
+class InMemoryRecipes(var list: List<Recipe>, var subs: List<Substitution> = emptyList()) : RecipeRepository {
+    override suspend fun recipes() = list
+    override suspend fun recipe(id: String) = list.firstOrNull { it.id == id }
+    override suspend fun substitutions() = subs
+}
+
+class InMemoryFavorites(initial: Set<String> = emptySet()) : FavoritesRepository {
+    val ids = MutableStateFlow(initial)
+    override fun observeIds(): Flow<Set<String>> = ids
+    override suspend fun setFavorite(recipeId: String, favorite: Boolean) {
+        ids.value = if (favorite) ids.value + recipeId else ids.value - recipeId
+    }
+}
+
+class FakeCookingPreferences(initial: CookingPreferences = CookingPreferences()) : CookingPreferencesRepository {
+    val state = MutableStateFlow(initial)
+    override fun observe(): Flow<CookingPreferences> = state
+    override suspend fun setServings(servings: Int) { state.value = state.value.copy(servings = servings) }
+    override suspend fun setMaxMinutes(minutes: Int?) { state.value = state.value.copy(maxMinutes = minutes) }
+}
+
+class InMemoryHistory : CookingHistoryRepository {
+    val rows = mutableMapOf<Long, CookRecord>()
+    private var next = 1L
+    override suspend fun record(recipeId: String, recipeName: String, servings: Int, cookedEpochDay: Long, nowMillis: Long): Long {
+        val id = next++; rows[id] = CookRecord(recipeId, cookedEpochDay); return id
+    }
+    override suspend fun delete(historyId: Long) { rows.remove(historyId) }
+    override suspend fun recent(sinceEpochDay: Long) = rows.values.filter { it.cookedEpochDay >= sinceEpochDay }
 }
