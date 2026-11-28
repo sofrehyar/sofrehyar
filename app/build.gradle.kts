@@ -13,10 +13,25 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 1
-        versionName = "0.3.0"
+        versionName = "1.0.0"
+    }
+    // The release key is never in the repo. If these environment variables are set (CI secrets
+    // or the owner's own machine), release builds are signed; otherwise they stay unsigned and
+    // are signed afterwards with the owner's key.
+    val keystorePath: String? = System.getenv("SOFREHYAR_KEYSTORE")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("SOFREHYAR_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SOFREHYAR_KEY_ALIAS") ?: "sofrehyar"
+                keyPassword = System.getenv("SOFREHYAR_KEY_PASSWORD") ?: System.getenv("SOFREHYAR_KEYSTORE_PASSWORD")
+            }
+        }
     }
     buildTypes {
         release {
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

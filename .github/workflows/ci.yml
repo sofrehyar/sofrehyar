@@ -45,7 +45,18 @@ jobs:
       - name: Lint
         run: ./gradlew :app:lintDebug :core:data:lintDebug
 
+      - name: Release key from secrets (optional; skipped when not set)
+        env:
+          KEYSTORE_B64: ${{ secrets.SOFREHYAR_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > /tmp/release.jks
+            echo "SOFREHYAR_KEYSTORE=/tmp/release.jks" >> "$GITHUB_ENV"
+          fi
+
       - name: Build debug and release APKs
+        env:
+          SOFREHYAR_KEYSTORE_PASSWORD: ${{ secrets.SOFREHYAR_KEYSTORE_PASSWORD }}
         run: ./gradlew :app:assembleDebug :app:assembleRelease
 
       - name: Merged manifest has no INTERNET and only allowed permissions
@@ -55,6 +66,8 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           mkdir /tmp/build && cp app/build/outputs/apk/debug/app-debug.apk /tmp/build/sofrehyar-debug.apk
+          cp $(ls app/build/outputs/apk/release/*.apk | head -1) /tmp/build/sofrehyar-release.apk
+          rm -f /tmp/release.jks
           cd /tmp/build
           git init -q -b builds
           git add .
