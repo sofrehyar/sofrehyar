@@ -28,6 +28,9 @@ interface InventoryDao {
     @Query("DELETE FROM inventory_item WHERE id = :id")
     suspend fun delete(id: Long): Int
 
+    @Query("DELETE FROM inventory_item")
+    suspend fun clear()
+
     @Query("SELECT DISTINCT ingredientId FROM inventory_item WHERE ingredientId IS NOT NULL")
     suspend fun referencedIngredientIds(): List<String>
 }
@@ -63,6 +66,10 @@ interface CatalogDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertCustom(custom: CustomIngredientEntity): Long
+
+    /** Only safe after the inventory, the one table that references custom ingredients, is empty. */
+    @Query("DELETE FROM custom_ingredient")
+    suspend fun clearCustoms()
 
     @Query("SELECT ingredientId FROM user_ingredient_preference")
     suspend fun preferenceIngredientIds(): List<String>
@@ -137,6 +144,12 @@ interface FavoriteDao {
 
     @Query("DELETE FROM favorite_recipe WHERE recipeId = :recipeId")
     suspend fun remove(recipeId: String)
+
+    @Query("SELECT * FROM favorite_recipe ORDER BY addedAtMillis")
+    suspend fun all(): List<FavoriteRecipeEntity>
+
+    @Query("DELETE FROM favorite_recipe")
+    suspend fun clear()
 }
 
 @Dao
@@ -146,6 +159,12 @@ interface CookingHistoryDao {
 
     @Query("DELETE FROM cooking_history WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Query("SELECT * FROM cooking_history ORDER BY cookedAtMillis")
+    suspend fun all(): List<CookingHistoryEntity>
+
+    @Query("DELETE FROM cooking_history")
+    suspend fun clear()
 
     @Query("SELECT COUNT(*) FROM cooking_history")
     fun observeCount(): Flow<Int>

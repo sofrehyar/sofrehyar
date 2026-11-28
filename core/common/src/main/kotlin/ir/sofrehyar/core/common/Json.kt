@@ -172,6 +172,8 @@ class JsonReader(private val v: JsonValue.Obj, private val path: String) {
         val arr = x as? JsonValue.Arr ?: bad(field, "array")
         return arr.items.mapIndexed { idx, item -> (item as? JsonValue.Str)?.value ?: bad("$field[$idx]", "string") }
     }
+    fun obj(field: String): JsonReader =
+        JsonReader(v.fields[field] as? JsonValue.Obj ?: bad(field, "object"), "$path.$field")
     val fieldNames: Set<String> get() = v.fields.keys
 
     companion object {

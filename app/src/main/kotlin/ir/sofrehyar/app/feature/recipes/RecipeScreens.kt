@@ -86,6 +86,7 @@ fun HomeScreen(
     contentError: String?,
     onQuickPick: () -> Unit = onAddItem,
     onAtHand: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     vm: SuggestionsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -93,9 +94,14 @@ fun HomeScreen(
     var pickTime by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Text("سفره‌یار", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-            Text("امروز با موجودی خانه چی بپزیم؟", style = MaterialTheme.typography.bodyMedium, color = Palette.TextSecondary)
+        Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("سفره‌یار", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text("امروز با موجودی خانه چی بپزیم؟", style = MaterialTheme.typography.bodyMedium, color = Palette.TextSecondary)
+            }
+            IconButton(onClick = onOpenSettings, modifier = Modifier.size(TouchTarget)) {
+                Icon(painterResource(R.drawable.ic_settings), contentDescription = "تنظیمات، پشتیبان‌گیری و درباره", tint = Palette.TextSecondary)
+            }
         }
         val s = state
         if (s == null) {

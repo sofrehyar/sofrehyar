@@ -34,4 +34,6 @@ interface CookingPreferencesRepository {
     fun observe(): Flow<CookingPreferences>
     suspend fun setServings(servings: Int)
     suspend fun setMaxMinutes(minutes: Int?)
+    /** Restoring a backup. */
+    suspend fun setAll(prefs: CookingPreferences)
 }

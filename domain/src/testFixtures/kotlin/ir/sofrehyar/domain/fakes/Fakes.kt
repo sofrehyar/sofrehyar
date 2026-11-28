@@ -140,6 +140,7 @@ class FakeCookingPreferences(initial: CookingPreferences = CookingPreferences())
     override fun observe(): Flow<CookingPreferences> = state
     override suspend fun setServings(servings: Int) { state.value = state.value.copy(servings = servings) }
     override suspend fun setMaxMinutes(minutes: Int?) { state.value = state.value.copy(maxMinutes = minutes) }
+    override suspend fun setAll(prefs: CookingPreferences) { state.value = prefs }
 }
 
 class InMemoryHistory : CookingHistoryRepository {

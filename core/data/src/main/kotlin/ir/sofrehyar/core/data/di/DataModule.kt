@@ -19,6 +19,7 @@ import ir.sofrehyar.core.data.settings.DataStoreCookingPreferences
 import ir.sofrehyar.core.data.repository.AssetRecipeRepository
 import ir.sofrehyar.core.data.repository.RoomFavoritesRepository
 import ir.sofrehyar.core.data.repository.RoomCookingHistoryRepository
+import ir.sofrehyar.core.data.repository.RoomBackupStore
 import ir.sofrehyar.core.data.content.ContentGate
 import ir.sofrehyar.core.data.content.ContentInstaller
 import ir.sofrehyar.domain.recommend.CookingHistoryRepository
@@ -95,6 +96,7 @@ object DataModule {
     @Provides fun favoritesRepository(impl: RoomFavoritesRepository): FavoritesRepository = impl
     @Provides fun historyRepository(impl: RoomCookingHistoryRepository): CookingHistoryRepository = impl
     @Provides fun cookingPreferences(impl: DataStoreCookingPreferences): CookingPreferencesRepository = impl
+    @Provides fun backupStore(impl: RoomBackupStore): ir.sofrehyar.domain.backup.BackupStore = impl
 
     @Provides @Singleton
     fun suggestions(

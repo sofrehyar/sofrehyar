@@ -39,6 +39,7 @@ import ir.sofrehyar.app.R
 import ir.sofrehyar.app.feature.inventory.AddItemScreen
 import ir.sofrehyar.app.feature.inventory.QuickPickScreen
 import ir.sofrehyar.app.feature.recipes.AtHandScreen
+import ir.sofrehyar.app.feature.settings.SettingsScreen
 import ir.sofrehyar.app.feature.inventory.AppViewModel
 import ir.sofrehyar.app.feature.inventory.ExpiringScreen
 import ir.sofrehyar.app.feature.inventory.InventoryEvent
@@ -69,6 +70,7 @@ sealed interface Route {
     data object AddItem : Route
     data object QuickPick : Route
     data object AtHand : Route
+    data object Settings : Route
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
@@ -80,6 +82,7 @@ sealed interface Route {
         AddItem -> "add"
         QuickPick -> "quick"
         AtHand -> "athand"
+        Settings -> "settings"
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
@@ -92,6 +95,7 @@ sealed interface Route {
             s == "add" -> AddItem
             s == "quick" -> QuickPick
             s == "athand" -> AtHand
+            s == "settings" -> Settings
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
             s == "expiring" -> Expiring
             s == "review" -> Review
@@ -201,6 +205,7 @@ fun App() {
                                     onAddItem = { push(Route.AddItem) },
                                     onQuickPick = { push(Route.QuickPick) },
                                     onAtHand = { push(Route.AtHand) },
+                                    onOpenSettings = { push(Route.Settings) },
                                     contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
                                 )
                             }
@@ -214,6 +219,7 @@ fun App() {
                     entry<Route.AddItem> {
                         AddItemScreen(onDone = { pop() }, onQuickPick = { pop(); push(Route.QuickPick) })
                     }
+                    entry<Route.Settings> { SettingsScreen(onBack = { pop() }) }
                     entry<Route.AtHand> {
                         AtHandScreen(onBack = { pop() }, onOpenRecipe = { push(Route.RecipeDetail(it)) })
                     }

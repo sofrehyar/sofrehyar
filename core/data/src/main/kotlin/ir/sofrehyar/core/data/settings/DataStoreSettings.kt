@@ -73,6 +73,15 @@ class DataStoreCookingPreferences @Inject constructor(
         store.edit { it[MAX_MINUTES] = minutes ?: 0 }
     }
 
+    override suspend fun setAll(prefs: CookingPreferences) {
+        store.edit {
+            it[SERVINGS] = prefs.servings.coerceIn(1, 12)
+            it[MAX_MINUTES] = prefs.maxMinutes ?: 0
+            it[STAPLES] = prefs.staples
+            it[EXCLUDED] = prefs.excluded
+        }
+    }
+
     companion object {
         val SERVINGS = intPreferencesKey("cook_servings")
         val MAX_MINUTES = intPreferencesKey("cook_max_minutes")
