@@ -144,7 +144,9 @@ object RecipeRules {
         }
 
     /** Allergen groups shown on every recipe (council: unflagged allergens never ship). */
-    enum class Allergen(val faName: String) { EGG("تخم‌مرغ"), DAIRY("لبنیات"), NUTS("مغزها"), GLUTEN("گندم و گلوتن"), FISH("ماهی"), SHELLFISH("میگو"), SESAME("کنجد") }
+    enum class Allergen(val faName: String) { EGG("تخم‌مرغ"), DAIRY("لبنیات"), NUTS("مغزها"), GLUTEN("گندم و گلوتن"), FISH("ماهی"), SHELLFISH("میگو"), SESAME("کنجد"),
+        /** Fava beans: dangerous for people with G6PD deficiency, which is common in Iran. */
+        FAVA("باقلا (برای مبتلایان به فاویسم خطرناک است)") }
 
     private val ALLERGEN_IDS: Map<String, Allergen> = buildMap {
         listOf("ing.egg", "ing.mayonnaise").forEach { put(it, Allergen.EGG) }
@@ -153,6 +155,7 @@ object RecipeRules {
         listOf("ing.tuna_can").forEach { put(it, Allergen.FISH) }
         put("ing.shrimp", Allergen.SHELLFISH)
         listOf("ing.sesame", "ing.tahini").forEach { put(it, Allergen.SESAME) }
+        listOf("ing.fava_fresh", "ing.fava_dried").forEach { put(it, Allergen.FAVA) }
     }
 
     fun allergens(r: Recipe, catalog: Map<String, Ingredient>): Set<Allergen> = r.ingredients.mapNotNull { line ->

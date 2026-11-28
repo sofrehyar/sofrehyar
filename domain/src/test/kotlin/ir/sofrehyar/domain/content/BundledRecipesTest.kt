@@ -133,4 +133,20 @@ class BundledRecipesTest {
         val dried = inventory.map { if ((it.ref as IngredientRef.Catalog).ingredientId == "ing.beans_cooked") it.copy(ref = IngredientRef.Catalog("ing.red_bean")) else it }
         assertEquals(ir.sofrehyar.domain.recommend.Exclusion.ADVANCE_PREP, engine.evaluate(recipe, 4, dried, settings, emptyList(), 100).exclusion)
     }
+
+    /** Fish (canned tuna included) is never «گیاهی». */
+    @Test
+    fun tunaDishesAreNotVegetarian() {
+        val tuna = bundle.recipes.filter { r -> r.ingredients.any { it.ingredientId == "ing.tuna_can" } }
+        assertTrue(tuna.isNotEmpty())
+        assertTrue(tuna.none { RecipeRules.TAG_VEGETARIAN in RecipeRules.computedTags(it, catalog) }, tuna.map { it.nameFa }.toString())
+    }
+
+    /** Every dish with fava beans carries the favism warning (G6PD deficiency is common in Iran). */
+    @Test
+    fun favaDishesWarnAboutFavism() {
+        val fava = bundle.recipes.filter { r -> r.ingredients.any { it.ingredientId in setOf("ing.fava_fresh", "ing.fava_dried") } }
+        assertTrue(fava.size >= 3)
+        assertTrue(fava.all { RecipeRules.Allergen.FAVA in RecipeRules.allergens(it, catalog) })
+    }
 }
