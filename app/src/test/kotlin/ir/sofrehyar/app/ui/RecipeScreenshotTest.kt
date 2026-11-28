@@ -214,4 +214,15 @@ class RecipeScreenshotTest {
         kotlin.test.assertTrue(inventory.items.isEmpty(), "nothing is saved")
         save("21_at_hand")
     }
+
+    @Test fun settings() {
+        val store = object : ir.sofrehyar.domain.backup.BackupStore {
+            override suspend fun export(nowMillis: Long) = throw UnsupportedOperationException()
+            override suspend fun replaceAll(data: ir.sofrehyar.domain.backup.BackupData) = 0
+        }
+        val vm = ir.sofrehyar.app.feature.settings.SettingsViewModel(store, clock)
+        compose.setContent { SofrehyarTheme { ir.sofrehyar.app.feature.settings.SettingsScreen(onBack = {}, vm = vm) } }
+        compose.onNodeWithText("ذخیره پشتیبان در فایل").assertExists()
+        save("22_settings")
+    }
 }
