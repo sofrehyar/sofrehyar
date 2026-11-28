@@ -70,7 +70,7 @@ class FormatTest {
     fun backStackRoutesSurviveSaving() {
         val routes = listOf(
             Route.TabRoot(Tab.HOME), Route.TabRoot(Tab.INVENTORY), Route.AddItem,
-            Route.ItemDetail(42), Route.Expiring, Route.Review, Route.RecipeDetail("rec.kuku_sibzamini"), Route.QuickPick,
+            Route.ItemDetail(42), Route.Expiring, Route.Review, Route.RecipeDetail("rec.kuku_sibzamini"), Route.QuickPick, Route.AtHand,
         )
         for (r in routes) assertEquals(r, Route.decode(r.encode()))
         assertNull(Route.decode("item:abc"))

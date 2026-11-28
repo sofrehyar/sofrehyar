@@ -202,4 +202,16 @@ class RecipeScreenshotTest {
         compose.onNodeWithText("انتخاب سریع چند ماده").assertExists()
         save("20_add_item_quick_pick_card")
     }
+
+    @Test fun atHand() {
+        val vm = ir.sofrehyar.app.feature.recipes.AtHandViewModel(service, catalog, inventory, manager)
+        compose.setContent { SofrehyarTheme { ir.sofrehyar.app.feature.recipes.AtHandScreen(onBack = {}, onOpenRecipe = {}, vm = vm) } }
+        compose.waitForIdle()
+        listOf("ing.egg", "ing.tomato", "ing.onion", "ing.potato").forEach(vm::toggle)
+        compose.waitUntil(5_000) { vm.state.value.results != null && vm.state.value.picked.size == 4 }
+        compose.waitForIdle()
+        kotlin.test.assertTrue(vm.state.value.results!!.isNotEmpty())
+        kotlin.test.assertTrue(inventory.items.isEmpty(), "nothing is saved")
+        save("21_at_hand")
+    }
 }

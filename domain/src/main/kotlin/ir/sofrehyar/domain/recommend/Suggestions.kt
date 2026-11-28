@@ -10,6 +10,11 @@ import ir.sofrehyar.domain.repository.RecipeRepository
 import ir.sofrehyar.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+import ir.sofrehyar.domain.model.IngredientRef
+import ir.sofrehyar.domain.model.InventoryItem
+import ir.sofrehyar.domain.model.StorageType
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -63,6 +68,26 @@ class SuggestionsService(
             val byId = (rec.main + rec.excluded + rec.unsuitable).associateBy { it.recipe.id }
             SuggestionsState(prefs, rec, items.isEmpty(), byId)
         }.flowOn(computeOn)
+
+    /**
+     * «با دم‌دستی‌ها بپز»: what can be cooked with just these ingredients, amounts unknown.
+     * Nothing is read from or written to the inventory.
+     */
+    suspend fun tryWith(ingredientIds: Set<String>): Recommendations = withContext(computeOn) {
+        val today = clock.todayEpochDay()
+        val prefs = preferences.observe().first()
+        val items = ingredientIds.mapIndexed { i, id ->
+            InventoryItem(
+                id = -(i + 1).toLong(), ref = IngredientRef.Catalog(id), quantity = null, storage = StorageType.PANTRY,
+                lastConfirmedEpochDay = today, createdAtMillis = 0, updatedAtMillis = 0,
+            )
+        }
+        val s = EngineSettings(
+            servings = prefs.servings, maxMinutes = prefs.maxMinutes, inventory = settings.inventorySettings(),
+            staples = prefs.staples, excluded = prefs.excluded,
+        )
+        engine().recommend(recipes.recipes(), items, s, history.recent(today - 7), today)
+    }
 
     /** One recipe for a chosen number of servings (recipe detail screen). */
     suspend fun evaluate(recipe: Recipe, servings: Int, prefs: CookingPreferences): Suggestion {

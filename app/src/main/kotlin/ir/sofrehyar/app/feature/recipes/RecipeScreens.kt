@@ -61,6 +61,7 @@ import ir.sofrehyar.app.ui.components.Hint
 import ir.sofrehyar.app.ui.components.ListLine
 import ir.sofrehyar.app.ui.components.PrimaryButton
 import ir.sofrehyar.app.ui.components.SecondaryButton
+import ir.sofrehyar.app.ui.components.TextAction
 import ir.sofrehyar.app.ui.components.TopBar
 import ir.sofrehyar.app.ui.components.TouchTarget
 import ir.sofrehyar.app.ui.theme.Palette
@@ -84,6 +85,7 @@ fun HomeScreen(
     onAddItem: () -> Unit,
     contentError: String?,
     onQuickPick: () -> Unit = onAddItem,
+    onAtHand: () -> Unit = {},
     vm: SuggestionsViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -125,11 +127,23 @@ fun HomeScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 PrimaryButton("انتخاب سریع مواد", onQuickPick, Modifier.fillMaxWidth())
                                 SecondaryButton("افزودن تکی با مقدار و تاریخ", onAddItem, Modifier.fillMaxWidth())
+                                TextAction("یا بدون ثبت: با دم‌دستی‌ها بپز", onAtHand, Modifier.fillMaxWidth())
                             }
                         },
                     )
                 }
                 return@LazyColumn
+            }
+            item(key = "at-hand") {
+                AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft, onClick = onAtHand) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("با دم‌دستی‌ها بپز", style = MaterialTheme.typography.titleSmall, color = Palette.Green)
+                            Text("چند ماده را تیک بزنید، بدون ثبت در موجودی", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
+                        }
+                        Text("←", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+                    }
+                }
             }
             val expiringDishes = s.recommendations.main.filter { it.usesExpiring.isNotEmpty() }
             if (expiringDishes.isNotEmpty()) {
