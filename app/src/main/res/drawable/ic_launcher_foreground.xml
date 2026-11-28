@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: a sofreh (diamond cloth with a saffron border) and a steaming bowl. Original artwork. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="45" android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FAF8F4" android:pathData="M35,30h38a5,5 0 0 1 5,5v38a5,5 0 0 1 -5,5h-38a5,5 0 0 1 -5,-5v-38a5,5 0 0 1 5,-5z" />
+        <path android:fillColor="#E3A33B" android:pathData="M34.7,34.7h2.6v2.6h-2.6zM34.7,38.7h2.6v2.6h-2.6zM34.7,42.7h2.6v2.6h-2.6zM34.7,46.7h2.6v2.6h-2.6zM34.7,50.7h2.6v2.6h-2.6zM34.7,54.7h2.6v2.6h-2.6zM34.7,58.7h2.6v2.6h-2.6zM34.7,62.7h2.6v2.6h-2.6zM34.7,66.7h2.6v2.6h-2.6zM34.7,70.7h2.6v2.6h-2.6zM38.7,34.7h2.6v2.6h-2.6zM38.7,70.7h2.6v2.6h-2.6zM42.7,34.7h2.6v2.6h-2.6zM42.7,70.7h2.6v2.6h-2.6zM46.7,34.7h2.6v2.6h-2.6zM46.7,70.7h2.6v2.6h-2.6zM50.7,34.7h2.6v2.6h-2.6zM50.7,70.7h2.6v2.6h-2.6zM54.7,34.7h2.6v2.6h-2.6zM54.7,70.7h2.6v2.6h-2.6zM58.7,34.7h2.6v2.6h-2.6zM58.7,70.7h2.6v2.6h-2.6zM62.7,34.7h2.6v2.6h-2.6zM62.7,70.7h2.6v2.6h-2.6zM66.7,34.7h2.6v2.6h-2.6zM66.7,70.7h2.6v2.6h-2.6zM70.7,34.7h2.6v2.6h-2.6zM70.7,38.7h2.6v2.6h-2.6zM70.7,42.7h2.6v2.6h-2.6zM70.7,46.7h2.6v2.6h-2.6zM70.7,50.7h2.6v2.6h-2.6zM70.7,54.7h2.6v2.6h-2.6zM70.7,58.7h2.6v2.6h-2.6zM70.7,62.7h2.6v2.6h-2.6zM70.7,66.7h2.6v2.6h-2.6zM70.7,70.7h2.6v2.6h-2.6z" />
+    </group>
+    <path android:fillColor="#1F4D3A" android:pathData="M42,53H66C66,59.5 60.8,63.5 54,63.5C47.2,63.5 42,59.5 42,53Z" />
+    <path android:fillColor="#1F4D3A" android:pathData="M40.5,50.5h27a1.5,1.5 0 0 1 0,3h-27a1.5,1.5 0 0 1 0,-3z" />
+    <path android:fillColor="#1F4D3A" android:pathData="M49.5,63h9v2.6h-9z" />
+    <path android:strokeColor="#1F4D3A" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M50,47.5c-2,-2 2,-3.6 0,-6" />
+    <path android:strokeColor="#1F4D3A" android:strokeWidth="2.2" android:strokeLineCap="round" android:pathData="M58,47.5c-2,-2 2,-3.6 0,-6" />
+</vector>
