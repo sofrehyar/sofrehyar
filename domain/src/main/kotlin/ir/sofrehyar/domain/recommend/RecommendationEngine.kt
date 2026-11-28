@@ -1,5 +1,7 @@
 package ir.sofrehyar.domain.recommend
 
+import ir.sofrehyar.domain.content.RecipeRules
+
 import ir.sofrehyar.core.common.Dimension
 import ir.sofrehyar.core.common.MeasureUnit
 import ir.sofrehyar.core.common.PersianCollation
@@ -157,6 +159,17 @@ class RecommendationEngine(
             head + deferred
         }
 
+    /**
+     * Overnight soaking is only for the dried legumes: if every one of them is replaced by a
+     * cooked or canned one the user has, the dish can be cooked today (council, phase 5).
+     */
+    private fun advanceCovered(recipe: Recipe, statusById: Map<String, Pair<LineStatus, List<Long>>>): Boolean {
+        val ids = recipe.ingredients.filter { !it.optional }.map { it.ingredientId }.toSet()
+        if (ids.any { it in RecipeRules.SOAK_OTHER }) return false
+        val legumes = ids.filter { it in RecipeRules.SOAK_LEGUMES }
+        return legumes.isNotEmpty() && legumes.all { statusById[it]?.first is LineStatus.Substituted }
+    }
+
     private fun usesExcluded(r: Recipe, excluded: Set<String>): Boolean =
         r.ingredients.any { line ->
             line.ingredientId in excluded || catalog[line.ingredientId]?.parentId in excluded
@@ -286,7 +299,7 @@ class RecommendationEngine(
                 laterReasons += "${PersianDigits.toPersian(over)} دقیقه بیشتر از وقت شما"
             }
             exclusion = when {
-                recipe.advancePrepMinutes > 0 -> Exclusion.ADVANCE_PREP
+                recipe.advancePrepMinutes > 0 && !advanceCovered(recipe, statusById) -> Exclusion.ADVANCE_PREP
                 recipe.totalMinutes > 1.5 * t -> Exclusion.TOO_LONG
                 needsThawing -> Exclusion.NEEDS_THAWING
                 else -> null
@@ -381,7 +394,10 @@ class RecommendationEngine(
         if (rule != null) {
             val subItems = candidates(rule.toIngredientId, usable)
             val subNeed = substituteNeed(id, need, rule)
-            if (check(subNeed, subItems, settings, today) == LineStatus.Enough) {
+            // A substitute of unknown amount still counts (quick pick saves no amounts); the
+            // «به‌جای» reason tells the user to check it.
+            val subStatus = check(subNeed, subItems, settings, today)
+            if (subStatus == LineStatus.Enough || subStatus == LineStatus.Unknown) {
                 return LineStatus.Substituted(rule) to orderForUse(subItems, today, settings).map { it.id }
             }
         }

@@ -1,5 +1,5 @@
 {
-  "contentVersion": 4,
+  "contentVersion": 5,
   "_comment": "کاتالوگ اولیه مواد. اعدادی که reviewNote دارند تقریبی‌اند و پیش از انتشار باید آشپز تأیید کند.",
   "categories": [
     {
@@ -1438,6 +1438,27 @@
       "category": "cat.grain",
       "dimension": "COUNT",
       "gramsPerPiece": 150
+    },
+    {
+      "id": "ing.chickpea_cooked",
+      "nameFa": "نخود پخته یا کنسروی",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "aliases": [
+        "نخود کنسروی",
+        "کنسرو نخود"
+      ]
+    },
+    {
+      "id": "ing.beans_cooked",
+      "nameFa": "لوبیای پخته یا کنسروی",
+      "category": "cat.legume",
+      "dimension": "MASS",
+      "aliases": [
+        "لوبیا کنسروی",
+        "کنسرو لوبیا",
+        "لوبیا پخته"
+      ]
     }
   ]
 }

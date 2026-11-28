@@ -19,7 +19,7 @@ object QuickPick {
         Group("لبنیات", listOf("ing.yogurt", "ing.white_cheese", "ing.milk", "ing.kashk", "ing.butter", "ing.doogh")),
         Group("سبزی و صیفی", listOf("ing.onion", "ing.potato", "ing.tomato", "ing.garlic", "ing.eggplant", "ing.carrot", "ing.bell_pepper", "ing.zucchini", "ing.spinach", "ing.cucumber", "ing.lemon")),
         Group("سبزی خوردن و پخت", listOf("ing.ghormeh_herbs", "ing.kuku_herbs", "ing.parsley", "ing.dill", "ing.mint_dried")),
-        Group("برنج، نان و حبوبات", listOf("ing.rice", "ing.pasta", "ing.lavash", "ing.barbari", "ing.flour", "ing.lentil", "ing.split_pea", "ing.red_bean", "ing.chickpea")),
+        Group("برنج، نان و حبوبات", listOf("ing.rice", "ing.pasta", "ing.lavash", "ing.barbari", "ing.flour", "ing.lentil", "ing.split_pea", "ing.red_bean", "ing.chickpea", "ing.chickpea_cooked", "ing.beans_cooked")),
         Group("چاشنی و دم‌دستی", listOf("ing.tomato_paste", "ing.dried_lime", "ing.saffron", "ing.lemon_juice", "ing.cinnamon", "ing.walnut")),
     )
 

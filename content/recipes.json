@@ -1,5 +1,5 @@
 {
-  "contentVersion": 3,
+  "contentVersion": 4,
   "_comment": "بانک رسپی. همه رسپی‌ها پیش‌نویس‌اند تا صاحب محصول بپزد و تأیید کند؛ مقدار ادویه‌ها راهنماست و از موجودی کم نمی‌شود.",
   "recipes": [
     {
@@ -13297,5 +13297,90 @@
       "reviewLevel": "TEXT_REVIEWED"
     }
   ],
-  "substitutions": []
+  "substitutions": [
+    {
+      "from": "ing.chickpea",
+      "to": "ing.chickpea_cooked",
+      "ratio": 2.2,
+      "dishType": "آش",
+      "note": "نخود پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.red_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "آش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.pinto_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "آش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.white_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "آش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "grp.beans",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "آش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.chickpea",
+      "to": "ing.chickpea_cooked",
+      "ratio": 2.2,
+      "dishType": "خورش",
+      "note": "نخود پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.red_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "خورش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.pinto_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "خورش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.white_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "خورش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "grp.beans",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "dishType": "خورش",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.red_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "recipe": "rec.loobia_ghermez_polo",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    },
+    {
+      "from": "ing.red_bean",
+      "to": "ing.beans_cooked",
+      "ratio": 2.2,
+      "recipe": "rec.khorak_loobia_ghermez",
+      "note": "لوبیای پخته یا کنسروی؛ خیس کردن لازم نیست و فقط چند دقیقه آخر اضافه می‌شود"
+    }
+  ]
 }

@@ -175,6 +175,12 @@ object RecipeRules {
     private const val MEAT_CATEGORY = "cat.meat"
     private val DRIED_BEANS = setOf("ing.red_bean", "ing.pinto_bean", "ing.white_bean", "ing.fava_dried", "ing.chickpea", "grp.beans")
 
+    /** Dried legumes whose soaking a cooked/canned substitute makes unnecessary. */
+    val SOAK_LEGUMES = setOf("ing.red_bean", "ing.pinto_bean", "ing.white_bean", "ing.chickpea", "grp.beans")
+
+    /** Advance prep that no substitute removes (soaked wheat, dried shallot, dried fava). */
+    val SOAK_OTHER = setOf("ing.wheat_whole", "ing.shallot", "ing.fava_dried")
+
     /** Same dish type and ≥80% the same required ingredients: likely a duplicate. */
     fun nearDuplicates(recipes: List<Recipe>): List<Pair<String, String>> {
         val sets = recipes.associate { r -> r.id to r.ingredients.filter { !it.optional && it.amountType != AmountType.TO_TASTE }.map { it.ingredientId }.toSet() }

@@ -109,4 +109,28 @@ class BundledRecipesTest {
         assertTrue(RecipeRules.Allergen.DAIRY in RecipeRules.allergens(kashk, catalog))
         assertTrue(RecipeRules.Allergen.NUTS in RecipeRules.allergens(kashk, catalog), "walnut, even when optional")
     }
+
+    /** With canned beans instead of dried, an overnight-soak dish is offered under a time limit. */
+    @Test
+    fun cannedLegumesLiftTheOvernightSoak() {
+        val recipe = bundle.recipes.single { it.id == "rec.khorak_loobia_ghermez" }
+        var id = 1L
+        val inventory = recipe.ingredients.filter { !it.optional }
+            .map { if (it.ingredientId == "ing.red_bean") "ing.beans_cooked" else it.ingredientId }
+            .distinct()
+            .map {
+                InventoryItem(
+                    id = id++, ref = IngredientRef.Catalog(it), quantity = null, storage = StorageType.PANTRY,
+                    lastConfirmedEpochDay = 100, createdAtMillis = 0, updatedAtMillis = 0,
+                )
+            }
+        val engine = RecommendationEngine(catalog, bundle.substitutions)
+        val settings = EngineSettings(servings = 4, maxMinutes = 240, staples = ir.sofrehyar.domain.repository.CookingPreferences.DEFAULT_STAPLES)
+        val withCanned = engine.evaluate(recipe, 4, inventory, settings, emptyList(), 100)
+        assertTrue(withCanned.lines.any { it.status is ir.sofrehyar.domain.recommend.LineStatus.Substituted })
+        assertEquals(null, withCanned.exclusion)
+
+        val dried = inventory.map { if ((it.ref as IngredientRef.Catalog).ingredientId == "ing.beans_cooked") it.copy(ref = IngredientRef.Catalog("ing.red_bean")) else it }
+        assertEquals(ir.sofrehyar.domain.recommend.Exclusion.ADVANCE_PREP, engine.evaluate(recipe, 4, dried, settings, emptyList(), 100).exclusion)
+    }
 }
