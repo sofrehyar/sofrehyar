@@ -74,7 +74,7 @@ sealed interface Route {
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
-    data class RecipeDetail(val id: String) : Route
+    data class RecipeDetail(val id: String, val picked: Set<String>? = null) : Route
 
     /** Compact string form so the back stack survives rotation and process death. */
     fun encode(): String = when (this) {
@@ -86,7 +86,7 @@ sealed interface Route {
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
-        is RecipeDetail -> "recipe:$id"
+        is RecipeDetail -> picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
     }
 
     companion object {
@@ -99,6 +99,10 @@ sealed interface Route {
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
             s == "expiring" -> Expiring
             s == "review" -> Review
+            s.startsWith("recipe-at-hand:") -> {
+                val parts = s.removePrefix("recipe-at-hand:").split(':', limit = 2)
+                if (parts.size == 2) RecipeDetail(parts[0], parts[1].split(',').filter(String::isNotEmpty).toSet()) else null
+            }
             s.startsWith("recipe:") -> RecipeDetail(s.removePrefix("recipe:"))
             else -> null
         }
@@ -221,7 +225,7 @@ fun App() {
                     }
                     entry<Route.Settings> { SettingsScreen(onBack = { pop() }) }
                     entry<Route.AtHand> {
-                        AtHandScreen(onBack = { pop() }, onOpenRecipe = { push(Route.RecipeDetail(it)) })
+                        AtHandScreen(onBack = { pop() }, onOpenRecipe = { id, picked -> push(Route.RecipeDetail(id, picked)) })
                     }
                     entry<Route.QuickPick> {
                         QuickPickScreen(
@@ -251,6 +255,7 @@ fun App() {
                     entry<Route.RecipeDetail> { key ->
                         RecipeDetailScreen(
                             key.id,
+                            picked = key.picked,
                             onBack = { pop() },
                             onCook = appVm::cook,
                             onReport = { name -> reportRecipe(context, name) },

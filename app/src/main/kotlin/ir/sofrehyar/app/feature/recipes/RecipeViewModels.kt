@@ -31,6 +31,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+internal enum class RecipeOccasion(val label: String, val recipeIds: Set<String>) {
+    NOWRUZ("نوروز", setOf("rec.sabzi_polo")),
+    YALDA("یلدا", setOf("rec.ash_anar")),
+    RAMADAN("رمضان", setOf("rec.ash_reshteh", "rec.halim_gandom")),
+    MUHARRAM("محرم و نذری", setOf("rec.gheymeh", "rec.adas_polo", "rec.ash_reshteh", "rec.halim_gandom")),
+}
+
 /** Home, recipe list and favourites all read the same evaluated suggestions. */
 @HiltViewModel
 class SuggestionsViewModel @Inject constructor(
@@ -54,16 +61,20 @@ class SuggestionsViewModel @Inject constructor(
     private val _dishType = MutableStateFlow<String?>(null)
     val dishType: StateFlow<String?> = _dishType.asStateFlow()
 
+    private val _occasion = MutableStateFlow<RecipeOccasion?>(null)
+    internal val occasion = _occasion.asStateFlow()
+
     private val _tagsById = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
 
     /** Recipe list: every recipe, filtered by search text (name or ingredient) and computed tag. */
     val searchResults: StateFlow<List<Suggestion>?> =
-        combine(state.filterNotNull(), _query, _tag, _tagsById, _dishType) { s, q, tag, tags, type ->
+        combine(state.filterNotNull(), _query, _tag, _tagsById, combine(_dishType, _occasion, ::Pair)) { s, q, tag, tags, (type, occasion) ->
             val key = PersianText.key(q)
             val all = (s.recommendations.main + s.recommendations.excluded + s.recommendations.unsuitable)
             all.filter { sug ->
                 (tag == null || tag in tags[sug.recipe.id].orEmpty()) &&
                     (type == null || sug.recipe.dishType == type) &&
+                    (occasion == null || sug.recipe.id in occasion.recipeIds) &&
                     (key.isEmpty() || matches(sug, key))
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -85,6 +96,7 @@ class SuggestionsViewModel @Inject constructor(
 
     fun setQuery(q: String) = _query.update { q }
     fun setTag(t: String?) = _tag.update { t }
+    internal fun setOccasion(value: RecipeOccasion?) { _occasion.value = value }
     fun setDishType(t: String?) = _dishType.update { t }
     fun tagsOf(id: String): Set<String> = _tagsById.value[id].orEmpty()
 
@@ -121,9 +133,12 @@ class RecipeDetailViewModel @Inject constructor(
     private val servings = MutableStateFlow<Int?>(null)
     private var loadedId: String? = null
 
-    fun load(id: String) {
+    private var picked: Set<String>? = null
+
+    fun load(id: String, picked: Set<String>? = null) {
         if (id == loadedId) return
         loadedId = id
+        this.picked = picked
         viewModelScope.launch {
             val recipe = recipes.recipe(id)
             if (recipe == null) { _state.update { it.copy(missing = true) }; return@launch }
@@ -133,7 +148,7 @@ class RecipeDetailViewModel @Inject constructor(
             // Re-evaluate whenever the inventory, the preferences or the servings change.
             combine(inventory.observeAll(), preferences.observe(), servings) { _, prefs, n -> prefs to (n ?: prefs.servings) }
                 .collect { (prefs, n) ->
-                    val s = service.evaluate(recipe, n, prefs)
+                    val s = service.evaluate(recipe, n, prefs, picked)
                     _state.update { it.copy(servings = n, suggestion = s) }
                 }
         }
@@ -151,7 +166,9 @@ class RecipeDetailViewModel @Inject constructor(
 
     fun startCooking() = viewModelScope.launch {
         val s = _state.value.suggestion ?: return@launch
-        _state.update { it.copy(plan = cooking.plan(s)) }
+        val plan = if (picked == null) cooking.plan(s)
+        else CookingPlan(s.recipe.id, s.recipe.nameFa, s.servings, emptyList(), emptyList())
+        _state.update { it.copy(plan = plan) }
     }
 
     fun dismissPlan() = _state.update { it.copy(plan = null) }

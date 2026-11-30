@@ -83,7 +83,7 @@ class AtHandViewModel @Inject constructor(
     }
 
     fun toggle(id: String) {
-        _state.update { s -> s.copy(picked = if (id in s.picked) s.picked - id else s.picked + id, addedCount = null) }
+        _state.update { s -> s.copy(picked = if (id in s.picked) s.picked - id else s.picked + id, addedCount = null, results = null) }
         val picked = _state.value.picked
         job?.cancel()
         job = viewModelScope.launch {
@@ -105,7 +105,7 @@ class AtHandViewModel @Inject constructor(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AtHandScreen(onBack: () -> Unit, onOpenRecipe: (String) -> Unit, vm: AtHandViewModel = hiltViewModel()) {
+fun AtHandScreen(onBack: () -> Unit, onOpenRecipe: (String, Set<String>) -> Unit, vm: AtHandViewModel = hiltViewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -156,7 +156,7 @@ fun AtHandScreen(onBack: () -> Unit, onOpenRecipe: (String) -> Unit, vm: AtHandV
                         )
                     }
                 }
-                items(results, key = { "r-" + it.recipe.id }) { sug -> RecipeCard(sug, { onOpenRecipe(sug.recipe.id) }) }
+                items(results, key = { "r-" + it.recipe.id }) { sug -> RecipeCard(sug, { onOpenRecipe(sug.recipe.id, s.picked) }) }
                 if (s.picked.isNotEmpty()) {
                     item(key = "add") {
                         Column(Modifier.padding(top = 8.dp)) {

@@ -231,6 +231,7 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
     val query by vm.query.collectAsStateWithLifecycle()
     val tag by vm.tag.collectAsStateWithLifecycle()
     val dishType by vm.dishType.collectAsStateWithLifecycle()
+    val occasion by vm.occasion.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
         TopBar("رسپی‌ها", onBack = null)
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -248,6 +249,17 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 listOf<Pair<String?, String>>(null to "همه", RecipeRules.TAG_QUICK to "سریع", RecipeRules.TAG_ECONOMICAL to "اقتصادی", RecipeRules.TAG_VEGETARIAN to "گیاهی"),
                 tag, vm::setTag, filled = true,
             )
+            ChoiceChips(
+                listOf<Pair<RecipeOccasion?, String>>(null to "همهٔ مناسبت‌ها") +
+                    RecipeOccasion.entries.map { it to it.label },
+                occasion, vm::setOccasion,
+            )
+            occasion?.let { selected ->
+                AppCard {
+                    Text(selected.label, style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+                    Text("پیشنهاد غذا برای ${selected.label}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
             // Dish type: a second, scrollable row; tapping the chosen one again shows all.
             ChoiceChips(
                 listOf<Pair<String?, String>>(null to "همه غذاها") + RecipeRules.DISH_TYPES.map { it to it },
@@ -308,8 +320,9 @@ fun RecipeDetailScreen(
     onCook: (CookingPlan, Set<Long>) -> Unit,
     onReport: (String) -> Unit,
     vm: RecipeDetailViewModel = hiltViewModel(),
+    picked: Set<String>? = null,
 ) {
-    LaunchedEffect(recipeId) { vm.load(recipeId) }
+    LaunchedEffect(recipeId, picked) { vm.load(recipeId, picked) }
     val s by vm.state.collectAsStateWithLifecycle()
     val recipe = s.recipe
     Column(Modifier.fillMaxSize()) {
@@ -385,13 +398,14 @@ fun RecipeDetailScreen(
                 }
             }
 
+            if (picked != null) Hint("بر اساس مواد انتخاب‌شده در دم‌دستی‌ها")
             SectionHeader("مواد لازم")
             AppCard {
                 val lines = sug?.lines.orEmpty()
                 val staples = lines.filter { it.status == LineStatus.Staple }
                 lines.filter { it.status != LineStatus.Staple }.forEachIndexed { i, line ->
                     if (i > 0) HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
-                    IngredientLine(line, onHave = vm::markHave)
+                    IngredientLine(line, onHave = if (picked == null) vm::markHave else null)
                 }
                 if (staples.isNotEmpty()) {
                     HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
@@ -445,7 +459,7 @@ private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun IngredientLine(line: LineResult, onHave: (String) -> Unit) {
+private fun IngredientLine(line: LineResult, onHave: ((String) -> Unit)?) {
     val amount = line.need?.format() ?: line.ingredient.note ?: "به میزان لازم"
     // Status words carry the meaning; colour only repeats it.
     val (statusText, color) = when (val st = line.status) {
@@ -465,7 +479,7 @@ private fun IngredientLine(line: LineResult, onHave: (String) -> Unit) {
             Text(listOfNotNull(amount, note).joinToString("، "), style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
         }
         // «دارم»: the item may simply not be recorded. Adds it with an unknown amount.
-        if (line.status == LineStatus.Missing && !line.ingredient.ingredientId.startsWith("grp.")) {
+        if (onHave != null && line.status == LineStatus.Missing && !line.ingredient.ingredientId.startsWith("grp.")) {
             TextButton(
                 onClick = { onHave(line.ingredient.ingredientId) },
                 modifier = Modifier.heightIn(min = TouchTarget).semantics { contentDescription = "${line.name} را دارم؛ به موجودی اضافه شود" },

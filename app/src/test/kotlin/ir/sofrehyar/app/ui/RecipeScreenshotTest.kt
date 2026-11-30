@@ -205,7 +205,7 @@ class RecipeScreenshotTest {
 
     @Test fun atHand() {
         val vm = ir.sofrehyar.app.feature.recipes.AtHandViewModel(service, catalog, inventory, manager)
-        compose.setContent { SofrehyarTheme { ir.sofrehyar.app.feature.recipes.AtHandScreen(onBack = {}, onOpenRecipe = {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { ir.sofrehyar.app.feature.recipes.AtHandScreen(onBack = {}, onOpenRecipe = { _, _ -> }, vm = vm) } }
         compose.waitForIdle()
         listOf("ing.egg", "ing.tomato", "ing.onion", "ing.potato").forEach(vm::toggle)
         compose.waitUntil(5_000) { vm.state.value.results != null && vm.state.value.picked.size == 4 }

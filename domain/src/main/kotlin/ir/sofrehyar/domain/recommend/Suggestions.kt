@@ -76,12 +76,7 @@ class SuggestionsService(
     suspend fun tryWith(ingredientIds: Set<String>): Recommendations = withContext(computeOn) {
         val today = clock.todayEpochDay()
         val prefs = preferences.observe().first()
-        val items = ingredientIds.mapIndexed { i, id ->
-            InventoryItem(
-                id = -(i + 1).toLong(), ref = IngredientRef.Catalog(id), quantity = null, storage = StorageType.PANTRY,
-                lastConfirmedEpochDay = today, createdAtMillis = 0, updatedAtMillis = 0,
-            )
-        }
+        val items = atHandItems(ingredientIds, today)
         val s = EngineSettings(
             servings = prefs.servings, maxMinutes = prefs.maxMinutes, inventory = settings.inventorySettings(),
             staples = prefs.staples, excluded = prefs.excluded,
@@ -89,11 +84,19 @@ class SuggestionsService(
         engine().recommend(recipes.recipes(), items, s, history.recent(today - 7), today)
     }
 
+    private fun atHandItems(ingredientIds: Set<String>, today: Long): List<InventoryItem> =
+        ingredientIds.mapIndexed { i, id ->
+            InventoryItem(
+                id = -(i + 1).toLong(), ref = IngredientRef.Catalog(id), quantity = null, storage = StorageType.PANTRY,
+                lastConfirmedEpochDay = today, createdAtMillis = 0, updatedAtMillis = 0,
+            )
+        }
+
     /** One recipe for a chosen number of servings (recipe detail screen). */
-    suspend fun evaluate(recipe: Recipe, servings: Int, prefs: CookingPreferences): Suggestion {
+    suspend fun evaluate(recipe: Recipe, servings: Int, prefs: CookingPreferences, picked: Set<String>? = null): Suggestion {
         val today = clock.todayEpochDay()
         return engine().evaluate(
-            recipe, servings, inventory.getAll(),
+            recipe, servings, picked?.let { atHandItems(it, today) } ?: inventory.getAll(),
             EngineSettings(servings, prefs.maxMinutes, settings.inventorySettings(), prefs.staples, prefs.excluded),
             history.recent(today - 7), today,
         )
