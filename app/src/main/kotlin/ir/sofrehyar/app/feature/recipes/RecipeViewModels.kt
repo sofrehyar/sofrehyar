@@ -32,10 +32,10 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 internal enum class RecipeOccasion(val label: String, val recipeIds: Set<String>) {
-    NOWRUZ("نوروز", setOf("rec.sabzi_polo")),
-    YALDA("یلدا", setOf("rec.ash_anar")),
-    RAMADAN("رمضان", setOf("rec.ash_reshteh", "rec.halim_gandom")),
-    MUHARRAM("محرم و نذری", setOf("rec.gheymeh", "rec.adas_polo", "rec.ash_reshteh", "rec.halim_gandom")),
+    NOWRUZ("نوروز", setOf("rec.sabzi_polo", "rec.mahi_tanori_gerdoo")),
+    YALDA("یلدا", setOf("rec.ash_anar", "rec.salad_anar_kalam", "rec.anar_polo", "rec.morgh_anar_o_narenj")),
+    RAMADAN("رمضان", setOf("rec.ash_reshteh", "rec.halim_gandom", "rec.ash_mash_shalgham")),
+    MUHARRAM("محرم و نذری", setOf("rec.gheymeh", "rec.adas_polo", "rec.ash_reshteh", "rec.halim_gandom", "rec.sholeh_mashhadi")),
 }
 
 /** Home, recipe list and favourites all read the same evaluated suggestions. */
@@ -71,12 +71,13 @@ class SuggestionsViewModel @Inject constructor(
         combine(state.filterNotNull(), _query, _tag, _tagsById, combine(_dishType, _occasion, ::Pair)) { s, q, tag, tags, (type, occasion) ->
             val key = PersianText.key(q)
             val all = (s.recommendations.main + s.recommendations.excluded + s.recommendations.unsuitable)
-            all.filter { sug ->
+            val matched = all.filter { sug ->
                 (tag == null || tag in tags[sug.recipe.id].orEmpty()) &&
                     (type == null || sug.recipe.dishType == type) &&
                     (occasion == null || sug.recipe.id in occasion.recipeIds) &&
                     (key.isEmpty() || matches(sug, key))
             }
+            if (occasion == null) matched else matched.sortedBy { it.status }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {

@@ -206,9 +206,25 @@ fun SportsScreen(
 fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = hiltViewModel()) {
     val catalog by vm.ingredients.collectAsStateWithLifecycle()
     val ingredients = catalog ?: return
-    val estimate = remember(suggestion, ingredients) { Nutrition.estimate(suggestion, ingredients) }
+    var selectedIds by rememberSaveable(suggestion.recipe.id) { mutableStateOf(arrayListOf<String>()) }
+    val groups = remember(suggestion, ingredients) { Nutrition.groupOptions(suggestion, ingredients) }
+    val groupChoices = selectedIds.mapNotNull { ingredients[it] }.mapNotNull { selected ->
+        selected.parentId?.let { it to selected.id }
+    }.toMap()
+    val estimate = remember(suggestion, ingredients, selectedIds) { Nutrition.estimate(suggestion, ingredients, groupChoices) }
     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
         Text("برآورد ارزش غذایی", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+        for ((group, options) in groups) {
+            if (options.isEmpty()) continue
+            Text("نوع ${group.nameFa} برای برآورد", style = MaterialTheme.typography.titleSmall)
+            ChoiceChips(
+                options.map { it.id to nutritionOptionName(it) },
+                groupChoices[group.id],
+                onSelect = { chosen ->
+                    selectedIds = ArrayList(selectedIds.filter { ingredients[it]?.parentId != group.id } + chosen)
+                },
+            )
+        }
         if (estimate == null) {
             Hint("برآورد در دسترس نیست.")
         } else {
@@ -218,6 +234,15 @@ fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = 
             Hint("منبع مرجع: USDA FoodData Central")
         }
     }
+}
+
+
+private fun nutritionOptionName(ingredient: Ingredient): String = when (ingredient.id) {
+    "ing.ground_beef" -> "گوشت چرخ‌کردهٔ گوساله (۱۵٪ چربی)"
+    "ing.beef_stew" -> "گوشت سردست گوسالهٔ بدون استخوان"
+    "ing.chicken_breast" -> "سینهٔ مرغ بدون پوست و استخوان"
+    "ing.chicken_thigh" -> "ران مرغ بدون پوست و استخوان"
+    else -> ingredient.nameFa
 }
 
 @Composable

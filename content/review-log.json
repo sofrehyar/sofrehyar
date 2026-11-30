@@ -2604,6 +2604,402 @@
         "legal"
       ],
       "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_shalgham_o_sib",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_loobia_sabz_badam",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_bademjan_torobcheh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_kahoo_portaghal",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.barg_mo_panir_o_gerdoo",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.pure_havij_arde",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.gharch_gerdoo_tanuri",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.egg_gol_kalam",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.egg_zorrat_tarkhon",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.egg_lebleboo_panir",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.kuku_shelgham_havij",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.kuku_zorrat_gojefaranghi",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.polo_gharch_gerdoo",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.polo_kadoo_sabz_badem",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.dami_celery_pest",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_e",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.morgh_mosir_va_ablimoo",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.polo_baghali_va_baharat",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.polo_gol_kalam_va_keshmesh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.khorak_morgh_va_ghareghoroot",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.polo_soya_va_zireh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_shalgam_va_anar",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_baghali_va_khiar",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_beet_va_porteghal",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.soop_beet_va_gojeh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.soop_lobia_sabz_va_berenj",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.soop_bamieh_va_gojeh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.tahchin_esfenaj_zereshk",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.koofteh_kadoo_gosht",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.kuku_sibzamini_va_tareh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.kuku_choghondar_va_piyazcheh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.mahi_tanuri_dill_va_sir",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.sandwich_kadoo_va_panir",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.toast_berenj_va_gardoo",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-11-30",
+      "batch": "sofrehyar_11_batch_f",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
     }
   ]
 }

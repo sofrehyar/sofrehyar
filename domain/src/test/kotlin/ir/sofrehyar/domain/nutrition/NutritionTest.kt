@@ -16,6 +16,8 @@ import org.junit.Test
 
 class NutritionTest {
     private val catalog = mapOf(
+        "grp.chicken" to Ingredient("grp.chicken", "مرغ", "cat.meat", Dimension.MASS, isGroup = true),
+        "ing.chicken_breast" to Ingredient("ing.chicken_breast", "سینه مرغ", "cat.meat", Dimension.MASS, parentId = "grp.chicken"),
         "ing.egg" to Ingredient("ing.egg", "تخم‌مرغ", "cat.eggs", Dimension.COUNT, bridge = UnitBridge(gramsPerPiece = 50.0)),
     )
 
@@ -35,6 +37,20 @@ class NutritionTest {
         assertEquals(286.0, four.total.kcal, 0.0001)
         assertEquals(two.portion.protein, four.portion.protein, 0.0001)
         assertEquals(four.total.protein / 4, four.portion.protein, 0.0001)
+    }
+
+    @Test
+    fun ingredientGroupRequiresAnExplicitSupportedMember() {
+        val chicken = RecipeIngredient("grp.chicken", AmountType.EXACT, 200.0, unit = MeasureUnit.GRAM)
+        val suggestion = evaluate(listOf(chicken), 2)
+        assertEquals(
+            listOf("ing.chicken_breast"),
+            Nutrition.groupOptions(suggestion, catalog).getValue(catalog.getValue("grp.chicken")).map { it.id },
+        )
+        assertNull(Nutrition.estimate(suggestion, catalog))
+        assertNull(Nutrition.estimate(suggestion, catalog, mapOf("grp.chicken" to "ing.egg")))
+        val estimate = assertNotNull(Nutrition.estimate(suggestion, catalog, mapOf("grp.chicken" to "ing.chicken_breast")))
+        assertEquals(120.0, estimate.portion.kcal, 0.0001)
     }
 
     @Test
