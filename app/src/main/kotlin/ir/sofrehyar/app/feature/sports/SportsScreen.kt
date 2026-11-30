@@ -1,0 +1,202 @@
+package ir.sofrehyar.app.feature.sports
+
+import android.content.Context
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import ir.sofrehyar.app.feature.recipes.RecipeCard
+import ir.sofrehyar.app.feature.recipes.SuggestionsViewModel
+import ir.sofrehyar.app.ui.components.AppCard
+import ir.sofrehyar.app.ui.components.ChoiceChips
+import ir.sofrehyar.app.ui.components.EmptyState
+import ir.sofrehyar.app.ui.components.Hint
+import ir.sofrehyar.app.ui.components.SecondaryButton
+import ir.sofrehyar.app.ui.components.TopBar
+import ir.sofrehyar.app.ui.theme.Palette
+import ir.sofrehyar.core.common.PersianDigits
+import ir.sofrehyar.core.common.Quantity
+import ir.sofrehyar.domain.model.Ingredient
+import ir.sofrehyar.domain.nutrition.NutrientAmounts
+import ir.sofrehyar.domain.nutrition.Nutrition
+import ir.sofrehyar.domain.nutrition.NutritionEstimate
+import ir.sofrehyar.domain.recommend.Suggestion
+import ir.sofrehyar.domain.repository.CatalogRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlin.math.roundToInt
+
+enum class SportsGoal(val label: String) {
+    GAIN("عضله‌سازی و افزایش حجم"),
+    LOSS("کاهش وزن"),
+    MAINTAIN("حفظ وزن و تناسب اندام"),
+}
+
+class SportsPreferences(context: Context) {
+    private val store = context.getSharedPreferences("sports", Context.MODE_PRIVATE)
+
+    var goal by mutableStateOf(SportsGoal.entries.firstOrNull { it.name == store.getString("goal", null) })
+        private set
+
+    fun choose(value: SportsGoal?) {
+        goal = value
+        store.edit().putString("goal", value?.name).apply()
+    }
+}
+
+@HiltViewModel
+class SportsNutritionViewModel @Inject constructor(catalog: CatalogRepository) : ViewModel() {
+    private val _ingredients = MutableStateFlow<Map<String, Ingredient>?>(null)
+    val ingredients = _ingredients.asStateFlow()
+
+    init {
+        viewModelScope.launch { _ingredients.value = catalog.ingredients().associateBy { it.id } }
+    }
+}
+
+@Composable
+fun SportsHomeCard(goal: SportsGoal?, onOpen: () -> Unit) {
+    AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft, onClick = onOpen) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("بخش ورزشی", style = MaterialTheme.typography.titleSmall, color = Palette.Green)
+                Text(
+                    goal?.label ?: "انتخاب هدف و دیدن پیشنهادهای غذا",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Palette.TextSecondary,
+                )
+            }
+            Text("←", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+        }
+    }
+}
+
+@Composable
+fun SportsScreen(
+    preferences: SportsPreferences,
+    onBack: () -> Unit,
+    onOpenRecipe: (String) -> Unit,
+    suggestions: SuggestionsViewModel = hiltViewModel(),
+    nutrition: SportsNutritionViewModel = hiltViewModel(),
+) {
+    val state by suggestions.state.collectAsStateWithLifecycle()
+    val catalog by nutrition.ingredients.collectAsStateWithLifecycle()
+    val goal = preferences.goal
+    Column(Modifier.fillMaxSize()) {
+        TopBar("بخش ورزشی", onBack)
+        val current = state
+        val ingredients = catalog
+        val ranked = remember(current, ingredients, goal) {
+            if (current == null || ingredients == null || goal == null) emptyList()
+            else current.recommendations.main
+                .map { it to Nutrition.estimate(it, ingredients) }
+                .sortedWith(compareBy<Pair<Suggestion, NutritionEstimate?>> { it.first.status.ordinal }.thenBy {
+                    val portion = it.second?.portion
+                    when (goal) {
+                        SportsGoal.GAIN -> portion?.protein?.unaryMinus() ?: Double.POSITIVE_INFINITY
+                        SportsGoal.LOSS -> portion?.kcal ?: Double.POSITIVE_INFINITY
+                        SportsGoal.MAINTAIN -> 0.0
+                    }
+                })
+        }
+        LazyColumn(
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            item {
+                AppCard {
+                    Text("هدف دلخواه شما", style = MaterialTheme.typography.titleMedium)
+                    ChoiceChips(SportsGoal.entries.map { it to it.label }, goal, preferences::choose, filled = true)
+                    Hint("این انتخاب ترتیب پیشنهادها را تغییر می‌دهد. مقادیر غذایی برآورد دستور پخت هستند.")
+                    if (goal != null) {
+                        SecondaryButton("خاموش‌کردن بخش ورزشی", { preferences.choose(null) }, Modifier.fillMaxWidth())
+                    }
+                }
+            }
+            if (goal != null) {
+                when {
+                    current == null || ingredients == null -> item {
+                        Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                    ranked.isEmpty() -> item {
+                        EmptyState("پیشنهادی پیدا نشد", "با ثبت مواد موجود در خانه، غذاهای قابل تهیه اینجا نمایش داده می‌شوند.")
+                    }
+                    else -> items(ranked, key = { it.first.recipe.id }) { (suggestion, estimate) ->
+                        AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
+                            Text("ورزشی", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
+                            val portion = estimate?.portion
+                            if (portion != null) {
+                                Hint(
+                                    when (goal) {
+                                        SportsGoal.GAIN -> "پروتئین تقریبی هر سهم: ${grams(portion.protein)}"
+                                        SportsGoal.LOSS -> "انرژی تقریبی هر سهم: ${kcal(portion.kcal)}"
+                                        SportsGoal.MAINTAIN -> suggestion.status.faLabel
+                                    },
+                                )
+                            }
+                            RecipeCard(suggestion, { onOpenRecipe(suggestion.recipe.id) })
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = hiltViewModel()) {
+    val catalog by vm.ingredients.collectAsStateWithLifecycle()
+    val ingredients = catalog ?: return
+    val estimate = remember(suggestion, ingredients) { Nutrition.estimate(suggestion, ingredients) }
+    AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
+        Text("برآورد ارزش غذایی", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+        if (estimate == null) {
+            Hint("برآورد در دسترس نیست.")
+        } else {
+            NutrientColumn("هر سهم", estimate.portion)
+            NutrientColumn("کل غذا برای ${PersianDigits.toPersian(estimate.servings)} نفر", estimate.total)
+            Hint("برآورد بر اساس مقدار مواد این دستور است. برای مقدارهای بازه‌ای، حد پایین حساب می‌شود. مواد اختیاری و ادویهٔ بدون مقدار در برآورد لحاظ نشده‌اند.")
+            Hint("منبع مرجع: USDA FoodData Central")
+        }
+    }
+}
+
+@Composable
+private fun NutrientColumn(title: String, values: NutrientAmounts) {
+    Text(title, style = MaterialTheme.typography.titleSmall)
+    Text("انرژی: ${kcal(values.kcal)}")
+    Text("پروتئین: ${grams(values.protein)}")
+    Text("چربی: ${grams(values.fat)}")
+    Text("کربوهیدرات: ${grams(values.carbohydrates)}")
+    values.fiber?.let { Text("فیبر: ${grams(it)}") }
+    values.saturatedFat?.let { Text("چربی اشباع: ${grams(it)}") }
+}
+
+private fun grams(value: Double) = "${Quantity.formatAmount(value)} گرم"
+private fun kcal(value: Double) = "${PersianDigits.toPersian(value.roundToInt())} کیلوکالری"

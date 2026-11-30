@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.sofrehyar.app.R
+import ir.sofrehyar.app.feature.sports.SportsNutritionPanel
 import ir.sofrehyar.app.feature.inventory.SectionHeader
 import ir.sofrehyar.app.feature.inventory.fieldColors
 import ir.sofrehyar.app.ui.components.AppCard
@@ -92,6 +93,7 @@ fun HomeScreen(
     onAtHand: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     vm: SuggestionsViewModel = hiltViewModel(),
+    sportsCard: (@Composable () -> Unit)? = null,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     var pickServings by remember { mutableStateOf(false) }
@@ -128,6 +130,7 @@ fun HomeScreen(
             if (contentError != null) {
                 item { AppCard(background = Palette.RedBg, border = Palette.RedBorder) { Text(contentError, color = Palette.RedText) } }
             }
+            if (sportsCard != null) item(key = "sports", content = { sportsCard() })
             if (s.inventoryIsEmpty) {
                 item {
                     EmptyState(
@@ -388,6 +391,7 @@ fun RecipeDetailScreen(
     onReport: (String) -> Unit,
     vm: RecipeDetailViewModel = hiltViewModel(),
     picked: Set<String>? = null,
+    sportsNutrition: Boolean = false,
 ) {
     LaunchedEffect(recipeId, picked) { vm.load(recipeId, picked) }
     val s by vm.state.collectAsStateWithLifecycle()
@@ -466,6 +470,7 @@ fun RecipeDetailScreen(
             }
 
             if (picked != null) Hint("بر اساس مواد انتخاب‌شده در دم‌دستی‌ها")
+            if (sportsNutrition && sug != null) SportsNutritionPanel(sug)
             SectionHeader("مواد لازم")
             AppCard {
                 val lines = sug?.lines.orEmpty()

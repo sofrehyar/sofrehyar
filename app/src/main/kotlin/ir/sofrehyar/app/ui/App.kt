@@ -54,6 +54,9 @@ import androidx.compose.ui.platform.LocalContext
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.PrimaryButton
 import ir.sofrehyar.app.ui.components.TopBar
+import ir.sofrehyar.app.feature.sports.SportsHomeCard
+import ir.sofrehyar.app.feature.sports.SportsPreferences
+import ir.sofrehyar.app.feature.sports.SportsScreen
 import ir.sofrehyar.app.ui.theme.Palette
 import kotlinx.coroutines.launch
 
@@ -70,11 +73,12 @@ sealed interface Route {
     data object AddItem : Route
     data object QuickPick : Route
     data object AtHand : Route
+    data object Sports : Route
     data object Settings : Route
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
-    data class RecipeDetail(val id: String, val picked: Set<String>? = null) : Route
+    data class RecipeDetail(val id: String, val picked: Set<String>? = null, val sports: Boolean = false) : Route
 
     /** Compact string form so the back stack survives rotation and process death. */
     fun encode(): String = when (this) {
@@ -82,11 +86,12 @@ sealed interface Route {
         AddItem -> "add"
         QuickPick -> "quick"
         AtHand -> "athand"
+        Sports -> "sports"
         Settings -> "settings"
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
-        is RecipeDetail -> picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
+        is RecipeDetail -> if (sports) "recipe-sports:$id" else picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
     }
 
     companion object {
@@ -95,7 +100,9 @@ sealed interface Route {
             s == "add" -> AddItem
             s == "quick" -> QuickPick
             s == "athand" -> AtHand
+            s == "sports" -> Sports
             s == "settings" -> Settings
+            s.startsWith("recipe-sports:") -> RecipeDetail(s.removePrefix("recipe-sports:"), sports = true)
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
             s == "expiring" -> Expiring
             s == "review" -> Review
@@ -125,6 +132,7 @@ fun App() {
     val scope = rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current
+    val sportsPreferences = remember(context) { SportsPreferences(context) }
 
     fun push(r: Route) { stack.add(r) }
     fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
@@ -209,6 +217,7 @@ fun App() {
                                     onAddItem = { push(Route.AddItem) },
                                     onQuickPick = { push(Route.QuickPick) },
                                     onAtHand = { push(Route.AtHand) },
+                                    sportsCard = { SportsHomeCard(sportsPreferences.goal) { push(Route.Sports) } },
                                     onOpenSettings = { push(Route.Settings) },
                                     contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
                                 )
@@ -222,6 +231,11 @@ fun App() {
                     }
                     entry<Route.AddItem> {
                         AddItemScreen(onDone = { pop() }, onQuickPick = { pop(); push(Route.QuickPick) })
+                    }
+                    entry<Route.Sports> {
+                        SportsScreen(sportsPreferences, onBack = { pop() }, onOpenRecipe = { id ->
+                            push(Route.RecipeDetail(id, sports = true))
+                        })
                     }
                     entry<Route.Settings> { SettingsScreen(onBack = { pop() }) }
                     entry<Route.AtHand> {
@@ -256,6 +270,7 @@ fun App() {
                         RecipeDetailScreen(
                             key.id,
                             picked = key.picked,
+                            sportsNutrition = key.sports,
                             onBack = { pop() },
                             onCook = appVm::cook,
                             onReport = { name -> reportRecipe(context, name) },
