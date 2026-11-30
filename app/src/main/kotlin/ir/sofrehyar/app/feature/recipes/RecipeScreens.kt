@@ -20,6 +20,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -249,17 +253,7 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 listOf<Pair<String?, String>>(null to "همه", RecipeRules.TAG_QUICK to "سریع", RecipeRules.TAG_ECONOMICAL to "اقتصادی", RecipeRules.TAG_VEGETARIAN to "گیاهی"),
                 tag, vm::setTag, filled = true,
             )
-            ChoiceChips(
-                listOf<Pair<RecipeOccasion?, String>>(null to "همهٔ مناسبت‌ها") +
-                    RecipeOccasion.entries.map { it to it.label },
-                occasion, vm::setOccasion,
-            )
-            occasion?.let { selected ->
-                AppCard {
-                    Text(selected.label, style = MaterialTheme.typography.titleMedium, color = Palette.Green)
-                    Text("پیشنهاد غذا برای ${selected.label}", style = MaterialTheme.typography.bodySmall)
-                }
-            }
+            OccasionFilter(occasion, vm::setOccasion)
             // Dish type: a second, scrollable row; tapping the chosen one again shows all.
             ChoiceChips(
                 listOf<Pair<String?, String>>(null to "همه غذاها") + RecipeRules.DISH_TYPES.map { it to it },
@@ -274,6 +268,11 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (occasion != null) {
+                    item(key = "occasion-header") {
+                        OccasionHeader(requireNotNull(occasion), list.count { it.status == RecipeStatus.READY })
+                    }
+                }
                 item {
                     Text(
                         if (query.isNotBlank()) "${PersianDigits.toPersian(list.size)} نتیجه برای «${query.trim()}»"
@@ -283,6 +282,74 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 }
                 items(list, key = { it.recipe.id }) { s -> RecipeCard(s, { onOpenRecipe(s.recipe.id) }) }
             }
+        }
+    }
+}
+
+@Composable
+private fun OccasionFilter(occasion: RecipeOccasion?, onSelect: (RecipeOccasion?) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        FilterChip(
+            selected = occasion != null,
+            onClick = { expanded = true },
+            modifier = Modifier.heightIn(min = TouchTarget),
+            label = { Text(occasion?.label ?: "مناسبتی‌ها") },
+            leadingIcon = {
+                Icon(
+                    painterResource(R.drawable.ic_calendar),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+            },
+            colors = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = Palette.GreenSoft,
+                selectedLabelColor = Palette.Green,
+                selectedLeadingIconColor = Palette.Green,
+            ),
+        )
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            val options = listOf<RecipeOccasion?>(null) + RecipeOccasion.entries
+            options.forEach { option ->
+                val selected = option == occasion
+                val label = option?.label ?: "همهٔ مناسبت‌ها"
+                DropdownMenuItem(
+                    text = { Text(if (selected) "✓ $label" else label) },
+                    modifier = Modifier.semantics {
+                        stateDescription = if (selected) "انتخاب شده" else "انتخاب نشده"
+                    },
+                    onClick = {
+                        onSelect(option)
+                        expanded = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OccasionHeader(occasion: RecipeOccasion, cookableCount: Int) {
+    AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    occasion.label, Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium, color = Palette.Green,
+                )
+                Text(
+                    "${PersianDigits.toPersian(cookableCount)} غذا با موجودی خانه قابل تهیه است",
+                    style = MaterialTheme.typography.bodySmall, color = Palette.Green,
+                )
+            }
+            Icon(
+                painterResource(
+                    if (occasion == RecipeOccasion.MUHARRAM) R.drawable.ic_cooking_pot else R.drawable.ic_calendar,
+                ),
+                contentDescription = null,
+                modifier = Modifier.size(36.dp),
+                tint = Palette.Green,
+            )
         }
     }
 }
@@ -405,7 +472,12 @@ fun RecipeDetailScreen(
                 val staples = lines.filter { it.status == LineStatus.Staple }
                 lines.filter { it.status != LineStatus.Staple }.forEachIndexed { i, line ->
                     if (i > 0) HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
-                    IngredientLine(line, onHave = if (picked == null) vm::markHave else null)
+                    val onHave: ((String) -> Unit)? = if (picked == null) {
+                        { ingredientId -> vm.markHave(ingredientId) }
+                    } else {
+                        null
+                    }
+                    IngredientLine(line, onHave = onHave)
                 }
                 if (staples.isNotEmpty()) {
                     HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
@@ -429,6 +501,7 @@ fun RecipeDetailScreen(
                 }
             }
             recipe.tips?.let { AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) { Text("نکته: $it", style = MaterialTheme.typography.bodyMedium, color = Palette.Green) } }
+            sug?.let { RecipeSharing(it) }
             Text(
                 "این رسپی ایراد دارد؟ به ما بگویید",
                 Modifier.heightIn(min = TouchTarget).clickable(role = Role.Button) { onReport(recipe.nameFa) }.padding(vertical = 12.dp),
@@ -466,7 +539,9 @@ private fun IngredientLine(line: LineResult, onHave: ((String) -> Unit)?) {
         LineStatus.Enough -> "✓ موجود" to Palette.Green
         LineStatus.Unknown -> "؟ مقدار را بررسی کنید" to Palette.BlueText
         is LineStatus.Short -> (st.missing?.let { "! ${it.format()} کم دارید" } ?: "! کم دارید") to Palette.AmberText
-        LineStatus.Missing -> "– در موجودی ثبت نشده" to Palette.RedText
+        LineStatus.Missing -> (
+            if (onHave == null) "– در دم‌دستی‌ها انتخاب نشده" else "– در موجودی ثبت نشده"
+        ) to Palette.RedText
         is LineStatus.Substituted -> "به‌جایش: ${st.rule.effectNote}" to Palette.AmberText
         LineStatus.Optional -> "اختیاری" to Palette.TextSecondary
         LineStatus.Staple -> "همیشه موجود" to Palette.TextSecondary

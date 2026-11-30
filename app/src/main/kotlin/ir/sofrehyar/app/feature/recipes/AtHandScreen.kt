@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -67,12 +68,16 @@ class AtHandViewModel @Inject constructor(
     private val catalog: CatalogRepository,
     private val inventory: InventoryRepository,
     private val manager: InventoryManager,
+    private val savedState: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val _state = MutableStateFlow(AtHandState())
+    private val _state = MutableStateFlow(
+        AtHandState(picked = savedState.get<ArrayList<String>>(PICKED_KEY).orEmpty().toSet()),
+    )
     val state: StateFlow<AtHandState> = _state.asStateFlow()
     private var job: Job? = null
 
     init {
+        calculateResults(_state.value.picked)
         viewModelScope.launch {
             val names = catalog.ingredients().associate { it.id to it.nameFa }
             val groups = QuickPick.GROUPS.map { g ->
@@ -83,19 +88,31 @@ class AtHandViewModel @Inject constructor(
     }
 
     fun toggle(id: String) {
-        _state.update { s -> s.copy(picked = if (id in s.picked) s.picked - id else s.picked + id, addedCount = null, results = null) }
-        val picked = _state.value.picked
+        val previous = _state.value.picked
+        val picked = if (id in previous) previous - id else previous + id
+        savedState[PICKED_KEY] = ArrayList(picked)
+        _state.update { it.copy(picked = picked, addedCount = null, results = null) }
+        calculateResults(picked)
+    }
+
+    private fun calculateResults(picked: Set<String>) {
         job?.cancel()
+        if (picked.isEmpty()) return
         job = viewModelScope.launch {
-            val r = if (picked.isEmpty()) null else service.tryWith(picked).main
-            _state.update { it.copy(results = r) }
+            val results = service.tryWith(picked).main
+            _state.update { if (it.picked == picked) it.copy(results = results) else it }
         }
     }
 
     /** Optional: keep the ticked items in the inventory too (amounts unknown). */
     fun addToInventory() = viewModelScope.launch {
-        val n = QuickPick.addAll(_state.value.picked, manager, catalog, inventory)
-        _state.update { it.copy(addedCount = n) }
+        val picked = _state.value.picked
+        val n = QuickPick.addAll(picked, manager, catalog, inventory)
+        _state.update { if (it.picked == picked) it.copy(addedCount = n) else it }
+    }
+
+    private companion object {
+        const val PICKED_KEY = "at_hand_ingredients"
     }
 }
 
