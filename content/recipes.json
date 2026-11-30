@@ -1,5 +1,5 @@
 {
-  "contentVersion": 6,
+  "contentVersion": 7,
   "_comment": "بانک رسپی. همه رسپی‌ها پیش‌نویس‌اند تا صاحب محصول بپزد و تأیید کند؛ مقدار ادویه‌ها راهنماست و از موجودی کم نمی‌شود.",
   "recipes": [
     {
@@ -17117,6 +17117,1117 @@
         },
         {
           "text": "کمی دارچین، فلفل و نمک اضافه کنید و خوراک را در ظرف گود بکشید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.ash_mash_shalgham",
+      "nameFa": "آش ماش و شلغم",
+      "summary": "آش ماش و شلغم با برنج و سبزی آش.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "آش",
+      "ingredients": [
+        {
+          "id": "ing.mung_bean",
+          "q": 160,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.turnip",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.rice",
+          "q": 60,
+          "unit": "g"
+        },
+        {
+          "id": "ing.ash_herbs",
+          "q": 240,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 1600,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ماش را بشویید و ۲ ساعت در آب خیس کنید. آب خیساندن را دور بریزید. برنج را جداگانه بشویید. شلغم را پوست بگیرید و نگینی خرد کنید."
+        },
+        {
+          "text": "پیاز خردشده را در روغن با زردچوبه تفت دهید. ماش و آب را اضافه کنید و بعد از جوشیدن با شعله ملایم بپزید.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "برنج و شلغم را اضافه کنید و در قابلمه را نیمه‌باز بگذارید تا هر دو نرم شوند.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "سبزی خردشده را بریزید و بگذارید بجوشد تا کاملاً بپزد و آش لعاب پیدا کند. نمک و فلفل را تنظیم کنید.",
+          "timerMinutes": 15
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 40,
+      "advancePrepMinutes": 120
+    },
+    {
+      "id": "rec.soup_jo_limo",
+      "nameFa": "سوپ جو و لیمو با جعفری",
+      "summary": "سوپ جو با جعفری، کرفس و آب‌لیموی تازه.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.barley",
+          "q": 140,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.celery",
+          "q": 120,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 45,
+          "unit": "g"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 1500,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 35,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "جو را بشویید. هویج، پیاز و کرفس را نگینی خرد کنید."
+        },
+        {
+          "text": "پیاز و کرفس را در روغن تفت دهید و وقتی پیاز شفاف شد، آب و جو را اضافه کنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "سوپ را به جوش برسانید. شعله را کم کنید و هر چند دقیقه هم بزنید تا جو نرم شود. هویج را در یک‌سوم پایانی زمان اضافه کنید.",
+          "timerMinutes": 48
+        },
+        {
+          "text": "جعفری خردشده را بریزید و چند دقیقه بجوشانید. آب‌لیمو و نمک و فلفل را در پایان اضافه کنید.",
+          "timerMinutes": 5
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 45
+    },
+    {
+      "id": "rec.soup_tomato_lentil",
+      "nameFa": "سوپ عدس و گوجه با زیره",
+      "summary": "سوپ نیمه‌پوره‌شدهٔ عدس با گوجه و زیره.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 28,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.lentil",
+          "q": 170,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.water",
+          "q": 1150,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را پاک کنید، بشویید و ۱ ساعت در آب خیس کنید. آب خیساندن را دور بریزید. گوجه‌ها را درشت و پیاز و سیر را ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید. سیر، زیره و گوجه را اضافه کنید و هم بزنید تا گوجه کمی آب بیندازد.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "عدس و آب را اضافه کنید. بعد از جوشیدن، حرارت را متوسط کنید تا عدس نرم شود.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "بخشی از سوپ را با پشت ملاقه له کنید و به قابلمه برگردانید. نمک و فلفل را تنظیم کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.polo_shivid_morgh",
+      "nameFa": "شویدپلو با مرغ ریش‌ریش",
+      "summary": "برنج شویددار همراه با مرغ پخته و پیاز داغ.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "difficulty": "MEDIUM",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 320,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.chicken_breast",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.dill",
+          "q": 90,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج و شوید را بشویید و شوید را خرد کنید. پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "مرغ را با پیاز، زردچوبه، فلفل و آب در قابلمه‌ای جدا بپزید تا کاملاً بپزد و مرکز ضخیم‌ترین قسمت آن به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 28
+        },
+        {
+          "text": "در همان زمان، برنج را در آب جوش و کمی نمک نیم‌پز کنید و آبکش کنید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "کمی روغن در قابلمه بریزید. برنج و شوید را لایه‌لایه بریزید. بعد از بلندشدن بخار، شعله را کم کنید تا برنج دم بکشد.",
+          "timerMinutes": 28
+        },
+        {
+          "text": "مرغ پخته را ریش‌ریش کنید و همراه کمی از آب مرغ روی شویدپلو بریزید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.dami_bulgur_bademjan",
+      "nameFa": "دمی بلغور و بادمجان",
+      "summary": "بلغور و بادمجان با پیاز و گوجهٔ تفت‌داده.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 28,
+      "difficulty": "EASY",
+      "dishType": "دمی",
+      "ingredients": [
+        {
+          "id": "ing.bulgur",
+          "q": 260,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.eggplant",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 500,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بلغور را بشویید. بادمجان و گوجه را جداگانه نگینی و پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن با زردچوبه تفت دهید. بادمجان را اضافه کنید و هم بزنید تا کمی نرم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "گوجه، بلغور، آب، نمک و فلفل را اضافه کنید. بعد از جوشیدن، در قابلمه را بگذارید و شعله را کم کنید تا بلغور نرم و آب جذب شود.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "شعله را خاموش کنید. چند دقیقه در قابلمه را بسته نگه دارید، سپس دمی را با چنگال زیرورو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.dami_shivid_nokhodfarangi",
+      "nameFa": "دمی شوید و نخودفرنگی",
+      "summary": "کتهٔ شویددار با نخودفرنگی و پیاز تفت‌داده.",
+      "servings": 4,
+      "prepMinutes": 8,
+      "cookMinutes": 32,
+      "difficulty": "EASY",
+      "dishType": "دمی",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.peas",
+          "q": 210,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.dill",
+          "q": 75,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 570,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج و شوید را بشویید و شوید را خرد کنید. پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در قابلمه با روغن و کمی زردچوبه تفت دهید. نخودفرنگی را اضافه کنید و هم بزنید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "برنج، آب، شوید و نمک را اضافه کنید و بگذارید آب به جوش برسد و تا سطح برنج پایین برود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "در قابلمه را بگذارید و شعله را کم کنید تا برنج نرم و دم‌کشیده شود.",
+          "timerMinutes": 18
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.kofteh_bulgur_tarragon",
+      "nameFa": "کوفتهٔ بلغور و ترخون",
+      "summary": "کوفتهٔ گوشت و بلغور با ترخون در سس گوجه.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 45,
+      "difficulty": "MEDIUM",
+      "dishType": "کتلت و کوفته",
+      "ingredients": [
+        {
+          "id": "grp.ground_meat",
+          "q": 400,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bulgur",
+          "q": 95,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tarragon",
+          "q": 18,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 640,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بلغور را بشویید و با بخشی از آب بپزید تا نرم شود. اگر آب اضافه ماند، آن را بگیرید.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "نیمی از پیاز را رنده کنید و آبش را بگیرید. بلغور ولرم، گوشت، پیاز رنده‌شده، ترخون خردشده، تخم‌مرغ، نمک و فلفل را مخلوط کنید و کوفته‌های کوچک بسازید."
+        },
+        {
+          "text": "نیمهٔ دیگر پیاز را خرد کنید و در روغن با زردچوبه تفت دهید. رب را اضافه کنید و پس از کمی تفت، بقیهٔ آب را بریزید تا سس بجوشد.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "کوفته‌ها را در سس بچینید و روی شعلهٔ ملایم بپزید تا کاملاً بپزند و دمای مرکز به ۷۱ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 26
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.kofteh_morgh_jo",
+      "nameFa": "کوفتهٔ مرغ و جو دوسر",
+      "summary": "گلوله‌های مرغ و جو دوسر در سس هویج.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "کتلت و کوفته",
+      "ingredients": [
+        {
+          "id": "ing.chicken_breast",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.oat",
+          "q": 60,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 450,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سینهٔ مرغ را ریز چرخ کنید. نیمی از پیاز را رنده کنید و آب آن را بگیرید."
+        },
+        {
+          "text": "مرغ، جو دوسر، پیاز رنده‌شده، نمک و فلفل را مخلوط کنید و گلوله‌های کوچک هم‌اندازه بسازید."
+        },
+        {
+          "text": "بقیهٔ پیاز و هویج خردشده را در روغن تفت دهید. رب و آب را اضافه کنید و بگذارید سس بجوشد.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "کوفته‌ها را در سس بچینید و روی شعلهٔ ملایم بپزید تا مرغ کاملاً بپزد و دمای مرکز هر کوفته به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 22
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.salad_golkalam_laboo",
+      "nameFa": "سالاد گل‌کلم و لبو با شوید",
+      "summary": "گل‌کلم پخته و لبو با شوید تازه و چاشنی سرکه.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 38,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.cauliflower",
+          "q": 460,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.beet",
+          "q": 340,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.dill",
+          "q": 35,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vinegar",
+          "q": 22,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 25,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لبو را بشویید و در آب بپزید تا چنگال در آن فرو برود. پس از اینکه دمایش پایین آمد، پوست بگیرید و نگینی ببرید.",
+          "timerMinutes": 35
+        },
+        {
+          "text": "هم‌زمان، گل‌کلم را به گلچه تقسیم کنید و در قابلمهٔ جداگانه بخارپز کنید تا کمی نرم شود. بگذارید بخارش خارج شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "شوید را ریز خرد کنید و با سرکه، روغن، کمی نمک و فلفل مخلوط کنید."
+        },
+        {
+          "text": "گل‌کلم و لبو را کنار هم بچینید و چاشنی را روی آن‌ها بریزید. در صورت تمایل گردوی خردشده اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.salad_nokhod_gerdoo",
+      "nameFa": "سالاد نخود و گردو",
+      "summary": "نخود پخته، خیار و جعفری با چاشنی آب‌لیمو و گردو.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 10,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.chickpea",
+          "q": 210,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cucumber",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 55,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 35,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 30,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "نخود خشک را از شب قبل در آب خیس کنید. آب خیساندن را دور بریزید و نخود را بشویید."
+        },
+        {
+          "text": "نخود را با آب تازه بجوشانید و سپس روی شعلهٔ متوسط بپزید تا کاملاً نرم شود و مغز سفت نداشته باشد.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "آب نخود را بگیرید. خیار را نگینی و جعفری و گردو را خرد کنید."
+        },
+        {
+          "text": "همه را با آب‌لیمو، روغن، نمک و فلفل مخلوط کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 60,
+      "advancePrepMinutes": 480
+    },
+    {
+      "id": "rec.salad_morgh_dill",
+      "nameFa": "سالاد مرغ و خیار با شوید",
+      "summary": "مرغ پخته، خیار و شوید با چاشنی ماست و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 13,
+      "cookMinutes": 24,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.chicken_breast",
+          "q": 430,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cucumber",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 150,
+          "unit": "g"
+        },
+        {
+          "id": "ing.dill",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 18,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سینهٔ مرغ را با پیاز دو نیم شده، آب و کمی نمک بپزید تا مرغ کاملاً بپزد و ضخیم‌ترین بخش آن به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 24
+        },
+        {
+          "text": "خیار شسته را نگینی و شوید را خرد کنید. ماست، آب‌لیمو و فلفل را هم بزنید."
+        },
+        {
+          "text": "مرغ پخته را خرد کنید. آن را در ظرف کم‌عمق پهن کنید و در یخچال بگذارید تا خنک شود، سپس با خیار و شوید مخلوط کنید.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "چاشنی ماست را روی سالاد بریزید و همان موقع سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 15
+    },
+    {
+      "id": "rec.pish_ghaza_yogurt_carrot",
+      "nameFa": "ماست و هویج تفت‌داده",
+      "summary": "ماست با هویج تفت‌داده، سیر و شوید.",
+      "servings": 4,
+      "prepMinutes": 8,
+      "cookMinutes": 9,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.carrot",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.dill",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 12,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "هویج را پوست بگیرید و درشت رنده کنید. شوید شسته را خرد کنید."
+        },
+        {
+          "text": "هویج را با روغن روی حرارت متوسط تفت دهید تا نرم شود و آب تابه بخار شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "هویج را از تابه بیرون بیاورید تا دمایش پایین بیاید. سیر را رنده کنید و همراه ماست، شوید، نمک و فلفل هم بزنید."
+        },
+        {
+          "text": "هویج را با چاشنی مخلوط کنید و در ظرف سرو بکشید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.borani_golkalam",
+      "nameFa": "بورانی گل‌کلم",
+      "summary": "گل‌کلم برشته با ماست، سیر و نعناع خشک.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 23,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.cauliflower",
+          "q": 550,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۲۱۰ درجهٔ سانتی‌گراد گرم کنید. گل‌کلم را بشویید، خشک کنید و به گلچه‌های کوچک تقسیم کنید."
+        },
+        {
+          "text": "گلچه‌ها را با روغن و کمی نمک مخلوط کنید و در یک لایه روی سینی فر بریزید. تا نرم‌شدن و طلایی‌شدن لبه‌ها بپزید.",
+          "timerMinutes": 21
+        },
+        {
+          "text": "سیر رنده‌شده را با ماست، کمی نعناع خشک و فلفل هم بزنید."
+        },
+        {
+          "text": "وقتی گل‌کلم دیگر بخار نداشت، آن را روی ماست بریزید و سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khurak_morgh_laboo",
+      "nameFa": "خوراک مرغ و لبو با آب‌غوره",
+      "summary": "مرغ تابه‌ای و لبو با پیاز نرم‌شده و آب‌غوره.",
+      "servings": 4,
+      "prepMinutes": 14,
+      "cookMinutes": 40,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.chicken_thigh",
+          "q": 630,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.beet",
+          "q": 320,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 35,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 300,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لبو را پوست بگیرید و به برش‌های نازک ببرید. پیاز را خلالی کنید."
+        },
+        {
+          "text": "پیاز را در روغن با زردچوبه تفت دهید. تکه‌های مرغ را اضافه کنید و هر طرف را کمی تفت دهید.",
+          "timerMinutes": 9
+        },
+        {
+          "text": "لبو و آب را اضافه کنید و در تابه را بگذارید. بپزید تا لبو نرم و مرغ کاملاً پخته شود و ضخیم‌ترین بخش مرغ به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "آب‌غوره، نمک و فلفل را اضافه کنید و سس را چند دقیقه بدون در بجوشانید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khurak_sibzamini_shirin_kashk",
+      "nameFa": "خوراک سیب‌زمینی شیرین و کشک",
+      "summary": "تکه‌های برشتهٔ سیب‌زمینی شیرین با کشک جوشانده و پیاز داغ.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.sweet_potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.kashk",
+          "q": 130,
+          "unit": "ml",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.water",
+          "q": 100,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 20,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۲۰۰ درجهٔ سانتی‌گراد گرم کنید. سیب‌زمینی شیرین را پوست بگیرید و نگینی درشت ببرید."
+        },
+        {
+          "text": "سیب‌زمینی را با نیمی از روغن مخلوط کنید و روی سینی بپزید تا نرم و کناره‌ها برشته شوند.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "هم‌زمان پیاز خلالی را در بقیهٔ روغن تفت دهید. کشک را با آب رقیق کنید و جداگانه روی شعلهٔ ملایم به جوش برسانید و ۱۰ دقیقه بجوشانید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "روی سیب‌زمینی کشک جوشانده، پیاز، فلفل، نعناع خشک و در صورت تمایل گردوی خردشده بریزید."
         }
       ],
       "reviewLevel": "TEXT_REVIEWED"

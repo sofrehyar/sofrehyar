@@ -13,11 +13,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +39,7 @@ import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.components.TopBar
 import ir.sofrehyar.app.ui.theme.Palette
 import ir.sofrehyar.core.common.PersianDigits
+import ir.sofrehyar.core.common.PersianText
 import ir.sofrehyar.core.common.Quantity
 import ir.sofrehyar.domain.model.Ingredient
 import ir.sofrehyar.domain.nutrition.NutrientAmounts
@@ -105,6 +108,8 @@ fun SportsScreen(
 ) {
     val state by suggestions.state.collectAsStateWithLifecycle()
     val catalog by nutrition.ingredients.collectAsStateWithLifecycle()
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
     val goal = preferences.goal
     Column(Modifier.fillMaxSize()) {
         TopBar("بخش ورزشی", onBack)
@@ -123,6 +128,12 @@ fun SportsScreen(
                     }
                 })
         }
+        val visible = if (showAll && current != null && ingredients != null) {
+            val key = PersianText.key(query)
+            current.byId.values
+                .filter { key.isEmpty() || PersianText.matchScore(key, PersianText.key(it.recipe.nameFa)) > 0 }
+                .map { it to Nutrition.estimate(it, ingredients) }
+        } else ranked
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -131,27 +142,49 @@ fun SportsScreen(
                 AppCard {
                     Text("هدف دلخواه شما", style = MaterialTheme.typography.titleMedium)
                     ChoiceChips(SportsGoal.entries.map { it to it.label }, goal, preferences::choose, filled = true)
-                    Hint("این انتخاب ترتیب پیشنهادها را تغییر می‌دهد. مقادیر غذایی برآورد دستور پخت هستند.")
+                    Hint(
+                        when (goal) {
+                            SportsGoal.GAIN -> "در هر گروه از غذاهای قابل تهیه، پروتئین بیشتر هر سهم اولویت دارد."
+                            SportsGoal.LOSS -> "در هر گروه از غذاهای قابل تهیه، انرژی کمتر هر سهم اولویت دارد."
+                            SportsGoal.MAINTAIN -> "ترتیب پیشنهادها بر اساس موجودی، زمان و تنوع غذاست."
+                            null -> "برای دیدن پیشنهادهای ورزشی یک هدف انتخاب کنید."
+                        },
+                    )
                     if (goal != null) {
+                        SecondaryButton(
+                            if (showAll) "دیدن پیشنهادهای ورزشی" else "برآورد ارزش غذایی دستورها",
+                            { showAll = !showAll },
+                            Modifier.fillMaxWidth(),
+                        )
                         SecondaryButton("خاموش‌کردن بخش ورزشی", { preferences.choose(null) }, Modifier.fillMaxWidth())
                     }
                 }
             }
             if (goal != null) {
+                if (showAll) item {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        label = { Text("جست‌وجوی نام غذا") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 when {
                     current == null || ingredients == null -> item {
                         Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
                         }
                     }
-                    ranked.isEmpty() -> item {
-                        EmptyState("پیشنهادی پیدا نشد", "با ثبت مواد موجود در خانه، غذاهای قابل تهیه اینجا نمایش داده می‌شوند.")
+                    visible.isEmpty() -> item {
+                        if (showAll) EmptyState("دستوری پیدا نشد", "نام دیگری امتحان کنید.")
+                        else EmptyState("پیشنهادی پیدا نشد", "با ثبت مواد موجود در خانه، غذاهای قابل تهیه اینجا نمایش داده می‌شوند.")
                     }
-                    else -> items(ranked, key = { it.first.recipe.id }) { (suggestion, estimate) ->
+                    else -> items(visible, key = { it.first.recipe.id }) { (suggestion, estimate) ->
                         AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
-                            Text("ورزشی", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
                             val portion = estimate?.portion
-                            if (portion != null) {
+                            if (!showAll && portion != null) {
+                                Text("ورزشی", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
                                 Hint(
                                     when (goal) {
                                         SportsGoal.GAIN -> "پروتئین تقریبی هر سهم: ${grams(portion.protein)}"
