@@ -169,13 +169,13 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel()) 
             Text("درباره سفره‌یار", Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             AppCard {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("سفره‌یار بدون اینترنت کار می‌کند. ثبت‌نام و تبلیغ ندارد و هیچ اطلاعاتی از گوشی شما بیرون نمی‌رود.", style = MaterialTheme.typography.bodyMedium)
+                    Text("سفره‌یار آفلاین کار می‌کند و ثبت‌نام و تبلیغ ندارد. کارت کاسهٔ همسایه روی گوشی ساخته می‌شود و با انتخاب شما به برنامهٔ مقصد داده می‌شود.", style = MaterialTheme.typography.bodyMedium)
                     Text(
                         "رسپی‌ها را تیم سفره‌یار با کلمات خودش از روش‌های رایج خانگی نوشته و از نظر آشپزی، ایمنی غذا و متن بازبینی کرده است. بیشتر آن‌ها هنوز در آشپزخانهٔ خودمان آزمایش نشده‌اند و این را روی هر رسپی نوشته‌ایم.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        "دستورها راهنما هستند؛ پخت کامل مواد و حساسیت‌های غذایی را خودتان در نظر بگیرید. سفره‌یار توصیه پزشکی یا تغذیه‌ای نمی‌دهد.",
+                        "دستورها راهنما هستند؛ پخت کامل مواد و حساسیت‌های غذایی را خودتان در نظر بگیرید. ارزش غذایی در بخش ورزشی برآورد می‌شود. سفره‌یار توصیهٔ پزشکی یا تغذیه‌ای شخصی ارائه نمی‌کند.",
                         style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary,
                     )
                 }

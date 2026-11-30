@@ -268,9 +268,9 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (occasion != null) {
+                occasion?.let { selected ->
                     item(key = "occasion-header") {
-                        OccasionHeader(requireNotNull(occasion), list.count { it.status == RecipeStatus.READY })
+                        OccasionHeader(selected, list.count { it.status == RecipeStatus.READY })
                     }
                 }
                 item {
@@ -470,13 +470,13 @@ fun RecipeDetailScreen(
             AppCard {
                 val lines = sug?.lines.orEmpty()
                 val staples = lines.filter { it.status == LineStatus.Staple }
+                val onHave: ((String) -> Unit)? = if (picked == null) {
+                    { ingredientId -> vm.markHave(ingredientId) }
+                } else {
+                    null
+                }
                 lines.filter { it.status != LineStatus.Staple }.forEachIndexed { i, line ->
                     if (i > 0) HorizontalDivider(color = Palette.Divider, modifier = Modifier.padding(vertical = 6.dp))
-                    val onHave: ((String) -> Unit)? = if (picked == null) {
-                        { ingredientId -> vm.markHave(ingredientId) }
-                    } else {
-                        null
-                    }
                     IngredientLine(line, onHave = onHave)
                 }
                 if (staples.isNotEmpty()) {

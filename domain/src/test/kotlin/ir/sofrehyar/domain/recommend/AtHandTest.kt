@@ -13,6 +13,7 @@ import ir.sofrehyar.domain.model.IngredientRole
 import ir.sofrehyar.domain.model.Recipe
 import ir.sofrehyar.domain.model.RecipeIngredient
 import ir.sofrehyar.domain.model.RecipeStep
+import ir.sofrehyar.domain.repository.CookingPreferences
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import kotlin.test.assertEquals
@@ -46,5 +47,21 @@ class AtHandTest {
         assertEquals(RecipeStatus.PROBABLY, r.main.single().status, "amounts are unknown")
         assertTrue(inventory.items.isEmpty())
         assertTrue(service.tryWith(emptySet()).main.isEmpty())
+    }
+
+    @Test
+    fun detailReusesTickedIngredientsAfterChangingServings() = runBlocking<Unit> {
+        val service = SuggestionsService(
+            InMemoryRecipes(listOf(omelette)), InMemoryCatalog(), InMemoryInventory(), FakeSettings(),
+            FakeCookingPreferences(), InMemoryHistory(), FakeClock(),
+        )
+        val picked = setOf("ing.egg", "ing.tomato")
+        val prefs = CookingPreferences()
+
+        assertEquals(RecipeStatus.UNSUITABLE, service.evaluate(omelette, 4, prefs).status)
+        val result = service.evaluate(omelette, 4, prefs, picked)
+        assertEquals(RecipeStatus.PROBABLY, result.status)
+        assertEquals(4, result.servings)
+        assertEquals(listOf(6.0, 4.0), result.lines.map { it.need?.amount })
     }
 }
