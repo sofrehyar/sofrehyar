@@ -1,5 +1,5 @@
 {
-  "contentVersion": 5,
+  "contentVersion": 6,
   "_comment": "بانک رسپی. همه رسپی‌ها پیش‌نویس‌اند تا صاحب محصول بپزد و تأیید کند؛ مقدار ادویه‌ها راهنماست و از موجودی کم نمی‌شود.",
   "recipes": [
     {
@@ -14442,6 +14442,2683 @@
         }
       ],
       "tips": "سس را زود نریزید تا کاهو و خیار آب نیندازند و ترد بمانند.",
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.salad_anar_kalam",
+      "nameFa": "سالاد کلم و انار",
+      "summary": "کلم نازک و دانهٔ انار با چاشنی ماست و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 18,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pomegranate",
+          "q": 1,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 150,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 30,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برگ‌های بیرونی کلم را جدا کنید. کلم را بشویید، خشک کنید و نازک ببرید."
+        },
+        {
+          "text": "انار را دانه کنید. ماست، آب‌لیمو، نمک و فلفل را در پیاله‌ای هم بزنید."
+        },
+        {
+          "text": "کلم و بیشتر دانه‌های انار را با چاشنی مخلوط کنید و ۱۵ دقیقه در یخچال بگذارید.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "در زمان سرو، دانه‌های باقی‌مانده و در صورت تمایل گردوی خردشده را روی سالاد بریزید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 15
+    },
+    {
+      "id": "rec.anar_polo",
+      "nameFa": "انارپلو",
+      "summary": "برنج لایه‌ای با دانهٔ انار، گشنیز و خلال پسته.",
+      "servings": 4,
+      "prepMinutes": 18,
+      "cookMinutes": 42,
+      "difficulty": "MEDIUM",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 330,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pomegranate",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cilantro",
+          "q": 65,
+          "unit": "g"
+        },
+        {
+          "id": "ing.pistachio_sliver",
+          "q": 30,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.saffron",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید. انار را دانه کنید و گشنیز شسته را خرد کنید."
+        },
+        {
+          "text": "برنج را در آب جوش و کمی نمک بپزید تا پیرامون دانه نرم و مغزش کمی سفت بماند. آبکش کنید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "کمی روغن در قابلمه بریزید. برنج و گشنیز را لایه‌لایه بریزید و در قابلمه را بگذارید. پس از بلندشدن بخار، دم‌کنی بگذارید و شعله را کم کنید.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "زعفران را با کمی آب داغ دم کنید و روی بخشی از برنج بریزید. برنج را در ظرف بکشید و دانه‌های انار و در صورت تمایل خلال پسته را لابه‌لای آن پخش کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.morgh_anar_o_narenj",
+      "nameFa": "مرغ با انار و آب نارنج",
+      "summary": "تکه‌های مرغ با سس پیاز، رب انار و آب نارنج.",
+      "servings": 4,
+      "prepMinutes": 14,
+      "cookMinutes": 40,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.chicken_thigh",
+          "q": 700,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pomegranate_paste",
+          "q": 35,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.sour_orange_juice",
+          "q": 30,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.pomegranate",
+          "q": 1,
+          "unit": "pc",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 180,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلالی کنید. تکه‌های مرغ را با زردچوبه، فلفل و کمی نمک مزه‌دار کنید."
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید تا نرم شود. مرغ را اضافه کنید و هر طرفش را تفت دهید تا رنگ بگیرد.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "رب انار را در آب حل کنید و با آب نارنج روی مرغ بریزید. در تابه را بگذارید و با شعله ملایم بپزید تا مرغ کاملاً بپزد و ضخیم‌ترین قسمت آن به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 28
+        },
+        {
+          "text": "اگر سس رقیق است، چند دقیقه بدون در بجوشانید. در صورت تمایل دانهٔ انار را هنگام سرو اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.kuku_sabzi_tanori",
+      "nameFa": "کوکو سبزی تنوری با نان و پنیر",
+      "summary": "سبزی و تخم‌مرغ روی لایهٔ نان، با پنیر سفید.",
+      "servings": 4,
+      "prepMinutes": 18,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "کوکو",
+      "ingredients": [
+        {
+          "id": "ing.kuku_herbs",
+          "q": 330,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.white_cheese",
+          "q": 100,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.lavash",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 25,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۱۸۰ درجهٔ سانتی‌گراد گرم کنید. کف ظرف کم‌عمق را روغن بزنید و به اندازهٔ کف ظرف نان بگذارید."
+        },
+        {
+          "text": "تخم‌مرغ را بزنید و با سبزی خردشده، فلفل و در صورت تمایل گردو مخلوط کنید. اگر پنیر شور است، نمک را حذف کنید."
+        },
+        {
+          "text": "مخلوط را روی نان پهن کنید و پنیر خردشده را روی آن بپاشید. در فر بگذارید تا تخم‌مرغ کاملاً ببندد و مرکز کوکو سفت شود.",
+          "timerMinutes": 27
+        },
+        {
+          "text": "پس از چند دقیقه، کوکو را همراه لایهٔ نان برش بزنید و سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.joojeh_zaferani_tabeh",
+      "nameFa": "جوجهٔ زعفرانی تابه‌ای",
+      "summary": "تکه‌های جوجه با ماست، زعفران و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 16,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.chicken_breast",
+          "q": 650,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 90,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.saffron",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سینهٔ مرغ را به تکه‌های هم‌اندازه برش بزنید. پیاز را خلال کنید و با ماست، آب‌لیمو و زعفران دم‌کرده مخلوط کنید."
+        },
+        {
+          "text": "مرغ را در مخلوط زیرورو کنید و ۳۰ دقیقه در ظرف دربسته در یخچال بگذارید.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "روغن را در تابه گرم کنید. تکه‌ها را از مخلوط بیرون بیاورید و با فاصله در تابه بچینید. دو طرف را بپزید تا مرغ کاملاً بپزد و دمای مرکز ضخیم‌ترین تکه به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "مواد مزه‌دارکننده‌ای را که با مرغ خام تماس داشته دور بریزید. روی جوجه کمی نمک و فلفل بپاشید و سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 30
+    },
+    {
+      "id": "rec.khurak_mash_gol_kalam",
+      "nameFa": "خوراک ماش و گل‌کلم",
+      "summary": "ماش پخته و گل‌کلم با پیاز و زیره.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.mung_bean",
+          "q": 220,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cauliflower",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 850,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 20,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ماش را پاک کنید، بشویید و ۲ ساعت در آب خیس کنید. آب خیساندن را دور بریزید. گل‌کلم را به گلچه‌های کوچک تقسیم کنید."
+        },
+        {
+          "text": "ماش را با آب بجوشانید و روی شعلهٔ متوسط بپزید تا کاملاً نرم شود. اگر لازم بود کمی آب جوش اضافه کنید.",
+          "timerMinutes": 23
+        },
+        {
+          "text": "هم‌زمان در تابه‌ای جدا پیاز خردشده را با روغن و زردچوبه تفت دهید. گل‌کلم را با زیره اضافه کنید و با کمی آب، درپوش بگذارید تا نرم شود ولی بافتش را حفظ کند.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "ماش و گل‌کلم را مخلوط کنید و با نمک و آب‌لیمو مزه را تنظیم کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 120
+    },
+    {
+      "id": "rec.adas_tokhm_morgh_piiaz_dagh",
+      "nameFa": "عدس و تخم‌مرغ با پیاز داغ",
+      "summary": "عدس پخته با پیاز تفت‌داده و تخم‌مرغ در یک تابه.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 28,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.lentil",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 650,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را پاک کنید، بشویید و ۱ ساعت در آب خیس کنید. آب خیساندن را دور بریزید. پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "عدس را با آب بجوشانید تا نرم شود. آب اضافه را بگیرید تا مخلوط در تابه آبکی نشود.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "پیاز را در روغن با زردچوبه تفت دهید. عدس را اضافه و با نمک و فلفل مزه‌دار کنید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "با قاشق به تعداد تخم‌مرغ‌ها گودی در عدس درست کنید و در هرکدام یک تخم‌مرغ بشکنید. در تابه را بگذارید تا سفیده و زرده کاملاً ببندند.",
+          "timerMinutes": 6
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.mahi_tanori_gerdoo",
+      "nameFa": "ماهی تنوری با گردو",
+      "summary": "فیلهٔ ماهی با رویهٔ گردو و جعفری در فر.",
+      "servings": 4,
+      "prepMinutes": 14,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "grp.fish",
+          "q": 600,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 45,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 25,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۲۰۰ درجهٔ سانتی‌گراد گرم کنید. برای این دستور از تکه‌های فیله با ضخامت نزدیک به هم استفاده کنید."
+        },
+        {
+          "text": "گردو و جعفری را خرد کنید و با آب‌لیمو، روغن، نمک و فلفل مخلوط کنید. مخلوط را به صورت لایه‌ای نازک روی فیله‌ها بگذارید."
+        },
+        {
+          "text": "ماهی را در فر بپزید تا کاملاً بپزد. وقتی بخش ضخیم به ۶۳ درجهٔ سانتی‌گراد رسید، آن را بیرون بیاورید.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "هنگام کشیدن غذا، وجود تیغ احتمالی را بررسی کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khurak_kadoo_halvai_adas",
+      "nameFa": "خوراک کدو حلوایی و عدس",
+      "summary": "کدو حلوایی، عدس و پیاز با چاشنی رب انار.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.pumpkin",
+          "q": 600,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.lentil",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.pomegranate_paste",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 580,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را پاک کنید، بشویید و ۱ ساعت در آب خیس کنید. آب خیساندن را دور بریزید. کدو را پوست بگیرید و به مکعب‌های یک‌اندازه ببرید."
+        },
+        {
+          "text": "عدس را با آب بجوشانید تا نرم شود. اگر آب زیادی ماند، بخشی از آن را کنار بگذارید.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "هم‌زمان پیاز خردشده را با روغن و زردچوبه تفت دهید. کدو را اضافه کنید و در تابه را بگذارید تا نرم شود. اگر کدو خشک شد، کمی از آب عدس را اضافه کنید.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "عدس را با کدو مخلوط کنید. رب انار و نمک و فلفل را اضافه کنید و چند دقیقه روی شعلهٔ کم بگذارید تا مزه‌ها به هم برسند.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.soup_tareh_sibzamini",
+      "nameFa": "سوپ تره و سیب‌زمینی",
+      "summary": "سوپ نرم سیب‌زمینی با تره و کمی ماست.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.leek",
+          "q": 180,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 850,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 80,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.butter",
+          "q": 15,
+          "unit": "g"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "تره را بشویید و باریک ببرید. پیاز را ریز و سیب‌زمینی را مکعبی خرد کنید."
+        },
+        {
+          "text": "پیاز و تره را در کره با شعله ملایم تفت دهید تا نرم شوند.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "سیب‌زمینی و آب را اضافه کنید. پس از جوش‌آمدن، شعله را کم کنید و بپزید تا سیب‌زمینی با فشار قاشق له شود.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "بخشی از سیب‌زمینی را در قابلمه له کنید. نمک و فلفل بزنید و هنگام کشیدن سوپ در صورت تمایل روی هر کاسه ماست بریزید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.soup_kolam_zereshk",
+      "nameFa": "سوپ کلم و زرشک",
+      "summary": "کلم و هویج پخته با رب گوجه‌فرنگی و زرشک.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.barberry",
+          "q": 30,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 900,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کلم را باریک ببرید. هویج و پیاز را ریز خرد کنید و زرشک را بشویید."
+        },
+        {
+          "text": "پیاز را با روغن و زردچوبه نرم کنید. رب گوجه‌فرنگی را اضافه کنید و هم بزنید تا بوی خامی رب برود.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "کلم، هویج و آب را اضافه کنید و پس از جوش‌آمدن روی شعله ملایم بپزید تا سبزیجات نرم شوند.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "زرشک را در پایان اضافه کنید و کمی بجوشانید. نمک را بچشید و سوپ را در کاسه بکشید.",
+          "timerMinutes": 2
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.soup_shelgham_goshneez",
+      "nameFa": "سوپ شلغم و گشنیز",
+      "summary": "سوپ شلغم و برنج با گشنیز تازه.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.turnip",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cilantro",
+          "q": 65,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.rice",
+          "q": 55,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 1000,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید. شلغم را پوست بگیرید و به قطعه‌های کوچک ببرید. گشنیز و پیاز را خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن هم بزنید تا نرم شود. شلغم، آب و برنج را اضافه کنید و به جوش برسانید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "شعله را کم کنید و بپزید تا شلغم و برنج هر دو نرم شوند. اگر سوپ غلیظ شد کمی آب جوش اضافه کنید.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "گشنیز را اضافه کنید و اجازه دهید با سوپ بجوشد. آب‌لیمو و نمک و فلفل را در پایان اضافه کنید.",
+          "timerMinutes": 3
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.soup_zorrat_felfel",
+      "nameFa": "سوپ ذرت و فلفل دلمه‌ای",
+      "summary": "ذرت، فلفل دلمه‌ای و سیب‌زمینی با زیره و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.corn",
+          "q": 260,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bell_pepper",
+          "q": 1,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 750,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز، فلفل دلمه‌ای و سیب‌زمینی پوست‌گرفته را نگینی خرد کنید."
+        },
+        {
+          "text": "پیاز و فلفل را با روغن تفت دهید تا نرم شوند و کمی زیره اضافه کنید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "ذرت، سیب‌زمینی و آب را اضافه کنید. پس از جوش‌آمدن روی شعله ملایم بپزید تا سیب‌زمینی نرم شود.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "کمی از ذرت و سیب‌زمینی را با پشت قاشق له کنید تا سوپ کمی غلیظ شود. نمک و آب‌لیمو را اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.soup_javreshteh_karafts",
+      "nameFa": "سوپ رشته و کرفس",
+      "summary": "رشته‌های کوتاه سوپ با کرفس، گوجه‌فرنگی و جعفری.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 23,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.pasta",
+          "q": 95,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.celery",
+          "q": 190,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 950,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز و ساقه‌های کرفس را نگینی کنید. گوجه‌فرنگی را رنده کنید و جعفری را خرد کنید."
+        },
+        {
+          "text": "پیاز و کرفس را در روغن تفت دهید. گوجه را اضافه کنید و کمی هم بزنید تا بوی خامی برود.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "آب را اضافه کنید و پس از جوش‌آمدن روی شعله ملایم بپزید تا کرفس نرم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "رشته ماکارونی را به تکه‌های کوتاه بشکنید و در سوپ بریزید. هر چند دقیقه هم بزنید تا رشته نرم شود. جعفری، نمک و فلفل را در پایان اضافه کنید.",
+          "timerMinutes": 9
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.ash_mast_o_kodo",
+      "nameFa": "آش کدو و ماست",
+      "summary": "آش برنج و کدو سبز با ماست و شوید تازه.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 32,
+      "difficulty": "EASY",
+      "dishType": "آش",
+      "ingredients": [
+        {
+          "id": "ing.zucchini",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.rice",
+          "q": 95,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 260,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.dill",
+          "q": 35,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 950,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید، کدو را مکعبی ببرید و پیاز و شوید را خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن نرم کنید. برنج و آب را اضافه کنید و روی شعله ملایم بپزید تا دانه‌ها شکفته و نرم شوند.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "کدو و شوید را اضافه کنید و اجازه دهید کدو نرم شود و شکلش را حفظ کند.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "قابلمه را از روی شعله بردارید. ماست را هم بزنید، کم‌کم با چند قاشق آش هم‌دما کنید و در قابلمه بریزید. نمک و فلفل را در پایان میزان کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.ash_bolghur_lebleboo",
+      "nameFa": "آش بلغور و چغندر",
+      "summary": "بلغور و چغندر با نعناع و آبغوره.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 28,
+      "difficulty": "EASY",
+      "dishType": "آش",
+      "ingredients": [
+        {
+          "id": "ing.bulgur",
+          "q": 130,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.beet",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 1100,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.mint_dried",
+          "q": 3,
+          "unit": "g"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 35,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "چغندر را پوست بگیرید و نگینی کوچک خرد کنید. بلغور را پاک کنید و بشویید."
+        },
+        {
+          "text": "پیاز ریزخردشده را در روغن و زردچوبه تفت دهید تا نرم شود.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "چغندر و آب را اضافه کنید و بگذارید با جوش ملایم بپزد تا نیم‌پز شود.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "بلغور را اضافه کنید و هر چند دقیقه هم بزنید. وقتی هر دو نرم شدند، نمک، نعناع و آبغوره را اضافه کنید و یک جوش بدهید.",
+          "timerMinutes": 23
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 12
+    },
+    {
+      "id": "rec.ash_barg_o_barenj",
+      "nameFa": "آش اسفناج و آبغوره",
+      "summary": "آش برنج و اسفناج با سیر و چاشنی آبغوره.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 33,
+      "difficulty": "EASY",
+      "dishType": "آش",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 100,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.spinach",
+          "q": 250,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 35,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.water",
+          "q": 1100,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید. اسفناج را بشویید، آبکش کنید و درشت خرد کنید. پیاز و سیر را ریز کنید."
+        },
+        {
+          "text": "پیاز را در روغن نرم کنید. سیر و زردچوبه را اضافه کنید و کوتاه تفت دهید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "برنج و آب را اضافه کنید و با حرارت ملایم بپزید تا برنج شکفته شود.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "اسفناج را اضافه کنید و بگذارید نرم شود. نمک و آبغوره را در پایان اضافه کنید.",
+          "timerMinutes": 6
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.panir_piazeh",
+      "nameFa": "لقمهٔ پنیر و پیازچه",
+      "summary": "پنیر سفید، پیازچه و گردو در نان لواش.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.white_cheese",
+          "q": 160,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.scallion",
+          "q": 65,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.lavash",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 35,
+          "unit": "g"
+        },
+        {
+          "id": "ing.mint_fresh",
+          "q": 15,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیازچه و نعناع را بشویید و خشک کنید. پیازچه را باریک ببرید و گردو را درشت خرد کنید."
+        },
+        {
+          "text": "پنیر را با چنگال خرد کنید و با پیازچه و گردو مخلوط کنید."
+        },
+        {
+          "text": "روی نان لواش، مخلوط پنیر و در صورت تمایل برگ نعناع بگذارید. نان را محکم بپیچید و به قطعه‌های لقمه‌ای برش دهید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.radish_somagh_yogurt",
+      "nameFa": "ماست و تربچه با سماق",
+      "summary": "تربچهٔ ترد و سماق در ماست هم‌زده.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.radish",
+          "q": 240,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.sumac",
+          "q": 4,
+          "unit": "g"
+        },
+        {
+          "id": "ing.dill",
+          "q": 20,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "تربچه‌ها را خوب بشویید و پس از خشک‌کردن نازک ببرید."
+        },
+        {
+          "text": "ماست را با سماق و نمک هم بزنید تا یکدست شود."
+        },
+        {
+          "text": "تربچه را درست هنگام کشیدن در ماست بریزید تا ترد بماند. اگر دوست دارید شوید خردشده روی آن بپاشید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.karafs_gerdoo_maast",
+      "nameFa": "ماست و کرفس با گردو",
+      "summary": "ماست و کرفس خردشده با گردو و نعناع خشک.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.celery",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 40,
+          "unit": "g"
+        },
+        {
+          "id": "ing.mint_dried",
+          "q": 2,
+          "unit": "g"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کرفس را بشویید، خشک کنید و رشته‌های درشت ساقه را با چاقو جدا کنید."
+        },
+        {
+          "text": "کرفس را ریز خرد کنید. گردو را با چاقو به قطعه‌های کوچک ببرید."
+        },
+        {
+          "text": "ماست، کرفس، گردو، نعناع و نمک را مخلوط کنید. چند تکه گردو برای روی ظرف نگه دارید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.sibzamini_baked_somagh",
+      "nameFa": "سیب‌زمینی تنوری با سماق",
+      "summary": "قاچ‌های سیب‌زمینی برشته با سماق و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 8,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.sumac",
+          "q": 6,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۲۲۰ درجهٔ سانتی‌گراد گرم کنید. سیب‌زمینی را بشویید و به قاچ‌های باریک هم‌اندازه ببرید."
+        },
+        {
+          "text": "سیب‌زمینی را با روغن، نمک و فلفل مخلوط کنید و با فاصله روی سینی فر بچینید. بپزید و در میانهٔ پخت برگردانید تا دو طرف برشته و مغز سیب‌زمینی نرم شود.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "سماق و آب‌لیمو را پس از بیرون‌آوردن سینی اضافه کنید و قاچ‌ها را زیرورو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.tost_paneer_zereshk",
+      "nameFa": "نان برشته با پنیر و زرشک",
+      "summary": "نان تست داغ با پنیر سفید، زرشک و گردو.",
+      "servings": 4,
+      "prepMinutes": 8,
+      "cookMinutes": 8,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.toast_bread",
+          "q": 8,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.white_cheese",
+          "q": 160,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.barberry",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 25,
+          "unit": "g",
+          "optional": true
+        },
+        {
+          "id": "ing.butter",
+          "q": 10,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        {
+          "text": "زرشک را بشویید و آبکش کنید. پنیر را با چنگال خرد کنید و گردو را در صورت استفاده بکوبید."
+        },
+        {
+          "text": "برای هر ساندویچ، پنیر، زرشک و گردو را میان دو برش نان بگذارید و سطح بیرونی نان‌ها را کمی کره بمالید."
+        },
+        {
+          "text": "ساندویچ‌ها را در تابه با شعله ملایم برشته کنید. وقتی یک طرف طلایی شد، آرام برگردانید و طرف دیگر را برشته کنید.",
+          "timerMinutes": 8
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.tokhm_morgh_tareh",
+      "nameFa": "تخم‌مرغ با تره و پنیر",
+      "summary": "تخم‌مرغ هم‌زده با تره و تکه‌های پنیر سفید.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 10,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.egg",
+          "q": 6,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.leek",
+          "q": 100,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.white_cheese",
+          "q": 70,
+          "unit": "g"
+        },
+        {
+          "id": "ing.butter",
+          "q": 15,
+          "unit": "g"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "تره را بشویید و ریز خرد کنید. تخم‌مرغ را در کاسه با کمی فلفل هم بزنید."
+        },
+        {
+          "text": "تره را با کره روی حرارت ملایم تفت دهید تا نرم شود.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "تخم‌مرغ را اضافه کنید و آرام هم بزنید. پنیر را روی تابه خرد کنید و ادامه دهید تا تخم‌مرغ کاملاً ببندد و بخشی روان نماند.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "پنیر را بچشید و اگر لازم بود نمک اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.bandari_nokhod_faranghi",
+      "nameFa": "خوراک نخودفرنگی و آب نارنج",
+      "summary": "نخودفرنگی و گوجه‌فرنگی با زیره و آب نارنج.",
+      "servings": 4,
+      "prepMinutes": 9,
+      "cookMinutes": 17,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.peas",
+          "q": 380,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.sour_orange_juice",
+          "q": 30,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را نگینی و گوجه‌فرنگی را رنده کنید."
+        },
+        {
+          "text": "پیاز را در روغن نرم کنید و زیره و زردچوبه را اضافه کنید. گوجه‌فرنگی را بریزید و چند دقیقه تفت دهید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "نخودفرنگی را اضافه کنید و با در نیمه‌باز بپزید تا نخودفرنگی نرم و سس کمی غلیظ شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "آب نارنج و نمک را هنگام برداشتن از روی شعله اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.damye_sir_tazeh",
+      "nameFa": "دمی سیر تازه و نخودفرنگی",
+      "summary": "برنج دمی با عطر ساقهٔ سیر و دانه‌های نخودفرنگی.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 20,
+      "difficulty": "EASY",
+      "dishType": "دمی",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.green_garlic",
+          "q": 100,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.peas",
+          "q": 120,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 600,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید. بخش‌های نرم ساقهٔ سیر تازه را ریز خرد کنید."
+        },
+        {
+          "text": "سیر را در روغن ملایم تفت دهید تا نرم شود. نخودفرنگی، برنج، آب و نمک را اضافه کنید.",
+          "timerMinutes": 4
+        },
+        {
+          "text": "با در باز بجوشانید تا آب تا سطح برنج پایین برود.",
+          "timerMinutes": 13
+        },
+        {
+          "text": "شعله را کم کنید و در را با دم‌کنی بگذارید تا برنج دم بکشد.",
+          "timerMinutes": 20
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 20
+    },
+    {
+      "id": "rec.polo_tareh_va_zereshk",
+      "nameFa": "پلو تره و زرشک",
+      "summary": "برنج آبکش با ترهٔ معطر و زرشک ترش.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 19,
+      "difficulty": "EASY",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 320,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.leek",
+          "q": 140,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.barberry",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "تره را بشویید و به قطعه‌های کوتاه ببرید. زرشک را پاک کنید و در آبکش بشویید."
+        },
+        {
+          "text": "برنج را در آب‌نمک بجوشانید تا کنارهٔ دانه نرم شود. آن را آبکش کنید.",
+          "timerMinutes": 9
+        },
+        {
+          "text": "تره را در کمی روغن تفت دهید تا آب اضافه‌اش بخار شود. زرشک را جداگانه کوتاه تفت دهید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "برنج و تره را لایه‌لایه در قابلمه بریزید. پس از بلند شدن بخار، دم‌کنی بگذارید و با شعلهٔ کم دم کنید.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "زرشک را درست هنگام کشیدن برنج روی دیس پخش کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 30
+    },
+    {
+      "id": "rec.polo_sib_va_gardoo",
+      "nameFa": "پلو سیب و گردو",
+      "summary": "پلو با سیب تفت‌خورده، گردو و بوی دارچین.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 17,
+      "difficulty": "EASY",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 320,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.apple",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.walnut",
+          "q": 70,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cinnamon",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.butter",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌های هسته‌گرفته را مکعبی ببرید و گردو را درشت خرد کنید."
+        },
+        {
+          "text": "برنج را در آب‌نمک بجوشانید و وقتی دانه هنوز مغز سفتی دارد آبکش کنید.",
+          "timerMinutes": 9
+        },
+        {
+          "text": "سیب را در کره تفت دهید تا سطحش طلایی شود. گردو و کمی دارچین را اضافه کنید و هم بزنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "برنج را در قابلمه بریزید. پس از بلند شدن بخار، دم‌کنی بگذارید و با شعلهٔ کم دم کنید. سیب و گردو را در دقایق پایانی روی آن بگذارید تا گرم بمانند.",
+          "timerMinutes": 30
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 30
+    },
+    {
+      "id": "rec.damye_choghondar",
+      "nameFa": "دمی چغندر و پیاز",
+      "summary": "برنج یک‌قابلمه‌ای با چغندر رنده‌شده و پیاز طلایی.",
+      "servings": 4,
+      "prepMinutes": 14,
+      "cookMinutes": 22,
+      "difficulty": "EASY",
+      "dishType": "دمی",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.beet",
+          "q": 240,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 610,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 15,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "چغندر را پوست بگیرید و درشت رنده کنید. پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "پیاز را در روغن نرم کنید. چغندر را اضافه کنید و تفت دهید تا بوی خامی کم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "برنج شسته، آب و نمک را اضافه کنید و بجوشانید تا آب پایین برود.",
+          "timerMinutes": 13
+        },
+        {
+          "text": "در را با دم‌کنی بگذارید و روی شعلهٔ کم دم کنید. در پایان فلفل و آب‌لیمو بزنید.",
+          "timerMinutes": 22
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 22
+    },
+    {
+      "id": "rec.polo_morgh_o_poost_porteghal",
+      "nameFa": "پلو مرغ و خلال پرتقال",
+      "summary": "پلو و مرغ زعفرانی با خلال پوست پرتقال و بادام.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "EASY",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 320,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.chicken_breast",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.orange_peel",
+          "q": 25,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.almond_sliver",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.saffron",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "خلال پوست پرتقال را در چند نوبت با آب تازه کوتاه بجوشانید و آبکش کنید تا تلخی کمتر شود."
+        },
+        {
+          "text": "پیاز را در کمی روغن نرم کنید. مرغ خردشده، نمک و فلفل را بیفزایید و تفت دهید. کمی آب و زعفران دم‌کرده اضافه کنید و بپزید تا مرغ کاملاً بپزد و مغز ضخیم‌ترین تکه به ۷۴ درجهٔ سانتی‌گراد برسد.",
+          "timerMinutes": 24
+        },
+        {
+          "text": "هم‌زمان با پخت مرغ، برنج را بجوشانید و آبکش کنید. بادام و خلال پرتقال را در تابه با اندکی از روغن تفت دهید.",
+          "timerMinutes": 9
+        },
+        {
+          "text": "برنج را دم کنید. مرغ و خلال‌ها را هنگام کشیدن لابه‌لای برنج بریزید.",
+          "timerMinutes": 25
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 25
+    },
+    {
+      "id": "rec.khorak_kadoo_o_ghermez",
+      "nameFa": "خوراک کدو سبز و فلفل کبابی",
+      "summary": "کدو سبز و فلفل دلمه‌ای تنوری با چاشنی ماست و سیر.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 28,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.zucchini",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bell_pepper",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 160,
+          "unit": "g"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۲۱۰ درجهٔ سانتی‌گراد گرم کنید. کدو و فلفل را به نوارهای پهن ببرید."
+        },
+        {
+          "text": "سبزیجات را با بیشتر روغن و کمی نمک مخلوط کنید و در یک لایه روی سینی بریزید. در فر بگذارید تا لبه‌ها برشته شوند.",
+          "timerMinutes": 24
+        },
+        {
+          "text": "ماست را با سیر رنده‌شده، نعناع، فلفل و روغن باقی‌مانده هم بزنید. خوراک را با سس ماست سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_kadoohalvayi_o_beh",
+      "nameFa": "خوراک کدو حلوایی و به",
+      "summary": "تکه‌های کدو و به با پیاز و چاشنی آبغوره.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.pumpkin",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.quince",
+          "q": 1,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 25,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.water",
+          "q": 120,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.cinnamon",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کدو را پوست بگیرید. هستهٔ به را درآورید و هر دو را به اندازه‌های نزدیک به هم ببرید."
+        },
+        {
+          "text": "پیاز خردشده را در روغن نرم کنید. زردچوبه و به را اضافه کنید و اندکی تفت دهید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "کدو و آب را بریزید و با در بسته بپزید تا هر دو نرم شوند و شکلشان را نگه دارند.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "آبغوره، کمی دارچین و نمک اضافه کنید و بگذارید سس کوتاه بجوشد."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_labo_o_kalam",
+      "nameFa": "خوراک چغندر و کلم با سماق",
+      "summary": "چغندر و کلم تابه‌ای با پیاز و چاشنی سماق.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 26,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.beet",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cabbage",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 110,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.sumac",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "چغندر را پوست بگیرید و نازک خلال کنید. کلم و پیاز را باریک ببرید."
+        },
+        {
+          "text": "پیاز را تفت دهید. چغندر و آب را بیفزایید و با در بسته بگذارید نیم‌پز شود.",
+          "timerMinutes": 14
+        },
+        {
+          "text": "کلم و نمک را اضافه کنید. در را نیمه‌باز بگذارید تا کلم نرم و آب اضافه کم شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "سماق و آب‌لیمو را پس از خاموش کردن شعله اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_okra_va_ghooreh",
+      "nameFa": "خوراک بامیه و غوره",
+      "summary": "بامیهٔ یک‌تکه در سس گوجه و غوره.",
+      "servings": 4,
+      "prepMinutes": 14,
+      "cookMinutes": 26,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.okra",
+          "q": 500,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.sour_grape",
+          "q": 60,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 120,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ساقهٔ بامیه را کمی کوتاه کنید و سر غلاف را باز نکنید. گوجه را رنده کنید."
+        },
+        {
+          "text": "پیاز خردشده را با روغن و زردچوبه تفت دهید. سیر، گوجه و آب را اضافه کنید تا سس به جوش بیاید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "بامیه و غوره را در سس بچینید. با شعلهٔ ملایم بپزید تا بامیه نرم شود و سس کمی غلظت بگیرد.",
+          "timerMinutes": 17
+        },
+        {
+          "text": "نمک را بچشید و بامیه را با کفگیر پهن از تابه بردارید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_mahi_va_abghooreh",
+      "nameFa": "خوراک ماهی و آبغوره",
+      "summary": "ماهی با پیاز، جعفری و چاشنی آبغوره در تابه.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 21,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.trout",
+          "q": 550,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 45,
+          "unit": "g"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 35,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.water",
+          "q": 60,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "تیغ‌های در دسترس ماهی را بیرون بکشید و سطح فیله را خشک کنید. پیاز را باریک ببرید."
+        },
+        {
+          "text": "پیاز را تفت دهید تا نرم شود و آن را کنار تابه جمع کنید. ماهی را با ادویه و نمک در همان تابه قرار دهید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "آب و آبغوره را اضافه کنید، در را بگذارید و ماهی را با شعلهٔ ملایم بپزید تا کاملاً بپزد و گوشتش به‌راحتی ورقه شود.",
+          "timerMinutes": 11
+        },
+        {
+          "text": "جعفری خردشده را هنگام سرو روی ماهی و پیاز بپاشید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_mighoo_va_tarkhoon",
+      "nameFa": "خوراک میگو و ترخون",
+      "summary": "میگو تابه‌ای با پیازچه، ترخون و آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 13,
+      "cookMinutes": 13,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.shrimp",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tarragon",
+          "q": 25,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.scallion",
+          "q": 80,
+          "unit": "g"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 25,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "میگوی پاک‌شده را خشک کنید. پیازچه، سیر و ترخون را جداگانه خرد کنید."
+        },
+        {
+          "text": "پیازچه را در روغن تفت دهید. سیر را اضافه کنید و پس از بلند شدن عطرش میگو را در یک لایه بچینید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "میگو را برگردانید و بگذارید کاملاً بپزد و گوشت آن کدر شود.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "آب‌لیمو و ترخون را اضافه کنید و پس از یک هم‌زدن شعله را خاموش کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_karafs_va_nokhodfarangi",
+      "nameFa": "خوراک کرفس و نخودفرنگی",
+      "summary": "سبزیجات تابه‌ای با ساقهٔ کرفس، نخودفرنگی و لیمو.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 19,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.celery",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.peas",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 140,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 20,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خرد کنید و کرفس را به اندازهٔ لقمه‌ای ببرید."
+        },
+        {
+          "text": "پیاز را با روغن و زردچوبه تفت دهید. کرفس را اضافه کنید و چند بار زیرورو کنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "نخودفرنگی، آب و نمک را بیفزایید و در تابه را بگذارید تا کرفس کمی نرم شود.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "آب‌لیمو و نعناع را در پایان اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.khorak_bademjan_o_bulgur",
+      "nameFa": "خوراک بادمجان و بلغور با سماق",
+      "summary": "بلغور نرم و بادمجان برشته با چاشنی سماق و جعفری.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.eggplant",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bulgur",
+          "q": 220,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.water",
+          "q": 450,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.olive_oil",
+          "q": 40,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 40,
+          "unit": "g"
+        },
+        {
+          "id": "ing.sumac",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بادمجان را مکعبی ببرید و با بیشتر روغن مخلوط کنید. پیاز را ریز خرد کنید."
+        },
+        {
+          "text": "بادمجان را در تابه برشته کنید و کنار بگذارید. هم‌زمان در قابلمه‌ای کوچک پیاز را با روغن باقی‌مانده تفت دهید.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "همان موقع که بادمجان روی شعله است، بلغور شسته، آب و نمک را به پیاز اضافه کنید و در قابلمه را بگذارید تا بلغور نرم شود و آب را جذب کند.",
+          "timerMinutes": 19
+        },
+        {
+          "text": "بادمجان، جعفری خردشده و سماق را با بلغور پخته مخلوط کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.polo_shalgam_va_zireh",
+      "nameFa": "پلو شلغم و زیره",
+      "summary": "پلوی آبکش با شلغم تفت‌خورده، پیاز و زیره.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 22,
+      "difficulty": "EASY",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.turnip",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "شلغم را پوست بگیرید و به مکعب کوچک ببرید. پیاز را خلالی کنید."
+        },
+        {
+          "text": "پیاز و شلغم را با روغن و زیره تفت دهید تا سطح شلغم طلایی و داخلش نیم‌پز شود.",
+          "timerMinutes": 13
+        },
+        {
+          "text": "برنج را در آب‌نمک بجوشانید و هنگامی که دور دانه نرم شد آبکش کنید.",
+          "timerMinutes": 9
+        },
+        {
+          "text": "برنج و شلغم را لایه‌لایه در قابلمه بگذارید و پس از بخار کردن روی شعلهٔ کم دم کنید.",
+          "timerMinutes": 28
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "passiveMinutes": 28
+    },
+    {
+      "id": "rec.khorak_aloo_va_kalam",
+      "nameFa": "خوراک کلم و آلو بخارا",
+      "summary": "کلم نرم با آلو بخارا و چاشنی پیاز و دارچین.",
+      "servings": 4,
+      "prepMinutes": 14,
+      "cookMinutes": 25,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 550,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.prune",
+          "q": 90,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.water",
+          "q": 180,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.cinnamon",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "آلو را بشویید. کلم و پیاز را به نوار باریک ببرید."
+        },
+        {
+          "text": "پیاز را در روغن نرم کنید. رب گوجه و کلم را اضافه کنید و هم بزنید تا کلم کمی جمع شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "آب و آلو را اضافه کنید و با در نیمه‌باز بپزید تا آلو نرم شود و آب خوراک کم شود.",
+          "timerMinutes": 16
+        },
+        {
+          "text": "کمی دارچین، فلفل و نمک اضافه کنید و خوراک را در ظرف گود بکشید."
+        }
+      ],
       "reviewLevel": "TEXT_REVIEWED"
     }
   ],
