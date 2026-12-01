@@ -95,7 +95,7 @@ jobs:
           signature="$("$apksigner" verify --print-certs "$apk")"
           expected=3b677ad3c1a87ecfed5e36773b426a3dd8f70e0b510c5078485d4086ad7b509f
           printf '%s\n' "$signature" | grep -i 'certificate SHA-256 digest' || true
-          actual="$(sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest:[[:space:]]*//Ip' <<< "$signature" | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          actual="$(sed -nE 's/^(Signer #[0-9]+|V[0-9]+ Signer:)[[:space:]]*certificate SHA-256 digest:[[:space:]]*([[:xdigit:]:]+)[[:space:]]*$/\2/Ip' <<< "$signature" | tr -d ':' | tr '[:upper:]' '[:lower:]' | sort -u)"
           if [[ "$actual" != "$expected" ]]; then
             echo "::error::Preview APK must have the same signing certificate as Sofrehyar 1.0.0."
             exit 1
