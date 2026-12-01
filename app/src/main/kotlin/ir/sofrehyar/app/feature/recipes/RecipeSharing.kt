@@ -30,6 +30,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import ir.sofrehyar.app.ui.FirstUseGuide
+import ir.sofrehyar.app.ui.components.PrimaryButton
+import ir.sofrehyar.app.ui.components.SecondaryButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,10 +70,9 @@ private class TakeFoodPhoto : ActivityResultContracts.TakePicture() {
 }
 
 @Composable
-internal fun RecipeSharing(suggestion: Suggestion) {
+internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: (Boolean) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var open by rememberSaveable { mutableStateOf(false) }
     var cameraPath by rememberSaveable { mutableStateOf<String?>(null) }
     var cardPath by rememberSaveable { mutableStateOf<String?>(null) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
@@ -115,13 +117,13 @@ internal fun RecipeSharing(suggestion: Suggestion) {
         }
     }
 
-    TextButton(onClick = { open = true }) { Text("ساخت کارت کاسهٔ همسایه") }
+    SecondaryButton("اشتراک‌گذاری عکس و دستور", { onOpenChange(true) }, Modifier.fillMaxWidth())
     if (!open) return
 
     AlertDialog(
         onDismissRequest = {
             if (!busy) {
-                open = false
+                onOpenChange(false)
                 cardPath = null
                 message = null
             }
@@ -132,6 +134,7 @@ internal fun RecipeSharing(suggestion: Suggestion) {
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                FirstUseGuide("sharing", "ساخت کارت غذا", "عکس، دستور و لوگوی سفره‌یار را پیش از ارسال در کارت ببینید.")
                 Text("عکسی را انتخاب کنید که خودتان گرفته‌اید یا اجازهٔ انتشارش را دارید.")
                 Text("هنگام اشتراک‌گذاری، متن کامل دستور هم برای برنامهٔ مقصد آماده می‌شود.")
                 preview?.let { bitmap ->
@@ -141,13 +144,13 @@ internal fun RecipeSharing(suggestion: Suggestion) {
                         modifier = Modifier.fillMaxWidth().aspectRatio(CARD_WIDTH.toFloat() / CARD_HEIGHT),
                     )
                 }
-                TextButton(enabled = !busy, onClick = {
+                PrimaryButton("انتخاب از گالری", modifier = Modifier.fillMaxWidth(), enabled = !busy, onClick = {
                     try {
                         gallery.launch("image/*")
                     } catch (_: android.content.ActivityNotFoundException) {
                         message = "برنامه‌ای برای انتخاب عکس پیدا نشد."
                     }
-                }) { Text("انتخاب از گالری") }
+                })
                 TextButton(enabled = !busy, onClick = {
                     try {
                         val file = tempImage(context, "camera")
@@ -181,7 +184,7 @@ internal fun RecipeSharing(suggestion: Suggestion) {
             ) { Text("اشتراک‌گذاری کارت") }
         },
         dismissButton = { TextButton(enabled = !busy, onClick = {
-            open = false
+            onOpenChange(false)
             cardPath = null
             message = null
         }) { Text("بستن") } },

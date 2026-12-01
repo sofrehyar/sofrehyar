@@ -15,6 +15,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import ir.sofrehyar.app.ui.FirstUseGuide
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -138,6 +139,9 @@ fun SportsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            item {
+                FirstUseGuide("sports", "پیشنهاد غذا برای هدف شما", "یک هدف انتخاب کنید تا ترتیب پیشنهادها بر همان اساس تنظیم شود. در هر دستور، برآورد ارزش غذایی هر سهم را در صورت وجود داده می‌بینید.")
+            }
             item {
                 AppCard {
                     Text("هدف دلخواه شما", style = MaterialTheme.typography.titleMedium)

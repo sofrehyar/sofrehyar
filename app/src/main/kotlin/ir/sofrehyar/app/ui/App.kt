@@ -74,11 +74,12 @@ sealed interface Route {
     data object QuickPick : Route
     data object AtHand : Route
     data object Sports : Route
+    data object Sharing : Route
     data object Settings : Route
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
-    data class RecipeDetail(val id: String, val picked: Set<String>? = null, val sports: Boolean = false) : Route
+    data class RecipeDetail(val id: String, val picked: Set<String>? = null, val sports: Boolean = false, val share: Boolean = false) : Route
 
     /** Compact string form so the back stack survives rotation and process death. */
     fun encode(): String = when (this) {
@@ -87,11 +88,12 @@ sealed interface Route {
         QuickPick -> "quick"
         AtHand -> "athand"
         Sports -> "sports"
+        Sharing -> "sharing"
         Settings -> "settings"
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
-        is RecipeDetail -> if (sports) "recipe-sports:$id" else picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
+        is RecipeDetail -> if (share) "recipe-share:$id" else if (sports) "recipe-sports:$id" else picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
     }
 
     companion object {
@@ -101,6 +103,8 @@ sealed interface Route {
             s == "quick" -> QuickPick
             s == "athand" -> AtHand
             s == "sports" -> Sports
+            s == "sharing" -> Sharing
+            s.startsWith("recipe-share:") -> RecipeDetail(s.removePrefix("recipe-share:"), share = true)
             s == "settings" -> Settings
             s.startsWith("recipe-sports:") -> RecipeDetail(s.removePrefix("recipe-sports:"), sports = true)
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
@@ -133,6 +137,18 @@ fun App() {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current
     val sportsPreferences = remember(context) { SportsPreferences(context) }
+    val guides = remember(context) { context.getSharedPreferences("feature_guides", 0) }
+    val updatedInstall = remember(context) {
+        context.packageManager.getPackageInfo(context.packageName, 0).let { it.lastUpdateTime > it.firstInstallTime }
+    }
+    var showWelcome by rememberSaveable { mutableStateOf(!updatedInstall && !guides.getBoolean("welcome", false)) }
+    var cookedRecipeId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    if (showWelcome) WelcomeGuide {
+        guides.edit().putBoolean("welcome", true).apply()
+        showWelcome = false
+    }
+
 
     fun push(r: Route) { stack.add(r) }
     fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
@@ -146,6 +162,7 @@ fun App() {
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             appVm.events.collect { e ->
+                if (e is InventoryEvent.Cooked) cookedRecipeId = e.recipeId
                 val message = when (e) {
                     is InventoryEvent.Removed -> "${e.name} از موجودی حذف شد"
                     is InventoryEvent.RemovedMany -> "${Format.count(e.count)} قلم حذف شد"
@@ -156,7 +173,10 @@ fun App() {
                 scope.launch {
                     snackbar.currentSnackbarData?.dismiss()
                     val r = snackbar.showSnackbar(message, actionLabel = "بازگردانی", duration = SnackbarDuration.Long)
-                    if (r == SnackbarResult.ActionPerformed) appVm.undo(e)
+                    if (r == SnackbarResult.ActionPerformed) {
+                        if (e is InventoryEvent.Cooked && cookedRecipeId == e.recipeId) cookedRecipeId = null
+                        appVm.undo(e)
+                    }
                 }
             }
         }
@@ -217,6 +237,8 @@ fun App() {
                                     onAddItem = { push(Route.AddItem) },
                                     onQuickPick = { push(Route.QuickPick) },
                                     onAtHand = { push(Route.AtHand) },
+                                    onOpenSharing = { push(Route.Sharing) },
+                                    whatsNew = if (updatedInstall) ({ FirstUseGuide("whats_new_11_ui", "تازه‌های نسخهٔ ۱٫۱", "از خانه وارد بخش ورزشی یا کاسهٔ همسایه شوید. غذاهای مناسبتی را در فهرست دستورها پیدا کنید.") }) else null,
                                     sportsCard = { SportsHomeCard(sportsPreferences.goal) { push(Route.Sports) } },
                                     onOpenSettings = { push(Route.Settings) },
                                     contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
@@ -237,7 +259,10 @@ fun App() {
                             push(Route.RecipeDetail(id, sports = true))
                         })
                     }
-                    entry<Route.Settings> { SettingsScreen(onBack = { pop() }) }
+                    entry<Route.Sharing> {
+                        RecipesScreen(onOpenRecipe = { push(Route.RecipeDetail(it, share = true)) }, onBack = { pop() })
+                    }
+                    entry<Route.Settings> { SettingsScreen(onBack = { pop() }, onOpenGuide = { showWelcome = true }) }
                     entry<Route.AtHand> {
                         AtHandScreen(onBack = { pop() }, onOpenRecipe = { id, picked -> push(Route.RecipeDetail(id, picked)) })
                     }
@@ -271,6 +296,8 @@ fun App() {
                             key.id,
                             picked = key.picked,
                             sportsNutrition = key.sports,
+                            openSharing = key.share,
+                            justCooked = cookedRecipeId == key.id,
                             onBack = { pop() },
                             onCook = appVm::cook,
                             onReport = { name -> reportRecipe(context, name) },

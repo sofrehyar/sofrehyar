@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.sofrehyar.app.R
+import ir.sofrehyar.app.ui.FirstUseGuide
 import ir.sofrehyar.app.feature.sports.SportsNutritionPanel
 import ir.sofrehyar.app.feature.inventory.SectionHeader
 import ir.sofrehyar.app.feature.inventory.fieldColors
@@ -94,6 +96,8 @@ fun HomeScreen(
     onOpenSettings: () -> Unit = {},
     vm: SuggestionsViewModel = hiltViewModel(),
     sportsCard: (@Composable () -> Unit)? = null,
+    whatsNew: (@Composable () -> Unit)? = null,
+    onOpenSharing: (() -> Unit)? = null,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     var pickServings by remember { mutableStateOf(false) }
@@ -130,7 +134,11 @@ fun HomeScreen(
             if (contentError != null) {
                 item { AppCard(background = Palette.RedBg, border = Palette.RedBorder) { Text(contentError, color = Palette.RedText) } }
             }
-            if (sportsCard != null) item(key = "sports", content = { sportsCard() })
+            if (whatsNew != null) item(key = "whats-new") { whatsNew() }
+            if (s.inventoryIsEmpty) {
+                if (sportsCard != null) item(key = "sports") { sportsCard() }
+                onOpenSharing?.let { action -> item(key = "sharing") { SharingHomeCard(action) } }
+            }
             if (s.inventoryIsEmpty) {
                 item {
                     EmptyState(
@@ -158,6 +166,8 @@ fun HomeScreen(
                     }
                 }
             }
+            if (sportsCard != null) item(key = "sports") { sportsCard() }
+            onOpenSharing?.let { action -> item(key = "sharing") { SharingHomeCard(action) } }
             val expiringDishes = s.recommendations.main.filter { it.usesExpiring.isNotEmpty() }
             if (expiringDishes.isNotEmpty()) {
                 val names = expiringDishes.flatMap { it.usesExpiring }.distinct()
@@ -228,19 +238,33 @@ fun HomeScreen(
     }
 }
 
+@Composable
+private fun SharingHomeCard(onClick: () -> Unit) {
+    AppCard(onClick = onClick) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_cooking_pot), contentDescription = null, tint = Palette.Green)
+            Column(Modifier.weight(1f)) {
+                Text("کاسهٔ همسایه", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
+                Text("با عکس غذایتان کارت دستور بسازید", style = MaterialTheme.typography.bodySmall)
+            }
+            Text("←", color = Palette.Green)
+        }
+    }
+}
+
 private fun timeLabel(m: Int?) = if (m == null) "زمان: فرقی نمی‌کند" else "تا ${PersianDigits.toPersian(m)} دقیقه"
 
 // ------------------------------------------------------------------- Recipe list
 
 @Composable
-fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hiltViewModel()) {
+fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hiltViewModel(), onBack: (() -> Unit)? = null) {
     val results by vm.searchResults.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
     val tag by vm.tag.collectAsStateWithLifecycle()
     val dishType by vm.dishType.collectAsStateWithLifecycle()
     val occasion by vm.occasion.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
-        TopBar("رسپی‌ها", onBack = null)
+        TopBar(if (onBack == null) "رسپی‌ها" else "انتخاب دستور برای کاسهٔ همسایه", onBack = onBack)
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = query,
@@ -273,6 +297,7 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
             ) {
                 occasion?.let { selected ->
                     item(key = "occasion-header") {
+                        FirstUseGuide("occasion", "غذاهای مناسبتی", "می‌توانید مناسبت و نوع غذا را هم‌زمان انتخاب کنید.")
                         OccasionHeader(selected, list.count { it.status == RecipeStatus.READY })
                     }
                 }
@@ -392,10 +417,13 @@ fun RecipeDetailScreen(
     vm: RecipeDetailViewModel = hiltViewModel(),
     picked: Set<String>? = null,
     sportsNutrition: Boolean = false,
+    openSharing: Boolean = false,
+    justCooked: Boolean = false,
 ) {
     LaunchedEffect(recipeId, picked) { vm.load(recipeId, picked) }
     val s by vm.state.collectAsStateWithLifecycle()
     val recipe = s.recipe
+    var sharingOpen by rememberSaveable { mutableStateOf(openSharing) }
     Column(Modifier.fillMaxSize()) {
         TopBar(recipe?.nameFa ?: "", onBack = onBack, actions = {
             if (recipe != null) {
@@ -425,6 +453,7 @@ fun RecipeDetailScreen(
                 sug?.let { RecipeStatusChip(it.status) }
             }
             Text(recipe.summary, style = MaterialTheme.typography.bodyMedium)
+            sug?.let { RecipeSharing(it, open = sharingOpen, onOpenChange = { sharingOpen = it }) }
             Text(
                 "ⓘ " + recipe.reviewLevel.faLabel,
                 style = MaterialTheme.typography.bodySmall,
@@ -506,7 +535,6 @@ fun RecipeDetailScreen(
                 }
             }
             recipe.tips?.let { AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) { Text("نکته: $it", style = MaterialTheme.typography.bodyMedium, color = Palette.Green) } }
-            sug?.let { RecipeSharing(it) }
             Text(
                 "این رسپی ایراد دارد؟ به ما بگویید",
                 Modifier.heightIn(min = TouchTarget).clickable(role = Role.Button) { onReport(recipe.nameFa) }.padding(vertical = 12.dp),
@@ -517,6 +545,9 @@ fun RecipeDetailScreen(
                 Modifier.padding(bottom = 16.dp),
                 style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary,
             )
+        }
+        if (justCooked && sug != null) {
+            TextAction("عکس غذایم را به اشتراک بگذارم", { sharingOpen = true }, Modifier.fillMaxWidth())
         }
         BottomActions {
             PrimaryButton("پختم", vm::startCooking, Modifier.weight(1f), enabled = sug != null)

@@ -14,6 +14,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import ir.sofrehyar.app.ui.FirstUseGuide
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -137,7 +138,7 @@ fun AtHandScreen(onBack: () -> Unit, onOpenRecipe: (String, Set<String>) -> Unit
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item { Hint("چیزهایی را که الان دم دستتان است تیک بزنید. چیزی در موجودی ذخیره نمی‌شود.") }
+            item { FirstUseGuide("at_hand", "با مواد دم‌دستی چه می‌شود پخت؟", "مواد را تیک بزنید تا پیشنهاد بگیرید. ثبت در موجودی اختیاری است.") }
             items(s.groups, key = { it.title }) { g ->
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(g.title, Modifier.padding(top = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleSmall)

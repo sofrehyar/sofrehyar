@@ -46,7 +46,7 @@ import javax.inject.Inject
 sealed interface InventoryEvent {
     data class Removed(val name: String, val snapshot: InventoryItem) : InventoryEvent
     data class RemovedMany(val count: Int, val snapshots: List<InventoryItem>) : InventoryEvent
-    data class Cooked(val recipeName: String, val changed: Int, val result: ir.sofrehyar.domain.recommend.CookResult) : InventoryEvent
+    data class Cooked(val recipeId: String, val recipeName: String, val changed: Int, val result: ir.sofrehyar.domain.recommend.CookResult) : InventoryEvent
 }
 
 /** Counts shown on the storage filter chips and the review card. */
@@ -136,7 +136,7 @@ class AppViewModel @Inject constructor(
     /** «پختم»: applies the confirmed plan; lives here so undo works after leaving the recipe. */
     fun cook(plan: ir.sofrehyar.domain.recommend.CookingPlan, finishedAsked: Set<Long>) = viewModelScope.launch {
         val r = cooking.cook(plan, finishedAsked)
-        _events.send(InventoryEvent.Cooked(plan.recipeName, r.before.size, r))
+        _events.send(InventoryEvent.Cooked(plan.recipeId, plan.recipeName, r.before.size, r))
     }
 
     fun undo(event: InventoryEvent) = viewModelScope.launch {

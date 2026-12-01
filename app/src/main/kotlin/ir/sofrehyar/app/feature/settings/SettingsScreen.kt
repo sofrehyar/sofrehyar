@@ -128,7 +128,7 @@ class SettingsViewModel @Inject constructor(
 
 /** Settings and «درباره سفره‌یار»: backup to a file, and the honest facts about the app. */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel(), onOpenGuide: (() -> Unit)? = null) {
     val s by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -147,6 +147,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel()) 
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            onOpenGuide?.let { SecondaryButton("راهنمای سفره‌یار", it, Modifier.fillMaxWidth()) }
             Text("پشتیبان‌گیری", Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             AppCard {
                 Text(
