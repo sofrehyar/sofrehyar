@@ -1,5 +1,7 @@
 package ir.sofrehyar.app.feature.recipes
 
+import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -13,6 +15,7 @@ import android.graphics.RectF
 import android.media.ExifInterface
 import android.net.Uri
 import android.os.Build
+import android.provider.MediaStore
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
@@ -46,6 +49,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.core.content.IntentCompat
 import androidx.core.content.res.ResourcesCompat
 import ir.sofrehyar.app.R
 import ir.sofrehyar.core.common.PersianDigits
@@ -61,33 +65,35 @@ private const val CARD_WIDTH = 1080
 private const val CARD_HEIGHT = 1350
 private const val PHOTO_HEIGHT = 960
 
-private class TakeFoodPhoto : ActivityResultContracts.TakePicture() {
-    override fun createIntent(context: Context, input: Uri): Intent =
-        super.createIntent(context, input).apply {
-            clipData = ClipData.newRawUri("عکس غذا", input)
+private fun captureFoodPhoto(output: Uri? = null): Intent =
+    Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+        if (output != null) {
+            putExtra(MediaStore.EXTRA_OUTPUT, output)
+            clipData = ClipData.newRawUri("عکس غذا", output)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         }
-}
+    }
 
 @Composable
 internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: (Boolean) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var cameraPath by rememberSaveable { mutableStateOf<String?>(null) }
+    var cameraCompatibilityMode by rememberSaveable { mutableStateOf(false) }
     var cardPath by rememberSaveable { mutableStateOf<String?>(null) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val caption = remember(suggestion) { fullRecipe(suggestion) }
 
-    fun render(uri: Uri, sourceFile: File? = null) {
+    fun render(sourceFile: File? = null, load: () -> Bitmap) {
         busy = true
         message = null
         preview = null
         cardPath = null
         scope.launch {
             try {
-                cardPath = withContext(Dispatchers.IO) { createCard(context, uri, suggestion).path }
+                cardPath = withContext(Dispatchers.IO) { createCard(context, load(), suggestion).path }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -100,14 +106,28 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
     }
 
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        uri?.let { render(it) }
+        uri?.let { render { decodeFoodPhoto(context, it) } }
     }
-    val takeFoodPhoto = remember { TakeFoodPhoto() }
-    val camera = rememberLauncherForActivityResult(takeFoodPhoto) { success ->
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val file = cameraPath?.let(::File)
         cameraPath = null
-        if (success && file != null) render(sharingUri(context, file), file)
-        else file?.delete()
+        if (result.resultCode == Activity.RESULT_OK) {
+            val returned = result.data
+            val uri = returned?.data
+            val thumbnail = returned?.let { IntentCompat.getParcelableExtra(it, "data", Bitmap::class.java) }
+            when {
+                file != null && file.length() > 0L -> render(file) { decodeFoodPhoto(context, sharingUri(context, file)) }
+                uri != null -> render(file) { decodeFoodPhoto(context, uri) }
+                thumbnail != null -> render(file) { thumbnail }
+                else -> {
+                    file?.delete()
+                    cameraCompatibilityMode = true
+                    message = "دوربین عکسی تحویل نداد. دوباره عکس بگیرید یا از گالری انتخاب کنید."
+                }
+            }
+        } else {
+            file?.delete()
+        }
     }
     LaunchedEffect(cardPath) {
         preview = cardPath?.let { path -> withContext(Dispatchers.IO) { BitmapFactory.decodeFile(path) } }
@@ -151,17 +171,26 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
                         message = "برنامه‌ای برای انتخاب عکس پیدا نشد."
                     }
                 })
-                TextButton(enabled = !busy, onClick = {
+                SecondaryButton("گرفتن عکس", modifier = Modifier.fillMaxWidth(), enabled = !busy, onClick = {
+                    message = null
                     try {
-                        val file = tempImage(context, "camera")
-                        cameraPath = file.path
-                        camera.launch(sharingUri(context, file))
+                        val intent = if (cameraCompatibilityMode) captureFoodPhoto() else {
+                            val file = tempImage(context, "camera")
+                            cameraPath = file.path
+                            captureFoodPhoto(sharingUri(context, file))
+                        }
+                        camera.launch(intent)
+                    } catch (_: ActivityNotFoundException) {
+                        cameraPath?.let { File(it).delete() }
+                        cameraPath = null
+                        message = "برنامهٔ دوربین پیدا نشد. می‌توانید از گالری عکس انتخاب کنید."
                     } catch (_: Exception) {
                         cameraPath?.let { File(it).delete() }
                         cameraPath = null
-                        message = "دوربین در دسترس نیست. می‌توانید از گالری عکس انتخاب کنید."
+                        cameraCompatibilityMode = true
+                        message = "باز کردن دوربین انجام نشد. دوباره امتحان کنید یا از گالری عکس انتخاب کنید."
                     }
-                }) { Text("گرفتن عکس") }
+                })
                 TextButton(onClick = {
                     val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
                     clipboard.setPrimaryClip(ClipData.newPlainText(suggestion.recipe.nameFa, caption))
@@ -245,8 +274,7 @@ private fun shareCard(context: Context, file: File, caption: String) {
     context.startActivity(Intent.createChooser(intent, "اشتراک‌گذاری کارت"))
 }
 
-private fun createCard(context: Context, uri: Uri, suggestion: Suggestion): File {
-    val photo = decodeFoodPhoto(context, uri)
+private fun createCard(context: Context, photo: Bitmap, suggestion: Suggestion): File {
     val card = Bitmap.createBitmap(CARD_WIDTH, CARD_HEIGHT, Bitmap.Config.ARGB_8888)
     try {
         val canvas = Canvas(card)

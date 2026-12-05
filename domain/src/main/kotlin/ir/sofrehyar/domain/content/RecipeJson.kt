@@ -205,9 +205,13 @@ object RecipeRules {
         val all = r.ingredients.mapNotNull { catalog[it.ingredientId] }
         val tags = mutableSetOf<String>()
         if (r.totalMinutes <= 30 && r.advancePrepMinutes == 0) tags += TAG_QUICK
-        if (required.filter { it.role == IngredientRole.MAIN }.none { catalog[it.ingredientId]?.costTier == CostTier.EXPENSIVE }) {
-            tags += TAG_ECONOMICAL
+        val hasAffordableMain = required.any {
+            it.role == IngredientRole.MAIN && catalog[it.ingredientId]?.costTier == CostTier.CHEAP
         }
+        val hasOnlyKnownAffordableRequirements = required.all {
+            catalog[it.ingredientId]?.costTier in setOf(CostTier.CHEAP, CostTier.MEDIUM)
+        }
+        if (hasAffordableMain && hasOnlyKnownAffordableRequirements) tags += TAG_ECONOMICAL
         if (all.none { it.categoryId == MEAT_CATEGORY }) tags += TAG_VEGETARIAN
         if (all.none { it.categoryId in ANIMAL_CATEGORIES || it.id in ANIMAL_EXTRA }) tags += TAG_NO_ANIMAL
         return tags

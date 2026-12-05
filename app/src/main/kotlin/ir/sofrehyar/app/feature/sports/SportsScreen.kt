@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import ir.sofrehyar.app.ui.FirstUseGuide
@@ -25,6 +27,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
+import ir.sofrehyar.app.R
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -85,11 +90,12 @@ class SportsNutritionViewModel @Inject constructor(catalog: CatalogRepository) :
 @Composable
 fun SportsHomeCard(goal: SportsGoal?, onOpen: () -> Unit) {
     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft, onClick = onOpen) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_sports_plate), null, Modifier.size(36.dp), tint = Color.Unspecified)
             Column(Modifier.weight(1f)) {
                 Text("بخش ورزشی", style = MaterialTheme.typography.titleSmall, color = Palette.Green)
                 Text(
-                    goal?.label ?: "انتخاب هدف و دیدن پیشنهادهای غذا",
+                    goal?.label ?: "پیشنهاد غذا و برآورد ارزش غذایی",
                     style = MaterialTheme.typography.bodySmall,
                     color = Palette.TextSecondary,
                 )
@@ -140,9 +146,23 @@ fun SportsScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
-                FirstUseGuide("sports", "پیشنهاد غذا برای هدف شما", "یک هدف انتخاب کنید تا ترتیب پیشنهادها بر همان اساس تنظیم شود. در هر دستور، برآورد ارزش غذایی هر سهم را در صورت وجود داده می‌بینید.")
+                FirstUseGuide("sports", "پیشنهاد غذا و ارزش غذایی", "برای دریافت پیشنهاد متناسب، هدف ورزشی‌تان را انتخاب کنید. برآورد ارزش غذایی را می‌توانید مستقل از هدف ببینید.")
             }
             item {
+                AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(painterResource(R.drawable.ic_sports_plate), null, Modifier.size(40.dp), tint = Color.Unspecified)
+                        Text("ورزش و تغذیه", style = MaterialTheme.typography.titleLarge, color = Palette.Green)
+                    }
+                    ChoiceChips(
+                        listOf(false to "پیشنهاد ورزشی", true to "برآورد ارزش غذایی"),
+                        showAll,
+                        { showAll = it },
+                        filled = true,
+                    )
+                }
+            }
+            if (!showAll) item {
                 AppCard {
                     Text("هدف دلخواه شما", style = MaterialTheme.typography.titleMedium)
                     ChoiceChips(SportsGoal.entries.map { it to it.label }, goal, preferences::choose, filled = true)
@@ -155,16 +175,11 @@ fun SportsScreen(
                         },
                     )
                     if (goal != null) {
-                        SecondaryButton(
-                            if (showAll) "دیدن پیشنهادهای ورزشی" else "برآورد ارزش غذایی دستورها",
-                            { showAll = !showAll },
-                            Modifier.fillMaxWidth(),
-                        )
-                        SecondaryButton("خاموش‌کردن بخش ورزشی", { preferences.choose(null) }, Modifier.fillMaxWidth())
+                        SecondaryButton("پاک‌کردن هدف ورزشی", { preferences.choose(null) }, Modifier.fillMaxWidth())
                     }
                 }
             }
-            if (goal != null) {
+            if (showAll || goal != null) {
                 if (showAll) item {
                     OutlinedTextField(
                         value = query,
@@ -187,13 +202,15 @@ fun SportsScreen(
                     else -> items(visible, key = { it.first.recipe.id }) { (suggestion, estimate) ->
                         AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
                             val portion = estimate?.portion
-                            if (!showAll && portion != null) {
+                            if (showAll && portion != null) {
+                                Hint("${kcal(portion.kcal)} و ${grams(portion.protein)} پروتئین در هر سهم")
+                            } else if (portion != null) {
                                 Text("ورزشی", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
                                 Hint(
                                     when (goal) {
                                         SportsGoal.GAIN -> "پروتئین تقریبی هر سهم: ${grams(portion.protein)}"
                                         SportsGoal.LOSS -> "انرژی تقریبی هر سهم: ${kcal(portion.kcal)}"
-                                        SportsGoal.MAINTAIN -> suggestion.status.faLabel
+                                        SportsGoal.MAINTAIN, null -> suggestion.status.faLabel
                                     },
                                 )
                             }
@@ -216,6 +233,7 @@ fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = 
         selected.parentId?.let { it to selected.id }
     }.toMap()
     val estimate = remember(suggestion, ingredients, selectedIds) { Nutrition.estimate(suggestion, ingredients, groupChoices) }
+    var showTotal by rememberSaveable(suggestion.recipe.id) { mutableStateOf(false) }
     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
         Text("برآورد ارزش غذایی", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
         for ((group, options) in groups) {
@@ -232,8 +250,13 @@ fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = 
         if (estimate == null) {
             Hint("برآورد در دسترس نیست.")
         } else {
-            NutrientColumn("هر سهم", estimate.portion)
-            NutrientColumn("کل غذا برای ${PersianDigits.toPersian(estimate.servings)} نفر", estimate.total)
+            ChoiceChips(
+                listOf(false to "هر سهم", true to "کل غذا برای ${PersianDigits.toPersian(estimate.servings)} نفر"),
+                showTotal,
+                { showTotal = it },
+                filled = true,
+            )
+            NutrientRows(if (showTotal) estimate.total else estimate.portion)
             Hint("برآورد بر اساس مقدار مواد این دستور است. برای مقدارهای بازه‌ای، حد پایین حساب می‌شود. مواد اختیاری و ادویهٔ بدون مقدار در برآورد لحاظ نشده‌اند.")
             Hint("منبع مرجع: USDA FoodData Central")
         }
@@ -250,14 +273,27 @@ private fun nutritionOptionName(ingredient: Ingredient): String = when (ingredie
 }
 
 @Composable
-private fun NutrientColumn(title: String, values: NutrientAmounts) {
-    Text(title, style = MaterialTheme.typography.titleSmall)
-    Text("انرژی: ${kcal(values.kcal)}")
-    Text("پروتئین: ${grams(values.protein)}")
-    Text("چربی: ${grams(values.fat)}")
-    Text("کربوهیدرات: ${grams(values.carbohydrates)}")
-    values.fiber?.let { Text("فیبر: ${grams(it)}") }
-    values.saturatedFat?.let { Text("چربی اشباع: ${grams(it)}") }
+private fun NutrientRows(values: NutrientAmounts) {
+    val rows = listOfNotNull(
+        "انرژی" to kcal(values.kcal),
+        "پروتئین" to grams(values.protein),
+        "چربی" to grams(values.fat),
+        "کربوهیدرات" to grams(values.carbohydrates),
+        values.fiber?.let { "فیبر" to grams(it) },
+        values.saturatedFat?.let { "چربی اشباع" to grams(it) },
+    )
+    AppCard {
+        rows.forEach { (label, amount) ->
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                Text(amount, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Palette.Green)
+            }
+        }
+    }
 }
 
 private fun grams(value: Double) = "${Quantity.formatAmount(value)} گرم"
