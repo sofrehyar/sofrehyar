@@ -2,6 +2,7 @@ package ir.sofrehyar.domain.content
 
 import ir.sofrehyar.core.common.MeasureUnit
 import ir.sofrehyar.core.common.Quantity
+import ir.sofrehyar.domain.model.CostTier
 import ir.sofrehyar.domain.model.IngredientRef
 import ir.sofrehyar.domain.model.InventoryItem
 import ir.sofrehyar.domain.model.ReviewLevel
@@ -40,6 +41,19 @@ class BundledRecipesTest {
         assertTrue(RecipeRules.TAG_NO_ANIMAL !in tags.getValue("کوکو سیب‌زمینی"), "eggs are animal products")
         assertTrue(RecipeRules.TAG_ECONOMICAL in tags.getValue("استانبولی پلو"))
         assertTrue(RecipeRules.TAG_ECONOMICAL !in tags.getValue("خوراک مرغ و سیب‌زمینی"))
+    }
+
+    @Test
+    fun expensiveOptionalIngredientDoesNotDisqualifyAnEconomicalRecipe() {
+        val recipe = bundle.recipes.single { it.nameFa == "استانبولی پلو" }
+        val expensive = catalog.values.first { it.costTier == CostTier.EXPENSIVE }
+        val extra = recipe.ingredients.last().copy(ingredientId = expensive.id)
+        fun tags(optional: Boolean) = RecipeRules.computedTags(
+            recipe.copy(ingredients = recipe.ingredients + extra.copy(optional = optional)),
+            catalog,
+        )
+        assertTrue(RecipeRules.TAG_ECONOMICAL in tags(optional = true))
+        assertTrue(RecipeRules.TAG_ECONOMICAL !in tags(optional = false))
     }
 
     /** Phase 4 acceptance: with the common onboarding checklist, at least 5 dishes are ready or nearly. */

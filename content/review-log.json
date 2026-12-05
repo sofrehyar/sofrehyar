@@ -3000,6 +3000,366 @@
         "legal"
       ],
       "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.sibzamini_golabi",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.sibzamini_sorkh_anardaneh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.sibzamini_baked_pinto",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.sib_poori_lapeh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.lapeh_panini",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.ash_sib_maash",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.rice_sib_crust",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.omlet_bolghur",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.bread_chickpea_crepe",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.maash_golpar",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_bulgur_pickle",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.cabbage_wrap_mung",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.kuku_arad_tokhmeh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.dal_havij",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.tost_gojeh_panir",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.ash_bolghur_lapeh",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.noodle_carrot_onion",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_baked_cabbage",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.pinto_bulgur_bites",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.sib_onion_soup",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.salad_lentil_beet",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.milk_bulgur",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.polo_tokhm_morgh_tabe",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.kadoo_keshmesh_tabe",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.shalgam_sir_tanori",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.noon_sangak_sabzi_egg",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.karoon_soup_rice_yogurt",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.noodle_sibzamini_sauce",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.egg_braised_cabbage",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
+    },
+    {
+      "recipeId": "rec.dami_oat_rice",
+      "level": "TEXT_REVIEWED",
+      "date": "2026-12-05",
+      "batch": "sofrehyar_economic_draft_01",
+      "roles": [
+        "chef",
+        "nutrition",
+        "legal"
+      ],
+      "checklist": "council-phase5-v1"
     }
   ]
 }

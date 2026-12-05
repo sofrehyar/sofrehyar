@@ -1,5 +1,5 @@
 {
-  "contentVersion": 8,
+  "contentVersion": 9,
   "_comment": "بانک رسپی. همه رسپی‌ها پیش‌نویس‌اند تا صاحب محصول بپزد و تأیید کند؛ مقدار ادویه‌ها راهنماست و از موجودی کم نمی‌شود.",
   "recipes": [
     {
@@ -20419,6 +20419,1981 @@
         },
         {
           "text": "برنج را به تکه‌های کوچک برش دهید و پنیر خردشده و پیازچه را روی آن بگذارید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.sibzamini_golabi",
+      "nameFa": "سیب‌زمینی بادبزنی با سیر",
+      "summary": "سیب‌زمینی ورقه‌خورده با لبه‌های برشته و روغن سیر.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 5,
+      "passiveMinutes": 45,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.paprika",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "فر را روی ۲۰۰ درجه گرم کنید. هر سیب‌زمینی را بشویید و به فاصلهٔ چند میلی‌متر برش بزنید؛ برش‌ها تا انتها نرسند."
+        },
+        {
+          "text": "روغن، پاپریکا، نمک و فلفل را مخلوط کنید. نیمی را روی سیب‌زمینی‌ها بمالید."
+        },
+        {
+          "text": "در فر بگذارید و پس از ۲۵ دقیقه باقی روغن را بین برش‌های بازشده بمالید.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "بپزید تا چنگال به مرکز برسد. سیر رنده‌شده را در ۵ دقیقهٔ پایانی بین برش‌ها بمالید تا نسوزد.",
+          "timerMinutes": 20
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.sibzamini_sorkh_anardaneh",
+      "nameFa": "سیب‌زمینی قاچی برشته",
+      "summary": "قاچ‌های سیب‌زمینی برشته با چاشنی اختیاری رب انار.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 8,
+      "passiveMinutes": 28,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pomegranate_paste",
+          "q": 1,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 2,
+          "unit": "tbsp",
+          "optional": true
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی‌ها را قاچ کنید و در آب ساده چند دقیقه بجوشانید تا لبه‌ها کمی نرم شوند.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "آبکش و خشک کنید. با روغن و نمک مخلوط کنید و در یک لایه در فر ۲۲۰ درجه بچینید.",
+          "timerMinutes": 28
+        },
+        {
+          "text": "در صورت استفاده، رب انار را با آبِ مشخص‌شده در فهرست مواد روی حرارت ملایم باز کنید و روی قاچ‌های برشته بریزید. فلفل بزنید و سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.sibzamini_baked_pinto",
+      "nameFa": "سیب‌زمینی شکم‌پر با لوبیا چیتی",
+      "summary": "سیب‌زمینی تنوری پرشده با لوبیا چیتی و پیاز.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "passiveMinutes": 85,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pinto_bean",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "نصف قاشق چای‌خوری"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لوبیا را از شب قبل خیس کنید. آب خیساندن را دور بریزید و با آب تازه به جوش کامل برسانید و بپزید تا مغز لوبیا نرم شود.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "سیب‌زمینی‌های درشت را بشویید و چند جا سوراخ کنید. هم‌زمان با لوبیا در فر ۲۰۰ درجه بپزید تا مغزشان نرم شود.",
+          "timerMinutes": 50
+        },
+        {
+          "text": "پیاز خردشده و رب را در روغن تفت دهید. لوبیای پخته، زیره و چند قاشق آب پخت را اضافه کنید و بجوشانید تا غلیظ شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "روی سیب‌زمینی‌ها شکاف دهید، مغز را با چنگال باز کنید و سهمی از خوراک لوبیا در هر کدام بگذارید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 480
+    },
+    {
+      "id": "rec.sib_poori_lapeh",
+      "nameFa": "پورهٔ سیب‌زمینی و لپه با پیاز داغ",
+      "summary": "پورهٔ دو ماده‌ای با پیاز برشته و زیره.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 12,
+      "passiveMinutes": 35,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.split_pea",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لپه را یک ساعت خیس کنید. با آب تازه بجوشانید تا نرم شود.",
+          "timerMinutes": 35
+        },
+        {
+          "text": "هم‌زمان سیب‌زمینی پوست‌گرفته و خردشده را در قابلمهٔ جداگانه بجوشانید تا نرم شود.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "پیاز خلالی را در روغن تفت دهید. زیره را در پایان اضافه کنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "لپه و سیب‌زمینی را آبکش و له کنید. به‌تدریج از آب پخت لپه بریزید تا بافت پوره مناسب شود. نمک و فلفل بزنید و با پیاز سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.lapeh_panini",
+      "nameFa": "لقمهٔ لپه و خیارشور",
+      "summary": "لپهٔ له‌شده با چاشنی لیمو در نان تافتون.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 8,
+      "passiveMinutes": 35,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.split_pea",
+          "q": 220,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.taftoon",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pickles",
+          "q": 80,
+          "unit": "g"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لپه را یک ساعت خیس کنید و در آب تازه بجوشانید تا کاملاً نرم شود.",
+          "timerMinutes": 35
+        },
+        {
+          "text": "آبکش کنید و با چنگال له کنید. آب‌لیمو، روغن، نمک و فلفل را اضافه کنید."
+        },
+        {
+          "text": "هویج را رنده و خیارشور را خرد کنید. نان را به اندازهٔ هر سهم برش دهید، لپه و سبزیجات را وسط آن بگذارید و بپیچید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.ash_sib_maash",
+      "nameFa": "آش ماش و سیب‌زمینی",
+      "summary": "آش غلیظ ماش و سیب‌زمینی با نعناع داغ.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 10,
+      "passiveMinutes": 40,
+      "difficulty": "EASY",
+      "dishType": "آش",
+      "ingredients": [
+        {
+          "id": "ing.mung_bean",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.rice",
+          "q": 60,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 1.6,
+          "unit": "l"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ماش را یک ساعت خیس کنید و آبکش کنید. آن را با آب تازه در قابلمه بجوشانید.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "پیاز را خرد کنید و در روغن همراه زردچوبه تفت دهید. نیمی را با برنج شسته و سیب‌زمینی نگینی به قابلمه اضافه کنید."
+        },
+        {
+          "text": "روی شعلهٔ ملایم بجوشانید تا ماش و برنج کاملاً نرم شوند و سیب‌زمینی بپزد.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "نعناع را چند ثانیه با باقی پیاز تفت دهید. نمک و فلفل آش را تنظیم کنید و نعناع داغ را روی آن بریزید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.rice_sib_crust",
+      "nameFa": "ته‌دیگ برنجی و سیب‌زمینی تابه‌ای",
+      "summary": "پوستهٔ برشتهٔ سیب‌زمینی با لایهٔ نازک کته.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 10,
+      "passiveMinutes": 34,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.potato",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.rice",
+          "q": 220,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 440,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید و با آب و نمک بجوشانید تا بیشتر آب جذب شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "سیب‌زمینی‌ها را نازک ورقه کنید و با زردچوبه در کف تابهٔ روغنی بچینید."
+        },
+        {
+          "text": "برنج نیم‌پز را روی آن پهن کنید. در تابه را بگذارید و با حرارت ملایم بپزید تا برنج نرم و زیر سیب‌زمینی برشته شود.",
+          "timerMinutes": 34
+        },
+        {
+          "text": "چند دقیقه پس از خاموش‌کردن شعله، لبه‌ها را آزاد کنید و ته‌دیگ را در ظرف برگردانید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.omlet_bolghur",
+      "nameFa": "تخم‌مرغ با بلغور برشته و پیاز",
+      "summary": "بلغور نرم و برشته با تخم‌مرغی که روی تابه می‌بندد.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 14,
+      "passiveMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.bulgur",
+          "q": 160,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 330,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بلغور را بشویید و با آب و کمی نمک بپزید تا نرم شود و آبش را بکشد.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "پیاز ریز را با روغن و زردچوبه تفت دهید، بلغور را اضافه کنید و در تابه پهن کنید تا کف آن برشته شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "تخم‌مرغ را روی بلغور بشکنید و با حرارت کم و درِ بسته بپزید تا سفیده و زرده کاملاً ببندند.",
+          "timerMinutes": 6
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.bread_chickpea_crepe",
+      "nameFa": "نان تابه‌ای آرد نخودچی و پیاز",
+      "summary": "نان نازک تابه‌ای با پیاز ریز و زیره.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 16,
+      "passiveMinutes": 15,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.chickpea_flour",
+          "q": 220,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.water",
+          "q": 350,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "آرد نخودچی و آب را مخلوط کنید تا مایهٔ یکدست شود. زیره، پیاز ریزخردشده، نمک و فلفل را بریزید."
+        },
+        {
+          "text": "مایه را پیش از پخت استراحت دهید.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "تابه را کم‌چرب کنید. مایه را در نوبت‌های جدا به‌شکل نازک پهن کنید. این مقدار برای چهار نان تابه‌ای متوسط است."
+        },
+        {
+          "text": "هر نان را وقتی لبه‌ها بستند برگردانید و بپزید تا هر دو سطح طلایی شوند و داخلش خمیر نماند.",
+          "timerMinutes": 4
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.maash_golpar",
+      "nameFa": "ماش پخته با گلپر و آب‌غوره",
+      "summary": "دانه‌های ماش پخته با پیاز خام ریز، گلپر و آب‌غوره.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 5,
+      "passiveMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.mung_bean",
+          "q": 240,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.golpar",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 25,
+          "unit": "g"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ماش را یک ساعت خیس کنید و آبکش کنید. با آب تازه بجوشانید تا دانه‌ها نرم شوند ولی وا نروند.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "پیاز و جعفری را ریز خرد کنید. ماش را آبکش کنید و آب اضافی را بگیرید."
+        },
+        {
+          "text": "آب‌غوره، گلپر، نمک و فلفل را روی ماش بریزید و با پیاز و جعفری مخلوط کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.salad_bulgur_pickle",
+      "nameFa": "سالاد بلغور و خیارشور",
+      "summary": "بلغور پخته با خیارشور، هویج و جعفری در چاشنی لیمو.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 4,
+      "passiveMinutes": 16,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.bulgur",
+          "q": 180,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.pickles",
+          "q": 90,
+          "unit": "g"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 35,
+          "unit": "g"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 360,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "بلغور را بشویید و با آب بپزید تا نرم شود و آبش را بکشد.",
+          "timerMinutes": 16
+        },
+        {
+          "text": "بلغور را در ظرف پهن کنید تا بخارش خارج شود. خیارشور را ریز خرد کنید و هویج را رنده کنید."
+        },
+        {
+          "text": "بلغور، خیارشور، هویج و جعفری خردشده را با روغن و آب‌لیمو مخلوط کنید. نمک را پس از چشیدن اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.cabbage_wrap_mung",
+      "nameFa": "بقچهٔ کلم با ماش و بلغور",
+      "summary": "برگ کلم پرشده با ماش، بلغور و پیاز.",
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 12,
+      "passiveMinutes": 55,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 550,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.mung_bean",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bulgur",
+          "q": 100,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 250,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "ماش را یک ساعت خیس کنید و با آب تازه بجوشانید تا کاملاً نرم شود. هم‌زمان بلغور را خیس کنید و آب اضافی را بگیرید.",
+          "timerMinutes": 30
+        },
+        {
+          "text": "برگ‌های کلم را در آب جوش نرم کنید. قسمت ضخیم رگبرگ را نازک کنید.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "پیاز را در روغن تفت دهید و با ماش، بلغور، نمک و فلفل مخلوط کنید. از مخلوط در برگ‌ها بگذارید و بپیچید."
+        },
+        {
+          "text": "بقچه‌ها را کف قابلمه بچینید. رب را با آبِ مشخص‌شده در فهرست مواد رقیق کنید و از کنارهٔ قابلمه بریزید. درِ قابلمه را بگذارید و بپزید تا بلغور و کلم کاملاً نرم شوند.",
+          "timerMinutes": 25
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.kuku_arad_tokhmeh",
+      "nameFa": "کوکوی آرد نخودچی و هویج",
+      "summary": "کوکوی هویج رنده‌شده با آرد نخودچی و تخم‌مرغ.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 20,
+      "passiveMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "کوکو",
+      "ingredients": [
+        {
+          "id": "ing.carrot",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.chickpea_flour",
+          "q": 70,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 3,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "هویج و پیاز را رنده کنید و آب اضافی پیاز را بگیرید."
+        },
+        {
+          "text": "تخم‌مرغ، آرد نخودچی، زیره، نمک و فلفل را اضافه کنید و مایه را هم بزنید."
+        },
+        {
+          "text": "مایه را به‌صورت کوکوهای کوچک در تابهٔ روغنی پهن کنید. هر دو سمت را بپزید تا طلایی شود و تخم‌مرغ وسط کوکو کاملاً ببندد.",
+          "timerMinutes": 20
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.dal_havij",
+      "nameFa": "خوراک لپهٔ له‌شده و هویج",
+      "summary": "خوراک غلیظ لپه با هویج و زیره.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 12,
+      "passiveMinutes": 40,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.split_pea",
+          "q": 250,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لپه را یک ساعت خیس و سپس آبکش کنید. در آب تازه بجوشانید تا کاملاً نرم شود.",
+          "timerMinutes": 35
+        },
+        {
+          "text": "پیاز خردشده و هویج نگینی را در روغن تفت دهید. رب و زیره را اضافه کنید و کمی دیگر تفت دهید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "لپه را با پشت قاشق تا حدی له کنید و همراه کمی از آب پخت به هویج اضافه کنید. بجوشانید تا هویج نرم و خوراک یکدست شود.",
+          "timerMinutes": 8
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.tost_gojeh_panir",
+      "nameFa": "نان برشته با گوجه و پنیر",
+      "summary": "نان تابه‌ای با گوجهٔ کم‌آب و پنیر سفید.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 12,
+      "passiveMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.toast_bread",
+          "q": 8,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.tomato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.white_cheese",
+          "q": 180,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.oregano",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "گوجه‌ها را ورقه کنید، با کمی روغن در تابه تفت دهید تا آب سطحی‌شان کم شود.",
+          "timerMinutes": 5
+        },
+        {
+          "text": "روی هر سهم نان، گوجهٔ تفت‌خورده و پنیر خردشده بگذارید. پونهٔ کوهی و فلفل بپاشید. به شوری پنیر توجه کنید و در صورت نیاز کمی نمک بزنید."
+        },
+        {
+          "text": "نان‌ها را در تابهٔ دردار روی شعلهٔ ملایم بگذارید تا نان برشته و پنیر گرم شود.",
+          "timerMinutes": 7
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.ash_bolghur_lapeh",
+      "nameFa": "آش بلغور و لپه با کلم",
+      "summary": "آش بلغور و لپه با کلم سفید و نعناع خشک.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 10,
+      "passiveMinutes": 46,
+      "difficulty": "EASY",
+      "dishType": "آش",
+      "ingredients": [
+        {
+          "id": "ing.split_pea",
+          "q": 170,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bulgur",
+          "q": 150,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.cabbage",
+          "q": 300,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 1.6,
+          "unit": "l"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لپه را یک ساعت خیس کنید. آبش را دور بریزید و در آب تازه بجوشانید تا نرم شود.",
+          "timerMinutes": 35
+        },
+        {
+          "text": "پیاز را خرد کنید و در روغن تفت دهید. کلم نواری و بلغور شسته را اضافه کنید و مخلوط کنید."
+        },
+        {
+          "text": "لپهٔ پخته و آب را بریزید. روی شعلهٔ ملایم بجوشانید تا بلغور و کلم کاملاً نرم شوند.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "نمک، فلفل و نعناع خشک را در پایان اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.noodle_carrot_onion",
+      "nameFa": "ماکارونی با پیاز و هویج تفت‌داده",
+      "summary": "ماکارونی با سس هویج و پیاز تفت‌داده و رب.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 20,
+      "passiveMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "ماکارونی",
+      "ingredients": [
+        {
+          "id": "ing.pasta",
+          "q": 360,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.paprika",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلالی و هویج را درشت رنده کنید. پیاز را در روغن تفت دهید و به‌محض نرم‌شدن، هویج را بیفزایید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "رب و پاپریکا را اضافه کنید. کمی آب بریزید و غلظت سس را تنظیم کنید.",
+          "timerMinutes": 7
+        },
+        {
+          "text": "ماکارونی را هم‌زمان در آب‌نمک بجوشانید و آبکش کنید. با سس مخلوط کنید و دو دقیقه روی شعله هم بزنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.salad_baked_cabbage",
+      "nameFa": "سالاد کلم برشته و هویج خام",
+      "summary": "کلم فرپز با هویج خام و چاشنی آب‌لیمو.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 4,
+      "passiveMinutes": 22,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 550,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.sumac",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "کلم را درشت خرد کنید، با روغن و نمک مخلوط کنید و در یک لایه روی سینی بریزید."
+        },
+        {
+          "text": "در فر ۲۲۰ درجه بگذارید تا لبه‌ها برشته و بخش‌های ضخیم نرم شوند.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "هویج را خلال نازک کنید. کلم را با هویج، سماق، آب‌لیمو و فلفل مخلوط و سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.pinto_bulgur_bites",
+      "nameFa": "گلولهٔ برشتهٔ لوبیا چیتی و بلغور",
+      "summary": "گلولهٔ لوبیا و بلغور با پوستهٔ برشتهٔ فر.",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 10,
+      "passiveMinutes": 80,
+      "difficulty": "EASY",
+      "dishType": "کتلت و کوفته",
+      "ingredients": [
+        {
+          "id": "ing.pinto_bean",
+          "q": 220,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.bulgur",
+          "q": 110,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.breadcrumbs",
+          "q": 70,
+          "unit": "g"
+        },
+        {
+          "id": "ing.egg",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.cumin",
+          "note": "نصف قاشق چای‌خوری"
+        }
+      ],
+      "steps": [
+        {
+          "text": "لوبیا را از شب قبل خیس کنید. آب خیساندن را دور بریزید. لوبیا را در آب تازه به جوش کامل برسانید و تا نرم‌شدن مغز آن بپزید. سپس آبکش کنید و له کنید.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "در همان زمان، بلغور را با آب بپزید تا نرم شود. خوب آبکش کنید و بگذارید بلغور و لوبیا کمی از داغی بیفتند. سپس با پیاز رنده‌شده و آب‌گرفته، لوبیا، تخم‌مرغ و زیره مخلوط کنید.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "مخلوط را گلوله کنید، در پودر سوخاری بغلتانید و با روغن روی سینی چرب بچینید."
+        },
+        {
+          "text": "در فر ۲۰۰ درجه بپزید تا رویه طلایی و تخم‌مرغِ مرکز کاملاً پخته شود. در میانهٔ پخت گلوله‌ها را برگردانید.",
+          "timerMinutes": 24
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 480
+    },
+    {
+      "id": "rec.sib_onion_soup",
+      "nameFa": "سوپ پیاز و سیب‌زمینی با نان برشته",
+      "summary": "پیاز نرم و شیرین‌شده در سوپ سیب‌زمینی با تکه‌های نان.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 20,
+      "passiveMinutes": 22,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.onion",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.taftoon",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 1.2,
+          "unit": "l"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلال کنید و روی حرارت ملایم در روغن هم بزنید تا نرم و طلایی شود.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "سیب‌زمینی نگینی و آب را اضافه کنید. بجوشانید تا سیب‌زمینی نرم شود و بخشی از آن را با پشت قاشق له کنید.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "نان را جداگانه در تابه برشته کنید. نمک و فلفل سوپ را تنظیم کنید و نان را موقع سرو اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.salad_lentil_beet",
+      "nameFa": "سالاد عدس و چغندر با نعناع",
+      "summary": "عدس و چغندر پخته با چاشنی ترش و نعناع خشک.",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 6,
+      "passiveMinutes": 40,
+      "difficulty": "EASY",
+      "dishType": "سالاد",
+      "ingredients": [
+        {
+          "id": "ing.lentil",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.beet",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "عدس را یک ساعت خیس کنید، سپس با آب تازه بجوشانید تا نرم شود و دانه‌ها شکلشان را نگه دارند.",
+          "timerMinutes": 25
+        },
+        {
+          "text": "هم‌زمان چغندر را پوست بگیرید، مکعبی ببرید و جداگانه با آب بپزید تا چنگال به مرکز برسد.",
+          "timerMinutes": 35
+        },
+        {
+          "text": "عدس و چغندر را آبکش کنید و با نعناع، آب‌لیمو، روغن، نمک و فلفل مخلوط کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED",
+      "advancePrepMinutes": 60
+    },
+    {
+      "id": "rec.milk_bulgur",
+      "nameFa": "بلغور شیر با دارچین",
+      "summary": "بلغور پخته در شیر با چاشنی دارچین.",
+      "servings": 4,
+      "prepMinutes": 8,
+      "cookMinutes": 6,
+      "passiveMinutes": 24,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.bulgur",
+          "q": 200,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.milk",
+          "q": 600,
+          "unit": "ml",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.water",
+          "q": 350,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.cinnamon",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.sugar",
+          "q": 15,
+          "unit": "g",
+          "optional": true
+        }
+      ],
+      "steps": [
+        {
+          "text": "بلغور را بشویید و با آب در قابلمه به جوش برسانید. اجازه دهید روی حرارت کم نرم شود.",
+          "timerMinutes": 14
+        },
+        {
+          "text": "شیر را اضافه کنید و هم بزنید تا دوباره نزدیک جوش برسد. شعله را کم کنید و هر چند دقیقه ته قابلمه را هم بزنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "وقتی مخلوط غلیظ شد، دارچین و در صورت تمایل شکر را اضافه کنید و سرو کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.polo_tokhm_morgh_tabe",
+      "nameFa": "پلوی برشته با تخم‌مرغ و پیازچه",
+      "summary": "کتهٔ برشته در تابه با تخم‌مرغ و پیازچه.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 12,
+      "passiveMinutes": 22,
+      "difficulty": "EASY",
+      "dishType": "پلو",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 280,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.scallion",
+          "q": 80,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 500,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "برنج را بشویید و با آب و نمک به جوش آورید. صبر کنید تا آب جذب شود، سپس روی شعلهٔ کم دم کنید.",
+          "timerMinutes": 22
+        },
+        {
+          "text": "پیازچه را خرد کنید و با روغن کوتاه تفت دهید. کته را اضافه کنید و کف تابه پهن کنید تا زیر آن کمی برشته شود.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "تخم‌مرغ‌ها را هم بزنید و روی برنج بریزید. برنج را آرام زیرورو کنید و بپزید تا تخم‌مرغ کاملاً ببندد.",
+          "timerMinutes": 5
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.kadoo_keshmesh_tabe",
+      "nameFa": "خوراک کدو سبز و کشمش با پیاز",
+      "summary": "کدوهای تابه‌ای با پیاز طلایی و کشمش.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 18,
+      "passiveMinutes": 0,
+      "difficulty": "EASY",
+      "dishType": "خوراک",
+      "ingredients": [
+        {
+          "id": "ing.zucchini",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 2,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.raisin",
+          "q": 65,
+          "unit": "g"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.verjuice",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلالی کنید و در روغن روی حرارت ملایم تفت دهید تا طلایی شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "کدوها را نیم‌حلقه کنید و همراه زردچوبه اضافه کنید. هر چند دقیقه زیرورو کنید تا کدو بپزد و آب تابه کم شود.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "کشمش شسته، آب‌غوره، نمک و فلفل را اضافه کنید و کمی دیگر تفت دهید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.shalgam_sir_tanori",
+      "nameFa": "شلغم تنوری با سیر و سماق",
+      "summary": "قاچ‌های شلغم با سیر و سماق که در فر برشته می‌شوند.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 4,
+      "passiveMinutes": 30,
+      "difficulty": "EASY",
+      "dishType": "پیش‌غذا",
+      "ingredients": [
+        {
+          "id": "ing.turnip",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 3,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.sumac",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "شلغم را پوست بگیرید و به قاچ‌های هم‌اندازه برش دهید. سینی را در فر ۲۱۰ درجه گرم کنید."
+        },
+        {
+          "text": "شلغم را با روغن و نمک مخلوط کنید و روی سینی پهن کنید. پس از برشته‌شدن یک سمت، قاچ‌ها را برگردانید.",
+          "timerMinutes": 20
+        },
+        {
+          "text": "شلغم را بپزید تا مغزش نرم شود. سیر رنده‌شده را در دقایق پایانی اضافه کنید. هنگام سرو روی آن آب‌لیمو و سماق بریزید.",
+          "timerMinutes": 10
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.noon_sangak_sabzi_egg",
+      "nameFa": "ساندویچ سنگک و تخم‌مرغ و جعفری",
+      "summary": "لقمهٔ سنگک با ورقه‌های تخم‌مرغ و پیاز جعفری.",
+      "servings": 4,
+      "prepMinutes": 12,
+      "cookMinutes": 5,
+      "passiveMinutes": 11,
+      "difficulty": "EASY",
+      "dishType": "صبحانه و شام سبک",
+      "ingredients": [
+        {
+          "id": "ing.sangak",
+          "q": 1,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 5,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 30,
+          "unit": "g"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "تخم‌مرغ‌ها را در آب بجوشانید تا سفیده و زرده کاملاً سفت شوند.",
+          "timerMinutes": 11
+        },
+        {
+          "text": "پیاز را نازک ورقه کنید، با جعفری خردشده و آب‌لیمو مخلوط کنید و کمی نمک بزنید."
+        },
+        {
+          "text": "تخم‌مرغ پوست‌گرفته را ورقه کنید. نان را برای هر سهم برش دهید و با تخم‌مرغ، پیاز و جعفری لقمه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.karoon_soup_rice_yogurt",
+      "nameFa": "سوپ برنج و ماست با هویج",
+      "summary": "سوپ برنج نرم با ماست هم‌زده و هویج رنده‌شده.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 8,
+      "passiveMinutes": 26,
+      "difficulty": "EASY",
+      "dishType": "سوپ",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 130,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.yogurt",
+          "q": 350,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.carrot",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 1,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 1,
+          "unit": "l"
+        },
+        {
+          "id": "ing.mint_dried",
+          "note": "یک قاشق چای‌خوری"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.black_pepper",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز و هویج رنده‌شده را در روغن کوتاه تفت دهید. برنج شسته و آب را بیفزایید."
+        },
+        {
+          "text": "روی حرارت کم بجوشانید تا برنج کاملاً نرم شود.",
+          "timerMinutes": 26
+        },
+        {
+          "text": "ماست را هم بزنید و کم‌کم چند قاشق از سوپ را با آن مخلوط کنید. شعله را خاموش کنید، ماست را به قابلمه برگردانید و نعناع، نمک و فلفل اضافه کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.noodle_sibzamini_sauce",
+      "nameFa": "ماکارونی با سس سیب‌زمینی و جعفری",
+      "summary": "ماکارونی پوشیده در سس نرم سیب‌زمینی و جعفری.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 12,
+      "passiveMinutes": 18,
+      "difficulty": "EASY",
+      "dishType": "ماکارونی",
+      "ingredients": [
+        {
+          "id": "ing.pasta",
+          "q": 360,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.potato",
+          "q": 3,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.parsley",
+          "q": 40,
+          "unit": "g"
+        },
+        {
+          "id": "ing.garlic",
+          "q": 2,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.lemon_juice",
+          "q": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.water",
+          "note": "به میزان لازم"
+        },
+        {
+          "id": "ing.salt",
+          "note": "به میزان لازم"
+        }
+      ],
+      "steps": [
+        {
+          "text": "سیب‌زمینی‌ها را پوست بگیرید، خرد کنید و بجوشانید تا نرم شوند.",
+          "timerMinutes": 18
+        },
+        {
+          "text": "هم‌زمان ماکارونی را در آب‌نمک بجوشانید، کمی از آبش بردارید و سپس آبکش کنید.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "سیر را کوتاه در روغن تفت دهید. سیب‌زمینی له‌شده و کم‌کم آب ماکارونی را بریزید تا سس روان شود."
+        },
+        {
+          "text": "جعفری و آب‌لیمو را اضافه کنید و ماکارونی را با سس مخلوط کنید."
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.egg_braised_cabbage",
+      "nameFa": "تخم‌مرغ و کلم در سس رب",
+      "summary": "کلم نرم‌شده در سس رب با تخم‌مرغ کامل پخته.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 18,
+      "passiveMinutes": 12,
+      "difficulty": "EASY",
+      "dishType": "غذای تخم‌مرغی",
+      "ingredients": [
+        {
+          "id": "ing.cabbage",
+          "q": 450,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.egg",
+          "q": 4,
+          "unit": "pc",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.tomato_paste",
+          "q": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 150,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.paprika",
+          "note": "نصف قاشق چای‌خوری"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز و کلم را خلالی خرد کنید و در روغن تفت دهید تا حجم کلم کم شود.",
+          "timerMinutes": 10
+        },
+        {
+          "text": "رب، پاپریکا و آب را اضافه کنید. در تابه را بگذارید تا کلم نرم و سس غلیظ شود.",
+          "timerMinutes": 12
+        },
+        {
+          "text": "به تعداد تخم‌مرغ‌ها در مخلوط گودی درست کنید و تخم‌مرغ‌ها را در آن بشکنید. در تابه را بگذارید تا سفیده و زرده کاملاً ببندند.",
+          "timerMinutes": 8
+        }
+      ],
+      "reviewLevel": "TEXT_REVIEWED"
+    },
+    {
+      "id": "rec.dami_oat_rice",
+      "nameFa": "دمی برنج و جو دوسر با پیاز داغ",
+      "summary": "دمی برنج و جو دوسر با پیاز و زردچوبه.",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 14,
+      "passiveMinutes": 24,
+      "difficulty": "EASY",
+      "dishType": "دمی",
+      "ingredients": [
+        {
+          "id": "ing.rice",
+          "q": 260,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.oat",
+          "q": 70,
+          "unit": "g",
+          "role": "MAIN"
+        },
+        {
+          "id": "ing.onion",
+          "q": 1,
+          "unit": "pc"
+        },
+        {
+          "id": "ing.vegetable_oil",
+          "q": 2,
+          "unit": "tbsp",
+          "scaling": "SUBLINEAR"
+        },
+        {
+          "id": "ing.water",
+          "q": 580,
+          "unit": "ml"
+        },
+        {
+          "id": "ing.turmeric",
+          "note": "نصف قاشق چای‌خوری"
+        }
+      ],
+      "steps": [
+        {
+          "text": "پیاز را خلالی کنید و در روغن تفت دهید. زردچوبه را در پایان بیفزایید و بخشی از پیاز را برای سرو بردارید.",
+          "timerMinutes": 8
+        },
+        {
+          "text": "برنج شسته و آب را به باقی پیاز اضافه کنید و بجوشانید. وقتی آب هنوز کمی بالای برنج است، جو دوسر را اضافه کنید.",
+          "timerMinutes": 6
+        },
+        {
+          "text": "وقتی آب جذب شد، در قابلمه را بگذارید و روی شعلهٔ کم دم کنید. سپس دانه‌ها را آرام باز کنید و با پیاز کنارگذاشته‌شده بکشید.",
+          "timerMinutes": 24
         }
       ],
       "reviewLevel": "TEXT_REVIEWED"

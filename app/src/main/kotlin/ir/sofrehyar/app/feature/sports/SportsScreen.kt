@@ -135,11 +135,16 @@ fun SportsScreen(
                     }
                 })
         }
-        val visible = if (showAll && current != null && ingredients != null) {
+        val nutritionRecipes = remember(current, ingredients, showAll) {
+            if (showAll && current != null && ingredients != null) {
+                current.byId.values.map { it to Nutrition.estimate(it, ingredients) }
+            } else emptyList()
+        }
+        val visible = if (showAll) {
             val key = PersianText.key(query)
-            current.byId.values
-                .filter { key.isEmpty() || PersianText.matchScore(key, PersianText.key(it.recipe.nameFa)) > 0 }
-                .map { it to Nutrition.estimate(it, ingredients) }
+            nutritionRecipes.filter { (recipe, _) ->
+                key.isEmpty() || PersianText.matchScore(key, PersianText.key(recipe.recipe.nameFa)) > 0
+            }
         } else ranked
         LazyColumn(
             contentPadding = PaddingValues(16.dp),

@@ -280,6 +280,9 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 listOf<Pair<String?, String>>(null to "همه", RecipeRules.TAG_QUICK to "سریع", RecipeRules.TAG_ECONOMICAL to "اقتصادی", RecipeRules.TAG_VEGETARIAN to "گیاهی"),
                 tag, vm::setTag, filled = true,
             )
+            if (tag == RecipeRules.TAG_ECONOMICAL) {
+                Hint("با مادهٔ اصلی کم‌هزینه و بدون نیاز به مادهٔ گران، بر اساس ردهٔ هزینهٔ مواد")
+            }
             OccasionFilter(occasion, vm::setOccasion)
             // Dish type: a second, scrollable row; tapping the chosen one again shows all.
             ChoiceChips(

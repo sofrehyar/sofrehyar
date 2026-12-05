@@ -126,6 +126,7 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
                 }
             }
         } else {
+            if (file != null) cameraCompatibilityMode = true
             file?.delete()
         }
     }
@@ -171,7 +172,7 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
                         message = "برنامه‌ای برای انتخاب عکس پیدا نشد."
                     }
                 })
-                SecondaryButton("گرفتن عکس", modifier = Modifier.fillMaxWidth(), enabled = !busy, onClick = {
+                SecondaryButton(if (cameraCompatibilityMode) "گرفتن عکس در حالت سازگار" else "گرفتن عکس", modifier = Modifier.fillMaxWidth(), enabled = !busy, onClick = {
                     message = null
                     try {
                         val intent = if (cameraCompatibilityMode) captureFoodPhoto() else {
