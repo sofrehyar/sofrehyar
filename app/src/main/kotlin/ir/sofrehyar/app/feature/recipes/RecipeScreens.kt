@@ -281,7 +281,7 @@ fun RecipesScreen(onOpenRecipe: (String) -> Unit, vm: SuggestionsViewModel = hil
                 tag, vm::setTag, filled = true,
             )
             if (tag == RecipeRules.TAG_ECONOMICAL) {
-                Hint("با مادهٔ اصلی کم‌هزینه و بدون نیاز به مادهٔ گران، بر اساس ردهٔ هزینهٔ مواد")
+                Hint("دارای مادهٔ اصلی کم‌هزینه، بدون مادهٔ گرانِ الزامی")
             }
             OccasionFilter(occasion, vm::setOccasion)
             // Dish type: a second, scrollable row; tapping the chosen one again shows all.
