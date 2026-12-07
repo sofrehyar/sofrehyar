@@ -86,7 +86,7 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
     var message by remember { mutableStateOf<String?>(null) }
     val caption = remember(suggestion) { fullRecipe(suggestion) }
 
-    fun render(sourceFile: File? = null, load: () -> Bitmap) {
+    fun render(sourceFile: File? = null, fromCamera: Boolean = false, load: () -> Bitmap) {
         busy = true
         message = null
         preview = null
@@ -97,7 +97,12 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                message = "ساخت کارت انجام نشد. عکس دیگری انتخاب کنید."
+                if (fromCamera) {
+                    cameraCompatibilityMode = true
+                    message = "کارت با عکس دوربین ساخته نشد. حالت سازگار را امتحان کنید یا از گالری عکس بگیرید."
+                } else {
+                    message = "ساخت کارت انجام نشد. عکس دیگری انتخاب کنید."
+                }
             } finally {
                 sourceFile?.delete()
                 busy = false
@@ -115,15 +120,20 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
             val returned = result.data
             val uri = returned?.data
             val thumbnail = returned?.let { IntentCompat.getParcelableExtra(it, "data", Bitmap::class.java) }
-            when {
-                file != null && file.length() > 0L -> render(file) { decodeFoodPhoto(context, sharingUri(context, file)) }
-                uri != null -> render(file) { decodeFoodPhoto(context, uri) }
-                thumbnail != null -> render(file) { thumbnail }
-                else -> {
-                    file?.delete()
-                    cameraCompatibilityMode = true
-                    message = "دوربین عکسی تحویل نداد. دوباره عکس بگیرید یا از گالری انتخاب کنید."
+            if ((file != null && file.length() > 0L) || uri != null || thumbnail != null) {
+                render(file, fromCamera = true) {
+                    val fullPhoto = file?.takeIf { it.length() > 0L }?.let {
+                        runCatching { decodeFoodPhoto(context, sharingUri(context, it)) }.getOrNull()
+                    }
+                    fullPhoto
+                        ?: uri?.let { runCatching { decodeFoodPhoto(context, it) }.getOrNull() }
+                        ?: thumbnail
+                        ?: throw IOException("No readable camera image")
                 }
+            } else {
+                file?.delete()
+                cameraCompatibilityMode = true
+                message = "دوربین عکسی تحویل نداد. دوباره عکس بگیرید یا از گالری انتخاب کنید."
             }
         } else {
             if (file != null) cameraCompatibilityMode = true

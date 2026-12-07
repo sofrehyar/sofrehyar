@@ -12,8 +12,8 @@ android {
         applicationId = "ir.sofrehyar.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.1.3"
+        versionCode = 6
+        versionName = "1.1.4"
     }
     // The release key is never in the repo. If these environment variables are set (CI secrets
     // or the owner's own machine), release builds are signed; otherwise they stay unsigned and
