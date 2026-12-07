@@ -503,7 +503,7 @@ fun RecipeDetailScreen(
 
             if (picked != null) Hint("بر اساس مواد انتخاب‌شده در دم‌دستی‌ها")
             if (sportsNutrition && sug != null) SportsNutritionPanel(sug)
-            BulkCookingCard(recipe.id)
+            sug?.let { BulkCookingCard(it) }
             SectionHeader("مواد لازم")
             AppCard {
                 val lines = sug?.lines.orEmpty()
