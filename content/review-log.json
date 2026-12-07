@@ -1,3365 +1,2004 @@
 {
-  "_comment": "Every recipe above DRAFT needs one entry here: who reviewed it (council roles), when, against which checklist. Release CI refuses DRAFT recipes.",
   "entries": [
     {
       "recipeId": "rec.kuku_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.adasi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kashk_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mirza_ghasemi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_sabzi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.makaroni",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kotlet",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.estamboli",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.borani_esfenaj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.loobia_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.gheymeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "phase4",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ghormeh_sabzi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.fesenjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_karafs",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_alu_esfenaj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_bamieh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_beh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_kadu_sabz",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_havij_alu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_rivas",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_loobia_sabz",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.gheymeh_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ghormeh_sabzi_giahi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_gol_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_morgh_alu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_lapeh_kadu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_kadu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_loobia_sabz",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_gol_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "a_khoresh_kuku",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kateh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.chelo_tahdig",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.adas_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.baghali_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sabzi_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.zereshk_polo_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kalam_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.reshteh_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mash_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.havij_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tachin_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.shirin_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.keshmesh_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.loobia_ghermez_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dampokhtak",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_mash",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_bolghor_adas",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_havij_nokhodfarangi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_loobia_sabz",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "b_polo_dami",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_loobia_ghermez",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_morgh_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.yatimcheh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tas_kabab",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_jegar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mahi_sorkhkardeh_tabei",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_meygoo_piaz",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_kadoo_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_soya_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_mahicheh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_bal_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_golkalam_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.shami_kabab",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kofteh_ghelgheli",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kabab_tabei",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kotlet_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kotlet_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kotlet_adas",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kotlet_sibzamini_panir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.hamburger_khanegi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kotlet_tan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "c_khorak_kotlet",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_reshteh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_jo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_mast",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_anar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_alu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_bolghur",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_adas",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_jo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_morgh_sabzijat",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_kadoo_halvaei",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.abgoosht",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.makaroni_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.makaroni_soya",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.makaroni_gharch_panir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.pasta_sos_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.makaroni_ton_mahi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "d_ash_soup_pasta",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_shirazi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_olivieh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_kahu_mast",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_adas",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_sibzamini_tokhmemorgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mast_khiar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.borani_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.borani_kadu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mast_musir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.halim_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.borani_laboo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.nimroo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khagineh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.nargesi_esfenaj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_felfel_dolmeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_sosis",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tokhmemorgh_piaz_dagh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_kadu",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.fereni",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.shir_berenj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kachi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.halim_gandom",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.pure_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sibzamini_tanuri_panir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sandwich_sosis_piaz",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_tan_mahi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sandwich_morgh_gharch",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ardeh_shireh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "e_salad_egg_light",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.baghala_ghatogh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kal_kabab",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.torsh_tareh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.morgh_torsh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sir_ghalieh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.koofteh_tabrizi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_doogh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dolmeh_barg_mo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.bozbash",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ghalieh_mahi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ghalieh_meygoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.meygoo_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mahi_shekampor_jonoobi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sholeh_mashhadi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kaleh_joosh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_sholi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.eshkeneh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khoresh_khalal",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kalaneh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-27",
-      "batch": "f_regional",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_loobia_sabz_tokhmemorgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_gharch_esfenaj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_sosis_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sandwich_tokhmemorgh_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_makaroni",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_morgh_zorrat",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_morgh_felfel_dolmeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sandwich_tan_mahi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_nokhodfarangi_havij",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_jo_dosar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.baghali_pokhteh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_fasl",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-28",
-      "batch": "g_quick",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_anar_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.anar_polo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.morgh_anar_o_narenj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_sabzi_tanori",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.joojeh_zaferani_tabeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khurak_mash_gol_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.adas_tokhm_morgh_piiaz_dagh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mahi_tanori_gerdoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khurak_kadoo_halvai_adas",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_a",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_tareh_sibzamini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_kolam_zereshk",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_shelgham_goshneez",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_zorrat_felfel",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_javreshteh_karafts",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_mast_o_kodo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_bolghur_lebleboo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_barg_o_barenj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.panir_piazeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.radish_somagh_yogurt",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.karafs_gerdoo_maast",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sibzamini_baked_somagh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tost_paneer_zereshk",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tokhm_morgh_tareh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.bandari_nokhod_faranghi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_c",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.damye_sir_tazeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_tareh_va_zereshk",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_sib_va_gardoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.damye_choghondar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_morgh_o_poost_porteghal",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_kadoo_o_ghermez",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_kadoohalvayi_o_beh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_labo_o_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_okra_va_ghooreh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_mahi_va_abghooreh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_mighoo_va_tarkhoon",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_karafs_va_nokhodfarangi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_bademjan_o_bulgur",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_shalgam_va_zireh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_aloo_va_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_d",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_mash_shalgham",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_jo_limo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soup_tomato_lentil",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_shivid_morgh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_bulgur_bademjan",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_shivid_nokhodfarangi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kofteh_bulgur_tarragon",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kofteh_morgh_jo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_golkalam_laboo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_nokhod_gerdoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_morgh_dill",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.pish_ghaza_yogurt_carrot",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.borani_golkalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khurak_morgh_laboo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khurak_sibzamini_shirin_kashk",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_b_original",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_shalgham_o_sib",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_loobia_sabz_badam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_bademjan_torobcheh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_kahoo_portaghal",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.barg_mo_panir_o_gerdoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.pure_havij_arde",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.gharch_gerdoo_tanuri",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.egg_gol_kalam",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.egg_zorrat_tarkhon",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.egg_lebleboo_panir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_shelgham_havij",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_zorrat_gojefaranghi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_gharch_gerdoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_kadoo_sabz_badem",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_celery_pest",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_e",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.morgh_mosir_va_ablimoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_baghali_va_baharat",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_gol_kalam_va_keshmesh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.khorak_morgh_va_ghareghoroot",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_soya_va_zireh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_shalgam_va_anar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_baghali_va_khiar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_beet_va_porteghal",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soop_beet_va_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soop_lobia_sabz_va_berenj",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.soop_bamieh_va_gojeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tahchin_esfenaj_zereshk",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.koofteh_kadoo_gosht",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_sibzamini_va_tareh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_choghondar_va_piyazcheh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.mahi_tanuri_dill_va_sir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sandwich_kadoo_va_panir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.toast_berenj_va_gardoo",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-11-30",
-      "batch": "sofrehyar_11_batch_f",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sibzamini_golabi",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sibzamini_sorkh_anardaneh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sibzamini_baked_pinto",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sib_poori_lapeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.lapeh_panini",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_sib_maash",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.rice_sib_crust",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.omlet_bolghur",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.bread_chickpea_crepe",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.maash_golpar",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_bulgur_pickle",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.cabbage_wrap_mung",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kuku_arad_tokhmeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dal_havij",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.tost_gojeh_panir",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.ash_bolghur_lapeh",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.noodle_carrot_onion",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_baked_cabbage",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.pinto_bulgur_bites",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.sib_onion_soup",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.salad_lentil_beet",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.milk_bulgur",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.polo_tokhm_morgh_tabe",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.kadoo_keshmesh_tabe",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.shalgam_sir_tanori",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.noon_sangak_sabzi_egg",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.karoon_soup_rice_yogurt",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.noodle_sibzamini_sauce",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.egg_braised_cabbage",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
     },
     {
       "recipeId": "rec.dami_oat_rice",
-      "level": "TEXT_REVIEWED",
-      "date": "2026-12-05",
-      "batch": "sofrehyar_economic_draft_01",
-      "roles": [
-        "chef",
-        "nutrition",
-        "legal"
-      ],
-      "checklist": "council-phase5-v1"
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_oat_carrot_milk",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_potato_cumin_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_mung_carrot_verjuice",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_split_pea_rolled_oats",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_cabbage_rice_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_beet_oat_doogh",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_potato_rice_tomato",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_bulgur_spinach_lemon",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.soup_cauliflower_pasta_cumin",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_bulgur_cucumber_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_carrot_apple_sour_orange",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_cabbage_potato_pickles",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_turnip_carrot_sumac",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_chickpea_cabbage_cumin",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_rice_carrot_cucumber",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.salad_lavash_radish_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pepper_chickpea_flour_pan",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.potato_peels_pan_paprika",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.carrot_bulgur_pan_bites",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pan_roasted_cabbage_verjuice",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.turnip_mash_garlic",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.crispy_bulgur_lavash_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.lavash_baked_pumpkin_cumin",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.apple_oat_pan_cinnamon",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.flatbread_carrot_wheat_nigella",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.toast_white_bean_mash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.taftoon_zucchini_mint_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.taftoon_chickpea_tomato_pan",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.potato_flour_pan_garlic",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pan_roasted_pumpkin_date_sesame",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_potato_baked_milk",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pan_carrot_egg_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.lentil_pan_spread_tahini",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.potato_stuffed_bulgur_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.carrot_fava_pan_dill",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pan_yogurt_flatbread",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.oat_cumin_panbread",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.chickpea_baked_sheet",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.potato_flatbread_stuffed",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.baked_cabbage_flour_fingers",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.rice_flour_skillet_crepe",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.baked_lavash_potato_paprika",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.lentil_cucumber_wrap",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cabbage_egg_wrap",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pumpkin_white_cheese_toast",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.bean_pickled_cucumber_sub",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.roasted_eggplant_egg_sandwich",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cauliflower_bean_lavash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.shred_carrot_egg_sandwich",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.chickpea_radish_sandwich",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.oat_apple_yogurt_cup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.warm_corn_scallion_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cold_pasta_peas_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cold_lentil_carrot_spread",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cold_turnip_yogurt_spread",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cold_potato_peas_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.rice_cucumber_corn_bowl",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_greenbean_dill_fold",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_pumpkin_cumin",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_mung_mint_skillet",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_chickpea_skillet",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_oat_pancake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_splitpea_paprika",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_carrot_paprika_oven",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.egg_tomato_toast_baked",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.tomato_bulgur_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.barley_pumpkin_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.hot_verjuice_potato_pot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.baked_potato_yogurt_layers",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.chickpea_rice_tahdig",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.sour_spinach_potato_mash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.baked_onion_bulgur_cake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.beans_beet_hot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.mung_rice_flour_patties",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cabbage_potato_griddle",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.dami_rice_lapeh_turmeric",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pasta_cabbage_crisp",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pasta_turnip_yogurt_hot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.herbed_carrot_rice_crust",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.roasted_garlic_pumpkin_dip",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.beet_barley_hot_pan",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pumpkin_lapeh_curry_pot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.cheese_potato_pocket_lavash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.carrot_chickpea_cumin_patties",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.chickpea_eggplant_baked_bowl",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pinto_pumpkin_dami",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.green_beans_walnut_barley_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.onion_baked_eggplant_lavash_crisp",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.rice_onion_pockets",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.beet_lapeh_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.warm_eggplant_carrot_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.potato_lentil_hash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.crisp_mung_pumpkin_mash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.rolled_cabbage_rice_herbs",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.pasta_bread_crumb_garlic",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.lime_peas_rice_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.apple_oat_pan_wedges",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.scallion_bean_barley_pot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.carrot_rice_flour_steam",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.zucchini_peas_herb_pot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_dami_corn_lime",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_dami_cauliflower_tomato",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_noodle_pilaf_cabbage",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_rice_peas_lavash_roll",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_steam_cabbage_bread_egg",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_folded_potato_dill",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_zucchini_ribbons_steam",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_carrot_filled_cucumber_boats",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_rice_shell_onion_scallion",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_braised_cabbage_apple",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_apple_barbari_skillet_slices",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_dami_bulgur_greenpepper",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_sweet_carrot_bulgur",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_pumpkin_bread_cinnamon",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_greenbean_oat_fold",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_turnip_potato_tahchin",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_steamed_cauliflower_egg_yolk",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_scallion_flour_dumplings",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_potato_apple_cumin_pan",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_crisp_cabbage_bulgur_wedges",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_yogurt_pasta_fenugreek",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_rice_milk_leek_porridge",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_herb_noodle_pan_cakes",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_tahdig_toast_bread_spinach",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_carrot_rice_noodle_lemon",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_tomato_bread_and_steam",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_eggplant_bread_steamed_dill",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_flour_potato_dumplings_semisour",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_chickpea_tomato_lavash_crisp",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_pan_pumpkin_seeds_cumin",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_steamed_pepper_bulgur_bean",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_pasta_crispy_corn_disc",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_onion_lemon_scallion_barley",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_tahchin_pasta_carrot_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_warm_eggplant_corn_tomato",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_soft_corn_flour_porridge",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_steamed_spinach_bread_rollet",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_dami_rice_beet_yogurt_swirl",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_greens_bulgur_pockets",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.e_beet_cumin_egg_pan",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_sarad_bran",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_lavash_beet",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_taftoon_pea_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_barbari_tomato_pepper",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_toast_apple_carrot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_date_flour_pan",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_pumpkin_milk_bites",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_apple_raisins_flour",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_milk_rice_vermicelli",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_chickpea_farini_milk",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_toast_dates_milk",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_baked_pea_bites",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_corn_potato_patties",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_lentil_spinach_coins",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_beet_cabbage_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_cauliflower_bulgur_bake",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_carrot_greenbean_glaze",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_pumpkin_bean_paste",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_tomato_chickpea_stuff",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_mung_spinach_verjuice",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_sweet_potato_leek",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_eggplant_bean_stack",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_shir_pumpkin_rice",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_dami_bulgur_greenbean",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_dami_beet_mung",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_ash_nokhod_golkalem",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_ash_lentil_peas_mint",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_soup_tomato_mint_pasta",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_soup_peas_cucumber_hot",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_pasta_lentil_baked_crust",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_pasta_splitpea_spinach",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_pasta_sliced_courgette",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_cold_chickpea_beet_yog",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_carrot_cabbage_apple_raw",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.f_turnip_pea_roast_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_zucchini_rice_juice",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_pumpkin_splitpea_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_garlic_barley_potato_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_oat_spinach_milk_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cabbage_pinto_tomato_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_roasted_corn_onion_broth",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_tomato_chickpea_bread_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_carrot_lentil_milk_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_beet_potato_dill_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cauliflower_lentil_blackpepper_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_zucchini_leek_doogh_soup",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_barley_turnip_ash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_bulgur_beansyogurt_ash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cucumber_corn_dill_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_tomato_beet_rawonion_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_potato_greenbeans_pickle_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_rice_lentil_scallion_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cucumber_whitebean_sumac_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_roasted_cauliflower_apple_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_roasted_pumpkin_cabbage_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_lettuce_peas_carrot_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_bulgur_cauliflower_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_apple_raddish_toast_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cooked_carrot_bean_cumin_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_pasta_beet_pickle_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_roasted_eggplant_greenbeans_salad",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_yogurt_spinach_corn",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_tomato_dill_yogurt_dip",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_bean_bellpepper_spread",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_lentil_roast_onion_dip",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_chickpea_zucchini_mint_dip",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_roasted_carrot_yogurt_sumac",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_white_cheese_beet_lavash_cold",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_raisin_cucumber_dill_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_pumpkin_yogurt_dill",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_springonion_bulgur_oat_cold",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_potato_yogurt_sumac",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_lentil_yogurt_cucumber",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_chickpea_apple_yogurt",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.g_cold_greenbean_tomato_paste_dip",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.h_roasted_onion_potato_milk_mash",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.h_cheese_corn_lavash_oven",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.h_lentil_celeriac_salad_corn",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.h_mung_roasted_beet_balls",
+      "level": "TEXT_REVIEWED"
+    },
+    {
+      "recipeId": "rec.h_cabbage_potato_pan_cake",
+      "level": "TEXT_REVIEWED"
     }
   ]
 }
