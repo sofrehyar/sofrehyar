@@ -96,7 +96,7 @@ internal fun BulkCookingCard(suggestion: Suggestion) {
                         style = MaterialTheme.typography.titleSmall,
                     )
                     if (plan.extraServings > 0) {
-                        Text("این برنامه ${PersianDigits.toPersian(plan.plannedServings)} سهم می‌دهد. ${PersianDigits.toPersian(plan.extraServings)} سهم اضافه در نظر گرفته شده است.")
+                        Text("بازده برآوردی: ${PersianDigits.toPersian(plan.plannedServings)} سهم، یعنی ${PersianDigits.toPersian(plan.extraServings)} سهم بیشتر از تعداد درخواستی.")
                     }
                     Text("برآورد مواد بر اساس تکرار دستور پایه است. زمان و ظرفیت پخت در یک دیگ بزرگ آزمایش نشده است.")
                     Text("مواد هر نوبت و مجموع مقدارهای ثبت‌شده", style = MaterialTheme.typography.titleSmall)
@@ -108,10 +108,10 @@ internal fun BulkCookingCard(suggestion: Suggestion) {
                         Text(line.name + if (ingredient.optional) " (اختیاری)" else "", style = MaterialTheme.typography.titleSmall)
                         if (perBatch != null && total != null) {
                             Text("هر نوبت: $perBatch · مجموع: $total")
-                            ingredient.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                         } else {
-                            Text("هر نوبت: ${ingredient.note ?: "به میزان لازم"} · مجموع: مقدار عددی ثبت نشده")
+                            Text("هر نوبت: طبق دستور · مجموع: محاسبه نشده")
                         }
+                        ingredient.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     }
                     Text("هماهنگی پخت نذری", style = MaterialTheme.typography.titleSmall)
                     Text(pilot.preparation)

@@ -1,11 +1,9 @@
 package ir.sofrehyar.app.feature.recipes
 
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.core.content.IntentCompat
-import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -40,13 +38,13 @@ class RecipeSharingIntentTest {
 
     @Test
     fun sharingPassesTheImageAndFullCaptionWithReadOnlyAccess() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
         val caption = "دستور کامل"
-        val intent = recipeCardShareIntent(context, uri, caption)
+        val intent = recipeCardShareIntent(uri, caption)
         assertEquals(Intent.ACTION_SEND, intent.action)
         assertEquals("image/jpeg", intent.type)
         assertEquals(uri, IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
         assertEquals(caption, intent.getStringExtra(Intent.EXTRA_TEXT))
+        assertTrue(intent.clipData?.description?.hasMimeType("image/jpeg") == true)
         assertEquals(uri, intent.clipData?.getItemAt(0)?.uri)
         assertTrue(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
         assertFalse(intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0)
