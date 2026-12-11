@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import ir.sofrehyar.app.ui.components.ChoiceChips
 import ir.sofrehyar.core.common.PersianDigits
+import ir.sofrehyar.domain.cooking.BulkCookingPlan
 import ir.sofrehyar.domain.recommend.Suggestion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,7 +54,7 @@ internal fun BulkCookingCard(suggestion: Suggestion) {
     val pilot = bulkPilots[recipeId] ?: return
     var open by rememberSaveable(recipeId) { mutableStateOf(false) }
     var servingInput by rememberSaveable(recipeId) { mutableStateOf("۲۰") }
-    val servingCount = PersianDigits.toLatin(servingInput).toIntOrNull()?.takeIf { it in 20..200 }
+    val servingCount = BulkCookingPlan.parseServings(servingInput)
     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
         Text("پخت در حجم بالا", color = Palette.Green, style = MaterialTheme.typography.titleMedium)
         Text("برنامهٔ نذری برای ${pilot.name}", style = MaterialTheme.typography.bodySmall)
@@ -74,7 +75,12 @@ internal fun BulkCookingCard(suggestion: Suggestion) {
                 )
                 OutlinedTextField(
                     value = servingInput,
-                    onValueChange = { input -> if (input.length <= 3 && PersianDigits.toLatin(input).all { it in '0'..'9' }) servingInput = input },
+                    onValueChange = { input ->
+                        val trimmed = input.trim()
+                        if (trimmed.length <= 3 && PersianDigits.toLatin(trimmed).all { it in '0'..'9' }) {
+                            servingInput = trimmed
+                        }
+                    },
                     label = { Text("تعداد نفرات") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     isError = servingCount == null,
@@ -84,27 +90,28 @@ internal fun BulkCookingCard(suggestion: Suggestion) {
                 if (servingCount == null) {
                     Text("عددی از ۲۰ تا ۲۰۰ وارد کنید.")
                 } else {
-                    val portions = recipe.baseServings
-                    val batches = (servingCount + portions - 1) / portions
-                    val planned = batches * portions
-                    Text("${PersianDigits.toPersian(batches)} نوبتِ ${PersianDigits.toPersian(portions)} نفره", style = MaterialTheme.typography.titleSmall)
-                    if (planned > servingCount) {
-                        Text("این برنامه ${PersianDigits.toPersian(planned)} سهم می‌دهد. ${PersianDigits.toPersian(planned - servingCount)} سهم اضافه در نظر گرفته شده است.")
+                    val plan = BulkCookingPlan(servingCount, recipe.baseServings)
+                    Text(
+                        "${PersianDigits.toPersian(plan.batches)} نوبتِ ${PersianDigits.toPersian(plan.servingsPerBatch)} نفره",
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    if (plan.extraServings > 0) {
+                        Text("این برنامه ${PersianDigits.toPersian(plan.plannedServings)} سهم می‌دهد. ${PersianDigits.toPersian(plan.extraServings)} سهم اضافه در نظر گرفته شده است.")
                     }
                     Text("برآورد مواد بر اساس تکرار دستور پایه است. زمان و ظرفیت پخت در یک دیگ بزرگ آزمایش نشده است.")
-                    Text("مواد لازم برای هر نوبت و کل برنامه", style = MaterialTheme.typography.titleSmall)
+                    Text("مواد هر نوبت و مجموع مقدارهای ثبت‌شده", style = MaterialTheme.typography.titleSmall)
+                    Text("برای مقدارهایی که فقط در یادداشت یا مراحل آمده‌اند، مقدار هر نوبت را از همان متن بخوانید.")
                     for (line in suggestion.lines) {
                         val ingredient = line.ingredient
-                        val base = ingredient.baseQuantity
-                        val high = ingredient.quantityMax
-                        fun amount(multiplier: Int): String {
-                            if (base == null) return "به میزان لازم"
-                            val lowText = base.copy(amount = base.amount * multiplier).format()
-                            return if (high == null) lowText else "$lowText تا ${base.copy(amount = high * multiplier).format()}"
-                        }
+                        val perBatch = plan.perBatch(ingredient)?.format()
+                        val total = plan.total(ingredient)?.format()
                         Text(line.name + if (ingredient.optional) " (اختیاری)" else "", style = MaterialTheme.typography.titleSmall)
-                        Text("هر نوبت: ${amount(1)} · مجموع: ${amount(batches)}")
-                        ingredient.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                        if (perBatch != null && total != null) {
+                            Text("هر نوبت: $perBatch · مجموع: $total")
+                            ingredient.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                        } else {
+                            Text("هر نوبت: ${ingredient.note ?: "به میزان لازم"} · مجموع: مقدار عددی ثبت نشده")
+                        }
                     }
                     Text("هماهنگی پخت نذری", style = MaterialTheme.typography.titleSmall)
                     Text(pilot.preparation)

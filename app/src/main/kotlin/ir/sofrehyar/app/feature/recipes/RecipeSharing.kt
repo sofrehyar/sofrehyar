@@ -65,7 +65,7 @@ private const val CARD_WIDTH = 1080
 private const val CARD_HEIGHT = 1350
 private const val PHOTO_HEIGHT = 960
 
-private fun captureFoodPhoto(output: Uri? = null): Intent =
+internal fun captureFoodPhoto(output: Uri? = null): Intent =
     Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
         if (output != null) {
             putExtra(MediaStore.EXTRA_OUTPUT, output)
@@ -136,7 +136,6 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
                 message = "دوربین عکسی تحویل نداد. دوباره عکس بگیرید یا از گالری انتخاب کنید."
             }
         } else {
-            if (file != null) cameraCompatibilityMode = true
             file?.delete()
         }
     }
@@ -155,6 +154,7 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
         onDismissRequest = {
             if (!busy) {
                 onOpenChange(false)
+                preview = null
                 cardPath = null
                 message = null
             }
@@ -202,6 +202,15 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
                         message = "باز کردن دوربین انجام نشد. دوباره امتحان کنید یا از گالری عکس انتخاب کنید."
                     }
                 })
+                TextButton(
+                    enabled = !busy,
+                    onClick = {
+                        cameraCompatibilityMode = !cameraCompatibilityMode
+                        message = null
+                    },
+                ) {
+                    Text(if (cameraCompatibilityMode) "استفاده از حالت عادی دوربین" else "استفاده از حالت سازگار دوربین")
+                }
                 TextButton(onClick = {
                     val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
                     clipboard.setPrimaryClip(ClipData.newPlainText(suggestion.recipe.nameFa, caption))
@@ -225,6 +234,7 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
         },
         dismissButton = { TextButton(enabled = !busy, onClick = {
             onOpenChange(false)
+            preview = null
             cardPath = null
             message = null
         }) { Text("بستن") } },
@@ -275,15 +285,17 @@ private fun sharingUri(context: Context, file: File): Uri =
 
 private fun shareCard(context: Context, file: File, caption: String) {
     val image = sharingUri(context, file)
-    val intent = Intent(Intent.ACTION_SEND).apply {
+    context.startActivity(Intent.createChooser(recipeCardShareIntent(context, image, caption), "اشتراک‌گذاری کارت"))
+}
+
+internal fun recipeCardShareIntent(context: Context, image: Uri, caption: String): Intent =
+    Intent(Intent.ACTION_SEND).apply {
         type = "image/jpeg"
         putExtra(Intent.EXTRA_STREAM, image)
         putExtra(Intent.EXTRA_TEXT, caption)
         clipData = ClipData.newUri(context.contentResolver, "کارت سفره‌یار", image)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    context.startActivity(Intent.createChooser(intent, "اشتراک‌گذاری کارت"))
-}
 
 private fun createCard(context: Context, photo: Bitmap, suggestion: Suggestion): File {
     val card = Bitmap.createBitmap(CARD_WIDTH, CARD_HEIGHT, Bitmap.Config.ARGB_8888)
