@@ -7,3 +7,10 @@ plugins {
     alias(libs.plugins.room) apply false
     alias(libs.plugins.compose.compiler) apply false
 }
+
+// Use Maven Central's canonical host for Robolectric's runtime Android jars.
+subprojects {
+    tasks.withType<Test>().configureEach {
+        systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+    }
+}
