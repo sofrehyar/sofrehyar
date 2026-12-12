@@ -1,5 +1,6 @@
 package ir.sofrehyar.app.ui
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -78,10 +79,21 @@ class OldAndroidSmokeTest {
     }
 
     @Test fun bulkPilotShowsLargePotGuidanceAndNoBatchControls() {
-        compose.setContent { SofrehyarTheme { BulkCookingCard("rec.adas_polo") } }
-        compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").performClick()
-        compose.onNodeWithText("عدس‌پلو در دیگ بزرگ").assertExists()
-        compose.onNodeWithText("روش پیشنهادی برای آزمون").assertExists()
-        compose.onNodeWithText("تعداد نفرات").assertDoesNotExist()
+        val pilots = mapOf(
+            "rec.gheymeh" to "خورش قیمه در دیگ بزرگ",
+            "rec.adas_polo" to "عدس‌پلو در دیگ بزرگ",
+            "rec.ash_reshteh" to "آش رشته در دیگ بزرگ",
+        )
+        val recipeId = mutableStateOf(pilots.keys.first())
+        compose.setContent { SofrehyarTheme { BulkCookingCard(recipeId.value) } }
+
+        for ((id, title) in pilots) {
+            compose.runOnIdle { recipeId.value = id }
+            compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").performClick()
+            compose.onNodeWithText(title).assertExists()
+            compose.onNodeWithText("روش پیشنهادی برای آزمون").assertExists()
+            compose.onNodeWithText("تعداد نفرات").assertDoesNotExist()
+            compose.onNodeWithText("بستن").performClick()
+        }
     }
 }
