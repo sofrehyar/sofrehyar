@@ -1,16 +1,13 @@
 package ir.sofrehyar.app.feature.settings
 
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,11 +17,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -39,7 +34,6 @@ import ir.sofrehyar.app.ui.components.Hint
 import ir.sofrehyar.app.ui.components.PrimaryButton
 import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.components.TopBar
-import ir.sofrehyar.app.ui.components.TouchTarget
 import ir.sofrehyar.app.ui.theme.Palette
 import ir.sofrehyar.core.common.JalaliDate
 import ir.sofrehyar.core.common.JsonException
@@ -128,7 +122,12 @@ class SettingsViewModel @Inject constructor(
 
 /** Settings and «درباره سفره‌یار»: backup to a file, and the honest facts about the app. */
 @Composable
-fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel(), onOpenGuide: (() -> Unit)? = null) {
+fun SettingsScreen(
+    onBack: () -> Unit,
+    vm: SettingsViewModel = hiltViewModel(),
+    onOpenGuide: (() -> Unit)? = null,
+    onOpenSports: (() -> Unit)? = null,
+) {
     val s by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -137,10 +136,6 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel(), 
     val openLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.read(context, uri)
     }
-    val version = remember(context) {
-        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
-    }
-
     Column(Modifier.fillMaxSize()) {
         TopBar("تنظیمات و درباره", onBack = onBack)
         Column(
@@ -148,6 +143,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel(), 
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             onOpenGuide?.let { SecondaryButton("راهنمای سفره‌یار", it, Modifier.fillMaxWidth()) }
+            onOpenSports?.let { SecondaryButton("ورزش و تغذیه", it, Modifier.fillMaxWidth()) }
             Text("پشتیبان‌گیری", Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             AppCard {
                 Text(
@@ -167,31 +163,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel(), 
                 Hint("پیش از عوض کردن یا ریست کردن گوشی، یک پشتیبان بگیرید.", Modifier.padding(top = 6.dp))
             }
 
-            Text("درباره سفره‌یار", Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-            AppCard {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("سفره‌یار آفلاین کار می‌کند و ثبت‌نام و تبلیغ ندارد. کارت کاسهٔ همسایه روی گوشی ساخته می‌شود و با انتخاب شما به برنامهٔ مقصد داده می‌شود.", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        "رسپی‌ها را تیم سفره‌یار با کلمات خودش از روش‌های رایج خانگی نوشته و از نظر آشپزی، ایمنی غذا و متن بازبینی کرده است. بیشتر آن‌ها هنوز در آشپزخانهٔ خودمان آزمایش نشده‌اند و این را روی هر رسپی نوشته‌ایم.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        "دستورها راهنما هستند؛ پخت کامل مواد و حساسیت‌های غذایی را خودتان در نظر بگیرید. ارزش غذایی در بخش ورزشی برآورد می‌شود. سفره‌یار توصیهٔ پزشکی یا تغذیه‌ای شخصی ارائه نمی‌کند.",
-                        style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary,
-                    )
-                }
-            }
-            AppCard {
-                Text("ناشر: امیرعباس ایوبی", style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    "پیشنهاد یا گزارش ایراد: sofrehyar.app@gmail.com",
-                    Modifier.fillMaxWidth().heightIn(min = TouchTarget)
-                        .clickable(role = Role.Button, onClickLabel = "نوشتن ایمیل") { email(context) }
-                        .padding(vertical = 12.dp),
-                    style = MaterialTheme.typography.bodyMedium, color = Palette.Green,
-                )
-                if (version.isNotEmpty()) Text("نسخه ${PersianDigits.toPersian(version)}", style = MaterialTheme.typography.bodySmall, color = Palette.TextSecondary)
-            }
+            AboutContent()
         }
     }
 
@@ -210,9 +182,4 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = hiltViewModel(), 
             dismissButton = { TextButton(onClick = vm::cancelRestore) { Text("انصراف") } },
         )
     }
-}
-
-private fun email(context: Context) {
-    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:sofrehyar.app@gmail.com"))
-    runCatching { context.startActivity(intent) }
 }

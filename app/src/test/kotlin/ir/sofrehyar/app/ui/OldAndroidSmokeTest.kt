@@ -2,9 +2,11 @@ package ir.sofrehyar.app.ui
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import ir.sofrehyar.app.feature.inventory.QuickPickScreen
 import ir.sofrehyar.app.feature.inventory.QuickPickViewModel
+import ir.sofrehyar.app.feature.recipes.BulkCookingCard
 import ir.sofrehyar.app.feature.recipes.HomeScreen
 import ir.sofrehyar.app.feature.recipes.RecipeDetailScreen
 import ir.sofrehyar.app.feature.recipes.RecipeDetailViewModel
@@ -57,6 +59,7 @@ class OldAndroidSmokeTest {
         val home = SuggestionsViewModel(service, prefs, favorites, catalog)
         compose.setContent { SofrehyarTheme { HomeScreen({}, {}, {}, {}, contentError = null, vm = home) } }
         compose.onNodeWithText("انتخاب سریع مواد").assertExists()
+        compose.onNodeWithText("بخش ورزشی").assertDoesNotExist()
     }
 
     @Test fun quickPickRenders() {
@@ -70,5 +73,15 @@ class OldAndroidSmokeTest {
         compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.ghormeh_sabzi", {}, { _, _ -> }, {}, vm = vm) } }
         compose.waitForIdle()
         compose.onNodeWithText("مواد لازم").assertExists()
+        compose.onNodeWithText("دیدن برآورد ارزش غذایی").assertExists()
+        compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").assertDoesNotExist()
+    }
+
+    @Test fun bulkPilotShowsLargePotGuidanceAndNoBatchControls() {
+        compose.setContent { SofrehyarTheme { BulkCookingCard("rec.adas_polo") } }
+        compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").performClick()
+        compose.onNodeWithText("عدس‌پلو در دیگ بزرگ").assertExists()
+        compose.onNodeWithText("روش پیشنهادی برای آزمون").assertExists()
+        compose.onNodeWithText("تعداد نفرات").assertDoesNotExist()
     }
 }

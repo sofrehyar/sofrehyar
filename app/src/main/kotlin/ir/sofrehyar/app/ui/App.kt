@@ -56,7 +56,6 @@ import androidx.compose.ui.platform.LocalContext
 import ir.sofrehyar.app.ui.components.EmptyState
 import ir.sofrehyar.app.ui.components.PrimaryButton
 import ir.sofrehyar.app.ui.components.TopBar
-import ir.sofrehyar.app.feature.sports.SportsHomeCard
 import ir.sofrehyar.app.feature.sports.SportsPreferences
 import ir.sofrehyar.app.feature.sports.SportsScreen
 import ir.sofrehyar.app.ui.theme.Palette
@@ -240,8 +239,7 @@ fun App() {
                                     onQuickPick = { push(Route.QuickPick) },
                                     onAtHand = { push(Route.AtHand) },
                                     onOpenSharing = { push(Route.Sharing) },
-                                    whatsNew = if (updatedInstall) ({ FirstUseGuide("whats_new_11_ui", "تازه‌های نسخهٔ ۱٫۱", "از خانه وارد بخش ورزشی یا کاسهٔ همسایه شوید. غذاهای مناسبتی را در فهرست دستورها پیدا کنید.") }) else null,
-                                    sportsCard = { SportsHomeCard(sportsPreferences.goal) { push(Route.Sports) } },
+                                    whatsNew = if (updatedInstall) ({ FirstUseGuide("whats_new_11_ui", "تازه‌های نسخهٔ ۱٫۱", "کاسهٔ همسایه در خانه و ورزش و تغذیه در تنظیمات است. غذاهای مناسبتی را در فهرست دستورها پیدا کنید.") }) else null,
                                     onOpenSettings = { push(Route.Settings) },
                                     contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
                                 )
@@ -264,7 +262,13 @@ fun App() {
                     entry<Route.Sharing> {
                         RecipesScreen(onOpenRecipe = { push(Route.RecipeDetail(it, share = true)) }, onBack = { pop() })
                     }
-                    entry<Route.Settings> { SettingsScreen(onBack = { pop() }, onOpenGuide = { showWelcome = true }) }
+                    entry<Route.Settings> {
+                        SettingsScreen(
+                            onBack = { pop() },
+                            onOpenGuide = { showWelcome = true },
+                            onOpenSports = { push(Route.Sports) },
+                        )
+                    }
                     entry<Route.AtHand> {
                         AtHandScreen(onBack = { pop() }, onOpenRecipe = { id, picked -> push(Route.RecipeDetail(id, picked)) })
                     }

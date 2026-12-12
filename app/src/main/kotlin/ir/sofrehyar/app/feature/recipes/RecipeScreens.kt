@@ -95,7 +95,6 @@ fun HomeScreen(
     onAtHand: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     vm: SuggestionsViewModel = hiltViewModel(),
-    sportsCard: (@Composable () -> Unit)? = null,
     whatsNew: (@Composable () -> Unit)? = null,
     onOpenSharing: (() -> Unit)? = null,
 ) {
@@ -136,7 +135,6 @@ fun HomeScreen(
             }
             if (whatsNew != null) item(key = "whats-new") { whatsNew() }
             if (s.inventoryIsEmpty) {
-                if (sportsCard != null) item(key = "sports") { sportsCard() }
                 onOpenSharing?.let { action -> item(key = "sharing") { SharingHomeCard(action) } }
             }
             if (s.inventoryIsEmpty) {
@@ -166,7 +164,6 @@ fun HomeScreen(
                     }
                 }
             }
-            if (sportsCard != null) item(key = "sports") { sportsCard() }
             onOpenSharing?.let { action -> item(key = "sharing") { SharingHomeCard(action) } }
             val expiringDishes = s.recommendations.main.filter { it.usesExpiring.isNotEmpty() }
             if (expiringDishes.isNotEmpty()) {
@@ -427,6 +424,7 @@ fun RecipeDetailScreen(
     val s by vm.state.collectAsStateWithLifecycle()
     val recipe = s.recipe
     var sharingOpen by rememberSaveable { mutableStateOf(openSharing) }
+    var nutritionOpen by rememberSaveable(recipeId, sportsNutrition) { mutableStateOf(sportsNutrition) }
     Column(Modifier.fillMaxSize()) {
         TopBar(recipe?.nameFa ?: "", onBack = onBack, actions = {
             if (recipe != null) {
@@ -502,8 +500,15 @@ fun RecipeDetailScreen(
             }
 
             if (picked != null) Hint("بر اساس مواد انتخاب‌شده در دم‌دستی‌ها")
-            if (sportsNutrition && sug != null) SportsNutritionPanel(sug)
-            sug?.let { BulkCookingCard(it) }
+            if (sug != null) {
+                TextAction(
+                    if (nutritionOpen) "بستن برآورد ارزش غذایی" else "دیدن برآورد ارزش غذایی",
+                    { nutritionOpen = !nutritionOpen },
+                    Modifier.fillMaxWidth(),
+                )
+                if (nutritionOpen) SportsNutritionPanel(sug)
+            }
+            BulkCookingCard(recipe.id)
             SectionHeader("مواد لازم")
             AppCard {
                 val lines = sug?.lines.orEmpty()

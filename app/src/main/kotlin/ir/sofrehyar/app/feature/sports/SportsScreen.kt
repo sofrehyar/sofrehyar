@@ -88,24 +88,6 @@ class SportsNutritionViewModel @Inject constructor(catalog: CatalogRepository) :
 }
 
 @Composable
-fun SportsHomeCard(goal: SportsGoal?, onOpen: () -> Unit) {
-    AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft, onClick = onOpen) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_sports_plate), null, Modifier.size(36.dp), tint = Color.Unspecified)
-            Column(Modifier.weight(1f)) {
-                Text("بخش ورزشی", style = MaterialTheme.typography.titleSmall, color = Palette.Green)
-                Text(
-                    goal?.label ?: "پیشنهاد غذا و برآورد ارزش غذایی",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Palette.TextSecondary,
-                )
-            }
-            Text("←", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
-        }
-    }
-}
-
-@Composable
 fun SportsScreen(
     preferences: SportsPreferences,
     onBack: () -> Unit,
