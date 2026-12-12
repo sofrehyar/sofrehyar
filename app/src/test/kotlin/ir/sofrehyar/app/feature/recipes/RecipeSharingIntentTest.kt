@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [24, 34], application = android.app.Application::class)
+@Config(sdk = [23, 24, 34], application = android.app.Application::class)
 class RecipeSharingIntentTest {
     private val uri = Uri.parse("content://ir.sofrehyar.app.sharing/test/photo.jpg")
 
