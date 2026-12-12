@@ -9,13 +9,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import ir.sofrehyar.app.ui.FirstUseGuide
 import androidx.compose.runtime.Composable
@@ -27,9 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.Color
-import ir.sofrehyar.app.R
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,7 +39,6 @@ import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.components.TopBar
 import ir.sofrehyar.app.ui.theme.Palette
 import ir.sofrehyar.core.common.PersianDigits
-import ir.sofrehyar.core.common.PersianText
 import ir.sofrehyar.core.common.Quantity
 import ir.sofrehyar.domain.model.Ingredient
 import ir.sofrehyar.domain.nutrition.NutrientAmounts
@@ -90,24 +83,21 @@ class SportsNutritionViewModel @Inject constructor(catalog: CatalogRepository) :
 @Composable
 fun SportsScreen(
     preferences: SportsPreferences,
-    onBack: () -> Unit,
     onOpenRecipe: (String) -> Unit,
     suggestions: SuggestionsViewModel = hiltViewModel(),
     nutrition: SportsNutritionViewModel = hiltViewModel(),
 ) {
     val state by suggestions.state.collectAsStateWithLifecycle()
     val catalog by nutrition.ingredients.collectAsStateWithLifecycle()
-    var showAll by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
     val goal = preferences.goal
     Column(Modifier.fillMaxSize()) {
-        TopBar("بخش ورزشی", onBack)
+        TopBar("ورزش", onBack = null)
         val current = state
         val ingredients = catalog
         val ranked = remember(current, ingredients, goal) {
             if (current == null || ingredients == null || goal == null) emptyList()
             else current.recommendations.main
-                .map { it to Nutrition.estimate(it, ingredients) }
+                .map { it to Nutrition.estimate(it, ingredients)?.takeIf { estimate -> estimate.isComplete } }
                 .sortedWith(compareBy<Pair<Suggestion, NutritionEstimate?>> { it.first.status.ordinal }.thenBy {
                     val portion = it.second?.portion
                     when (goal) {
@@ -117,39 +107,14 @@ fun SportsScreen(
                     }
                 })
         }
-        val nutritionRecipes = remember(current, ingredients, showAll) {
-            if (showAll && current != null && ingredients != null) {
-                current.byId.values.map { it to Nutrition.estimate(it, ingredients) }
-            } else emptyList()
-        }
-        val visible = if (showAll) {
-            val key = PersianText.key(query)
-            nutritionRecipes.filter { (recipe, _) ->
-                key.isEmpty() || PersianText.matchScore(key, PersianText.key(recipe.recipe.nameFa)) > 0
-            }
-        } else ranked
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
-                FirstUseGuide("sports", "پیشنهاد غذا و ارزش غذایی", "برای دریافت پیشنهاد متناسب، هدف ورزشی‌تان را انتخاب کنید. برآورد ارزش غذایی را می‌توانید مستقل از هدف ببینید.")
+                FirstUseGuide("sports", "پیشنهادهای ورزشی", "برای دریافت پیشنهاد متناسب، هدف ورزشی‌تان را انتخاب کنید.")
             }
             item {
-                AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(painterResource(R.drawable.ic_sports_plate), null, Modifier.size(40.dp), tint = Color.Unspecified)
-                        Text("ورزش و تغذیه", style = MaterialTheme.typography.titleLarge, color = Palette.Green)
-                    }
-                    ChoiceChips(
-                        listOf(false to "پیشنهاد ورزشی", true to "برآورد ارزش غذایی"),
-                        showAll,
-                        { showAll = it },
-                        filled = true,
-                    )
-                }
-            }
-            if (!showAll) item {
                 AppCard {
                     Text("هدف دلخواه شما", style = MaterialTheme.typography.titleMedium)
                     ChoiceChips(SportsGoal.entries.map { it to it.label }, goal, preferences::choose, filled = true)
@@ -166,32 +131,20 @@ fun SportsScreen(
                     }
                 }
             }
-            if (showAll || goal != null) {
-                if (showAll) item {
-                    OutlinedTextField(
-                        value = query,
-                        onValueChange = { query = it },
-                        label = { Text("جست‌وجوی نام غذا") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+            if (goal != null) {
                 when {
                     current == null || ingredients == null -> item {
                         Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
                         }
                     }
-                    visible.isEmpty() -> item {
-                        if (showAll) EmptyState("دستوری پیدا نشد", "نام دیگری امتحان کنید.")
-                        else EmptyState("پیشنهادی پیدا نشد", "با ثبت مواد موجود در خانه، غذاهای قابل تهیه اینجا نمایش داده می‌شوند.")
+                    ranked.isEmpty() -> item {
+                        EmptyState("پیشنهادی پیدا نشد", "با ثبت مواد موجود در خانه، غذاهای قابل تهیه اینجا نمایش داده می‌شوند.")
                     }
-                    else -> items(visible, key = { it.first.recipe.id }) { (suggestion, estimate) ->
+                    else -> items(ranked, key = { it.first.recipe.id }) { (suggestion, estimate) ->
                         AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
                             val portion = estimate?.portion
-                            if (showAll && portion != null) {
-                                Hint("${kcal(portion.kcal)} و ${grams(portion.protein)} پروتئین در هر سهم")
-                            } else if (portion != null) {
+                            if (portion != null) {
                                 Text("ورزشی", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
                                 Hint(
                                     when (goal) {
@@ -213,13 +166,20 @@ fun SportsScreen(
 @Composable
 fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = hiltViewModel()) {
     val catalog by vm.ingredients.collectAsStateWithLifecycle()
-    val ingredients = catalog ?: return
+    val ingredients = catalog
+    if (ingredients == null) {
+        AppCard { Text("در حال آماده‌کردن برآورد ارزش غذایی…") }
+        return
+    }
     var selectedIds by rememberSaveable(suggestion.recipe.id) { mutableStateOf(arrayListOf<String>()) }
     val groups = remember(suggestion, ingredients) { Nutrition.groupOptions(suggestion, ingredients) }
     val groupChoices = selectedIds.mapNotNull { ingredients[it] }.mapNotNull { selected ->
         selected.parentId?.let { it to selected.id }
     }.toMap()
-    val estimate = remember(suggestion, ingredients, selectedIds) { Nutrition.estimate(suggestion, ingredients, groupChoices) }
+    val assessment = remember(suggestion, ingredients, selectedIds) {
+        Nutrition.assess(suggestion, ingredients, groupChoices)
+    }
+    val estimate = assessment.estimate
     var showTotal by rememberSaveable(suggestion.recipe.id) { mutableStateOf(false) }
     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
         Text("برآورد ارزش غذایی", style = MaterialTheme.typography.titleMedium, color = Palette.Green)
@@ -234,15 +194,23 @@ fun SportsNutritionPanel(suggestion: Suggestion, vm: SportsNutritionViewModel = 
                 },
             )
         }
+        val missing = assessment.missingIngredients.map { gap ->
+            ingredients[gap.ingredientId]?.nameFa ?: gap.ingredientId
+        }.distinct().joinToString("، ")
         if (estimate == null) {
-            Hint("برآورد در دسترس نیست.")
+            Hint("برای محاسبهٔ عددی هنوز دادهٔ کافی وجود ندارد.")
+            if (missing.isNotEmpty()) Hint("مواد نیازمند انتخاب نوع یا دادهٔ بیشتر: $missing")
         } else {
+            val totalLabel = if (estimate.isComplete) "کل غذا" else "کل مواد محاسبه‌شده"
             ChoiceChips(
-                listOf(false to "هر سهم", true to "کل غذا برای ${PersianDigits.toPersian(estimate.servings)} نفر"),
+                listOf(false to "هر سهم", true to "$totalLabel برای ${PersianDigits.toPersian(estimate.servings)} نفر"),
                 showTotal,
                 { showTotal = it },
                 filled = true,
             )
+            if (!estimate.isComplete) {
+                Hint("برآورد ناقص است و فقط مواد دارای داده را نشان می‌دهد. در محاسبه نیامده‌اند: $missing")
+            }
             NutrientRows(if (showTotal) estimate.total else estimate.portion)
             Hint("برآورد بر اساس مقدار مواد این دستور است. برای مقدارهای بازه‌ای، حد پایین حساب می‌شود. مواد اختیاری و ادویهٔ بدون مقدار در برآورد لحاظ نشده‌اند.")
             Hint("منبع مرجع: USDA FoodData Central")

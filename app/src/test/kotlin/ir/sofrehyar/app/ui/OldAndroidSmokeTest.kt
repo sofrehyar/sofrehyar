@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import ir.sofrehyar.app.feature.inventory.QuickPickScreen
 import ir.sofrehyar.app.feature.inventory.QuickPickViewModel
@@ -27,6 +28,7 @@ import ir.sofrehyar.domain.inventory.IngredientSearch
 import ir.sofrehyar.domain.inventory.InventoryManager
 import ir.sofrehyar.domain.recommend.CookingService
 import ir.sofrehyar.domain.recommend.SuggestionsService
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -71,11 +73,23 @@ class OldAndroidSmokeTest {
 
     @Test fun recipeDetailRenders() {
         val vm = RecipeDetailViewModel(recipes, service, CookingService(inventory, history, catalog, clock), favorites, prefs, inventory, manager, catalog)
-        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.ghormeh_sabzi", {}, { _, _ -> }, {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.ghormeh_sabzi", {}, { _, _, _ -> }, {}, vm = vm) } }
         compose.waitForIdle()
         compose.onNodeWithText("مواد لازم").assertExists()
         compose.onNodeWithText("دیدن برآورد ارزش غذایی").assertExists()
         compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").assertDoesNotExist()
+    }
+
+    @Test fun cookAndShareRegistersOnceAndOpensCard() {
+        val vm = RecipeDetailViewModel(recipes, service, CookingService(inventory, history, catalog, clock), favorites, prefs, inventory, manager, catalog)
+        var registrations = 0
+        compose.setContent {
+            SofrehyarTheme { RecipeDetailScreen("rec.ghormeh_sabzi", {}, { _, _, recorded -> registrations++; recorded() }, {}, vm = vm) }
+        }
+        compose.onNodeWithText("پختم").performClick()
+        compose.onNodeWithText("ثبت پخت و اشتراک‌گذاری کارت").performScrollTo().performClick()
+        compose.onNodeWithText("کاسهٔ همسایه").assertExists()
+        compose.runOnIdle { assertEquals(1, registrations) }
     }
 
     @Test fun bulkPilotShowsLargePotGuidanceAndNoBatchControls() {
@@ -91,7 +105,7 @@ class OldAndroidSmokeTest {
             compose.runOnIdle { recipeId.value = id }
             compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").performClick()
             compose.onNodeWithText(title).assertExists()
-            compose.onNodeWithText("روش پیشنهادی برای آزمون").assertExists()
+            compose.onNodeWithText("مراحل پیشنهادی برای آزمون در یک دیگ").assertExists()
             compose.onNodeWithText("تعداد نفرات").assertDoesNotExist()
             compose.onNodeWithText("بستن").performClick()
         }

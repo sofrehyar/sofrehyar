@@ -1,12 +1,15 @@
 package ir.sofrehyar.app.feature.recipes
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.core.content.IntentCompat
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,4 +52,55 @@ class RecipeSharingIntentTest {
         assertTrue(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
         assertFalse(intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0)
     }
+
+    @Test
+    fun firstCaptureUsesOutputWrittenAfterCameraReportsSuccess() = runTest {
+        val photo = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        var paused = false
+        val actual = loadCapturedPhoto(
+            resultOk = true,
+            readOutput = { if (paused) photo else null },
+            readReturned = { null },
+            pause = { paused = true },
+        )
+        assertSame(photo, actual)
+    }
+
+    @Test
+    fun cameraCancelWithOutputUsesOnlyTheFileCreatedForThisCapture() = runTest {
+        val photo = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        val actual = loadCapturedPhoto(
+            resultOk = false,
+            readOutput = { photo },
+            readReturned = { error("Canceled camera results should not use a returned intent") },
+            pause = { error("A complete output should not have to wait") },
+        )
+        assertSame(photo, actual)
+    }
+
+    @Test
+    fun cameraCancelWithoutOutputFinishesWithoutUsingReturnedIntent() = runTest {
+        var attempts = 0
+        val actual = loadCapturedPhoto(
+            resultOk = false,
+            readOutput = { null },
+            readReturned = { error("Canceled camera results should not use a returned intent") },
+            pause = { attempts++ },
+        )
+        assertNull(actual)
+        assertEquals(4, attempts)
+    }
+
+    @Test
+    fun successfulFallbackUsesReturnedPhotoWithoutWaitingForTheOutput() = runTest {
+        val photo = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        val actual = loadCapturedPhoto(
+            resultOk = true,
+            readOutput = { null },
+            readReturned = { photo },
+            pause = { error("A returned photo should not have to wait") },
+        )
+        assertSame(photo, actual)
+    }
+
 }

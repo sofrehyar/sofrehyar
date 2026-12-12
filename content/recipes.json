@@ -9494,7 +9494,8 @@
         },
         {
           "id": "ing.mint_dried",
-          "note": "۱ قاشق غذاخوری"
+          "q": 1,
+          "unit": "tbsp"
         },
         {
           "id": "ing.raisin",

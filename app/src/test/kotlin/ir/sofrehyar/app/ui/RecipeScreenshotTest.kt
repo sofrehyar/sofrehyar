@@ -145,21 +145,21 @@ class RecipeScreenshotTest {
     @Test fun recipeDetail() {
         seed()
         val vm = detailVm()
-        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kashk_bademjan", {}, { _, _ -> }, {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kashk_bademjan", {}, { _, _, _ -> }, {}, vm = vm) } }
         save("15_recipe_detail")
     }
 
     @Test fun recipeDetailPartial() {
         seed()
         val vm = detailVm()
-        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.gheymeh", {}, { _, _ -> }, {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.gheymeh", {}, { _, _, _ -> }, {}, vm = vm) } }
         save("16_recipe_detail_partial")
     }
 
     @Test fun cookDialog() {
         seed()
         val vm = detailVm()
-        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kuku_sibzamini", {}, { _, _ -> }, {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kuku_sibzamini", {}, { _, _, _ -> }, {}, vm = vm) } }
         compose.waitForIdle()
         vm.startCooking()
         save("17_cook_dialog", dialog = true)
@@ -169,7 +169,7 @@ class RecipeScreenshotTest {
     @Test fun haveButtonAddsTheItem() {
         seed()
         val vm = detailVm()
-        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kashk_bademjan", {}, { _, _ -> }, {}, vm = vm) } }
+        compose.setContent { SofrehyarTheme { RecipeDetailScreen("rec.kashk_bademjan", {}, { _, _, _ -> }, {}, vm = vm) } }
         compose.waitForIdle()
         vm.markHave("ing.mint_dried")
         compose.waitForIdle()

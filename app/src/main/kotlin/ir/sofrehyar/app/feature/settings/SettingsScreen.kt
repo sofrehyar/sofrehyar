@@ -126,7 +126,6 @@ fun SettingsScreen(
     onBack: () -> Unit,
     vm: SettingsViewModel = hiltViewModel(),
     onOpenGuide: (() -> Unit)? = null,
-    onOpenSports: (() -> Unit)? = null,
 ) {
     val s by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -143,7 +142,6 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             onOpenGuide?.let { SecondaryButton("راهنمای سفره‌یار", it, Modifier.fillMaxWidth()) }
-            onOpenSports?.let { SecondaryButton("ورزش و تغذیه", it, Modifier.fillMaxWidth()) }
             Text("پشتیبان‌گیری", Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             AppCard {
                 Text(

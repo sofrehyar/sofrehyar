@@ -61,6 +61,7 @@ import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -77,6 +78,22 @@ internal fun captureFoodPhoto(output: Uri? = null): Intent =
         }
     }
 
+// Some camera apps signal completion before finishing their write to EXTRA_OUTPUT.
+internal suspend fun loadCapturedPhoto(
+    resultOk: Boolean,
+    readOutput: (() -> Bitmap?)?,
+    readReturned: () -> Bitmap?,
+    pause: suspend () -> Unit = { delay(150) },
+): Bitmap? {
+    readOutput?.invoke()?.let { return it }
+    if (resultOk) readReturned()?.let { return it }
+    if (readOutput != null) repeat(4) {
+        pause()
+        readOutput()?.let { return it }
+    }
+    return null
+}
+
 @Composable
 internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: (Boolean) -> Unit) {
     val context = LocalContext.current
@@ -89,14 +106,26 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
     var message by remember { mutableStateOf<String?>(null) }
     val caption = remember(suggestion) { fullRecipe(suggestion) }
 
-    fun render(sourceFile: File? = null, fromCamera: Boolean = false, load: () -> Bitmap) {
+    fun render(
+        sourceFile: File? = null,
+        fromCamera: Boolean = false,
+        resultOk: Boolean = true,
+        load: suspend () -> Bitmap?,
+    ) {
         busy = true
         message = null
-        preview = null
-        cardPath = null
         scope.launch {
             try {
-                cardPath = withContext(Dispatchers.IO) { createCard(context, load(), suggestion).path }
+                val newCard = withContext(Dispatchers.IO) {
+                    load()?.let { createCard(context, it, suggestion) }
+                }
+                if (newCard != null) {
+                    preview = null
+                    cardPath = newCard.path
+                } else if (fromCamera && resultOk) {
+                    cameraCompatibilityMode = true
+                    message = "دوربین عکسی تحویل نداد. حالت سازگار یا گالری را امتحان کنید."
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -119,31 +148,29 @@ internal fun RecipeSharing(suggestion: Suggestion, open: Boolean, onOpenChange: 
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val file = cameraPath?.let(::File)
         cameraPath = null
-        if (result.resultCode == Activity.RESULT_OK) {
-            val returned = result.data
-            val uri = returned?.data
-            val thumbnail = try {
-                returned?.let { IntentCompat.getParcelableExtra(it, "data", Bitmap::class.java) }
-            } catch (_: android.os.BadParcelableException) {
-                null
+        val resultOk = result.resultCode == Activity.RESULT_OK
+        if (resultOk || file != null) {
+            render(file, fromCamera = true, resultOk = resultOk) {
+                loadCapturedPhoto(
+                    resultOk = resultOk,
+                    readOutput = file?.let { output ->
+                        {
+                            if (output.length() == 0L) null
+                            else decodeCameraImage { decodeFoodPhoto(context, sharingUri(context, output)) }
+                        }
+                    },
+                    readReturned = {
+                        val returned = result.data
+                        returned?.data?.let { uri ->
+                            decodeCameraImage { decodeFoodPhoto(context, uri) }
+                        } ?: try {
+                            returned?.let { IntentCompat.getParcelableExtra(it, "data", Bitmap::class.java) }
+                        } catch (_: android.os.BadParcelableException) {
+                            null
+                        }
+                    },
+                )
             }
-            if ((file != null && file.length() > 0L) || uri != null || thumbnail != null) {
-                render(file, fromCamera = true) {
-                    val fullPhoto = file?.takeIf { it.length() > 0L }?.let {
-                        runCatching { decodeFoodPhoto(context, sharingUri(context, it)) }.getOrNull()
-                    }
-                    fullPhoto
-                        ?: uri?.let { runCatching { decodeFoodPhoto(context, it) }.getOrNull() }
-                        ?: thumbnail
-                        ?: throw IOException("No readable camera image")
-                }
-            } else {
-                file?.delete()
-                cameraCompatibilityMode = true
-                message = "دوربین عکسی تحویل نداد. دوباره عکس بگیرید یا از گالری انتخاب کنید."
-            }
-        } else {
-            file?.delete()
         }
     }
     LaunchedEffect(cardPath) {
@@ -373,6 +400,14 @@ private fun drawCaption(
     canvas.translate(194f, y.toFloat())
     layout.draw(canvas)
     canvas.restore()
+}
+
+private fun decodeCameraImage(decode: () -> Bitmap): Bitmap? = try {
+    decode()
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (_: Exception) {
+    null
 }
 
 private fun decodeFoodPhoto(context: Context, uri: Uri): Bitmap {

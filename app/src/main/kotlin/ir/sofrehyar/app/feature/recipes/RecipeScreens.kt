@@ -412,11 +412,10 @@ fun FavoritesScreen(onOpenRecipe: (String) -> Unit, onBrowse: () -> Unit, vm: Su
 fun RecipeDetailScreen(
     recipeId: String,
     onBack: () -> Unit,
-    onCook: (CookingPlan, Set<Long>) -> Unit,
+    onCook: (CookingPlan, Set<Long>, () -> Unit) -> Unit,
     onReport: (String) -> Unit,
     vm: RecipeDetailViewModel = hiltViewModel(),
     picked: Set<String>? = null,
-    sportsNutrition: Boolean = false,
     openSharing: Boolean = false,
     justCooked: Boolean = false,
 ) {
@@ -424,7 +423,7 @@ fun RecipeDetailScreen(
     val s by vm.state.collectAsStateWithLifecycle()
     val recipe = s.recipe
     var sharingOpen by rememberSaveable { mutableStateOf(openSharing) }
-    var nutritionOpen by rememberSaveable(recipeId, sportsNutrition) { mutableStateOf(sportsNutrition) }
+    var nutritionOpen by rememberSaveable(recipeId) { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         TopBar(recipe?.nameFa ?: "", onBack = onBack, actions = {
             if (recipe != null) {
@@ -564,7 +563,10 @@ fun RecipeDetailScreen(
     }
 
     s.plan?.let { plan ->
-        CookDialog(plan, onDismiss = vm::dismissPlan, onConfirm = { finished -> onCook(plan, finished); vm.dismissPlan() })
+        CookDialog(plan, onDismiss = vm::dismissPlan) { finished, share ->
+            vm.dismissPlan()
+            onCook(plan, finished) { if (share) sharingOpen = true }
+        }
     }
 }
 
@@ -610,7 +612,7 @@ private fun IngredientLine(line: LineResult, onHave: ((String) -> Unit)?) {
 
 /** Shows exactly what will be taken from the inventory before anything changes. */
 @Composable
-private fun CookDialog(plan: CookingPlan, onDismiss: () -> Unit, onConfirm: (Set<Long>) -> Unit) {
+private fun CookDialog(plan: CookingPlan, onDismiss: () -> Unit, onConfirm: (Set<Long>, Boolean) -> Unit) {
     var finished by remember { mutableStateOf(setOf<Long>()) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -643,10 +645,11 @@ private fun CookDialog(plan: CookingPlan, onDismiss: () -> Unit, onConfirm: (Set
                     }
                 }
                 Hint("مواد پایه مثل روغن و نمک کم نمی‌شوند. اگر اشتباه شد، چند ثانیه فرصت دارید برگردانید.")
+                SecondaryButton("ثبت پخت و اشتراک‌گذاری کارت", { onConfirm(finished, true) }, Modifier.fillMaxWidth())
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(finished) }) {
+            TextButton(onClick = { onConfirm(finished, false) }) {
                 Text(if (plan.deductions.isEmpty() && plan.ask.isEmpty()) "بله، ثبت کن" else "بله، از موجودی کم کن")
             }
         },

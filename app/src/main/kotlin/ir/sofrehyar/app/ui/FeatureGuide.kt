@@ -45,7 +45,7 @@ internal fun WelcomeGuide(onClose: () -> Unit) {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 listOf(
                     "با دم‌دستی‌ها بپز" to "چند ماده را انتخاب کنید تا پیشنهاد غذا بگیرید.",
-                    "ارزش غذایی" to "برآورد ارزش غذایی را در جزئیات غذا ببینید. پیشنهادهای ورزشی از تنظیمات در دسترس‌اند.",
+                    "ارزش غذایی" to "برآورد ارزش غذایی را در جزئیات غذا ببینید. پیشنهادهای ورزشی در تب ورزش‌اند.",
                     "کاسهٔ همسایه" to "عکس غذایتان را همراه دستور و لوگوی سفره‌یار به اشتراک بگذارید.",
                 ).forEach { (title, body) ->
                     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {

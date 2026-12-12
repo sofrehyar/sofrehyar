@@ -66,6 +66,7 @@ enum class Tab(val label: String, val icon: Int) {
     INVENTORY("موجودی", R.drawable.ic_inventory),
     RECIPES("رسپی‌ها", R.drawable.ic_book),
     FAVORITES("علاقه‌مندی‌ها", R.drawable.ic_heart),
+    SPORTS("ورزش", R.drawable.ic_sports_plate),
 }
 
 /** Back-stack keys. Each entry gets its own ViewModel store, cleared when it is popped. */
@@ -74,13 +75,12 @@ sealed interface Route {
     data object AddItem : Route
     data object QuickPick : Route
     data object AtHand : Route
-    data object Sports : Route
     data object Sharing : Route
     data object Settings : Route
     data class ItemDetail(val id: Long) : Route
     data object Expiring : Route
     data object Review : Route
-    data class RecipeDetail(val id: String, val picked: Set<String>? = null, val sports: Boolean = false, val share: Boolean = false) : Route
+    data class RecipeDetail(val id: String, val picked: Set<String>? = null, val share: Boolean = false) : Route
 
     /** Compact string form so the back stack survives rotation and process death. */
     fun encode(): String = when (this) {
@@ -88,13 +88,12 @@ sealed interface Route {
         AddItem -> "add"
         QuickPick -> "quick"
         AtHand -> "athand"
-        Sports -> "sports"
         Sharing -> "sharing"
         Settings -> "settings"
         is ItemDetail -> "item:$id"
         Expiring -> "expiring"
         Review -> "review"
-        is RecipeDetail -> if (share) "recipe-share:$id" else if (sports) "recipe-sports:$id" else picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
+        is RecipeDetail -> if (share) "recipe-share:$id" else picked?.let { "recipe-at-hand:$id:${it.sorted().joinToString(",")}" } ?: "recipe:$id"
     }
 
     companion object {
@@ -103,11 +102,11 @@ sealed interface Route {
             s == "add" -> AddItem
             s == "quick" -> QuickPick
             s == "athand" -> AtHand
-            s == "sports" -> Sports
+            s == "sports" -> TabRoot(Tab.SPORTS)
             s == "sharing" -> Sharing
             s.startsWith("recipe-share:") -> RecipeDetail(s.removePrefix("recipe-share:"), share = true)
             s == "settings" -> Settings
-            s.startsWith("recipe-sports:") -> RecipeDetail(s.removePrefix("recipe-sports:"), sports = true)
+            s.startsWith("recipe-sports:") -> RecipeDetail(s.removePrefix("recipe-sports:"))
             s.startsWith("item:") -> s.removePrefix("item:").toLongOrNull()?.let(::ItemDetail)
             s == "expiring" -> Expiring
             s == "review" -> Review
@@ -239,11 +238,12 @@ fun App() {
                                     onQuickPick = { push(Route.QuickPick) },
                                     onAtHand = { push(Route.AtHand) },
                                     onOpenSharing = { push(Route.Sharing) },
-                                    whatsNew = if (updatedInstall) ({ FirstUseGuide("whats_new_11_ui", "تازه‌های نسخهٔ ۱٫۱", "کاسهٔ همسایه در خانه و ورزش و تغذیه در تنظیمات است. غذاهای مناسبتی را در فهرست دستورها پیدا کنید.") }) else null,
+                                    whatsNew = if (updatedInstall) ({ FirstUseGuide("whats_new_11_ui", "تازه‌های نسخهٔ ۱٫۱", "کاسهٔ همسایه در خانه است و پیشنهادهای ورزشی در تب ورزش‌اند. غذاهای مناسبتی را در فهرست دستورها پیدا کنید.") }) else null,
                                     onOpenSettings = { push(Route.Settings) },
                                     contentError = error?.let { "فهرست مواد بارگذاری نشد. لطفاً این متن را برای ما بفرستید: $it" },
                                 )
                             }
+                            Tab.SPORTS -> SportsScreen(sportsPreferences, onOpenRecipe = { push(Route.RecipeDetail(it)) })
                             Tab.RECIPES -> RecipesScreen(onOpenRecipe = { push(Route.RecipeDetail(it)) })
                             Tab.FAVORITES -> FavoritesScreen(
                                 onOpenRecipe = { push(Route.RecipeDetail(it)) },
@@ -254,11 +254,6 @@ fun App() {
                     entry<Route.AddItem> {
                         AddItemScreen(onDone = { pop() }, onQuickPick = { pop(); push(Route.QuickPick) })
                     }
-                    entry<Route.Sports> {
-                        SportsScreen(sportsPreferences, onBack = { pop() }, onOpenRecipe = { id ->
-                            push(Route.RecipeDetail(id, sports = true))
-                        })
-                    }
                     entry<Route.Sharing> {
                         RecipesScreen(onOpenRecipe = { push(Route.RecipeDetail(it, share = true)) }, onBack = { pop() })
                     }
@@ -266,7 +261,6 @@ fun App() {
                         SettingsScreen(
                             onBack = { pop() },
                             onOpenGuide = { showWelcome = true },
-                            onOpenSports = { push(Route.Sports) },
                         )
                     }
                     entry<Route.AtHand> {
@@ -301,7 +295,6 @@ fun App() {
                         RecipeDetailScreen(
                             key.id,
                             picked = key.picked,
-                            sportsNutrition = key.sports,
                             openSharing = key.share,
                             justCooked = cookedRecipeId == key.id,
                             onBack = { pop() },

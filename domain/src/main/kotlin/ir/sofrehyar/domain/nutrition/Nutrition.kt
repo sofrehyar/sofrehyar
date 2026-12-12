@@ -36,16 +36,25 @@ data class NutrientAmounts(
     )
 }
 
-data class NutritionEstimate(val total: NutrientAmounts, val servings: Int) {
+enum class NutritionGapReason { GROUP_CHOICE, MISSING_REFERENCE, MISSING_AMOUNT, MISSING_MASS_CONVERSION }
+
+data class NutritionGap(val ingredientId: String, val reason: NutritionGapReason)
+
+data class NutritionEstimate(
+    val total: NutrientAmounts,
+    val servings: Int,
+    val missingIngredients: List<NutritionGap> = emptyList(),
+) {
     val portion: NutrientAmounts get() = total * (1.0 / servings)
+    val isComplete: Boolean get() = missingIngredients.isEmpty()
 }
 
+data class NutritionAssessment(
+    val estimate: NutritionEstimate?,
+    val missingIngredients: List<NutritionGap>,
+)
+
 object Nutrition {
-    // These optional-to-taste seasonings are excluded from the estimate and disclosed in the UI.
-    private val unmeasuredSeasonings = setOf(
-        "ing.salt", "ing.black_pepper", "ing.turmeric", "ing.mint_dried",
-        "ing.saffron", "ing.cinnamon", "ing.dried_fenugreek", "ing.red_pepper", "ing.cumin", "ing.sumac",
-    )
     private val zero = NutrientAmounts(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
     fun groupOptions(
@@ -62,9 +71,16 @@ object Nutrition {
         suggestion: Suggestion,
         catalog: Map<String, Ingredient>,
         groupChoices: Map<String, String> = emptyMap(),
-    ): NutritionEstimate? {
+    ): NutritionEstimate? = assess(suggestion, catalog, groupChoices).estimate
+
+    fun assess(
+        suggestion: Suggestion,
+        catalog: Map<String, Ingredient>,
+        groupChoices: Map<String, String> = emptyMap(),
+    ): NutritionAssessment {
         var total = zero
         var covered = false
+        val gaps = linkedSetOf<NutritionGap>()
         for (line in suggestion.lines) {
             if (line.ingredient.optional) continue
             val originalId = line.ingredient.ingredientId
@@ -72,16 +88,33 @@ object Nutrition {
             val specifiedId = nutritionIngredientId(line)
             val group = catalog[specifiedId]?.takeIf(Ingredient::isGroup)
             val id = if (group == null) specifiedId else {
-                val selected = catalog[groupChoices[group.id]] ?: return null
-                if (!isValidGroupChoice(group.id, selected)) return null
+                val selected = catalog[groupChoices[group.id]]
+                if (selected == null || !isValidGroupChoice(group.id, selected)) {
+                    val hasOptions = catalog.values.any { isValidGroupChoice(group.id, it) }
+                    val reason = if (hasOptions) NutritionGapReason.GROUP_CHOICE else NutritionGapReason.MISSING_REFERENCE
+                    gaps += NutritionGap(group.id, reason)
+                    continue
+                }
                 selected.id
             }
-            if (substitution == null && id == "ing.water") continue
-            if (substitution == null && line.need == null && id in unmeasuredSeasonings) continue
-            val reference = NutrientReference.ingredients[id]?.nutrients ?: return null
-            val amount = line.need ?: return null
+            // The displayed nutrients exclude sodium and water; their amounts do not affect these totals.
+            if (id == "ing.water" || id == "ing.salt") continue
+            val reference = NutrientReference.ingredients[id]
+            if (reference == null) {
+                gaps += NutritionGap(id, NutritionGapReason.MISSING_REFERENCE)
+                continue
+            }
+            val amount = line.need
+            if (amount == null) {
+                gaps += NutritionGap(id, NutritionGapReason.MISSING_AMOUNT)
+                continue
+            }
             val originalBridge = catalog[originalId]?.bridge ?: UnitBridge.NONE
-            val targetBridge = catalog[id]?.bridge ?: UnitBridge.NONE
+            val catalogBridge = catalog[id]?.bridge ?: UnitBridge.NONE
+            val targetBridge = UnitBridge(
+                gramsPerPiece = catalogBridge.gramsPerPiece ?: reference.gramsPerPiece,
+                gramsPerMl = catalogBridge.gramsPerMl ?: reference.gramsPerMl,
+            )
             val grams = if (substitution == null) {
                 amount.toBaseIn(Dimension.MASS, targetBridge)
             } else {
@@ -90,13 +123,20 @@ object Nutrition {
                     Dimension.COUNT -> MeasureUnit.PIECE
                     else -> MeasureUnit.GRAM
                 }
-                val converted = amount.convertTo(target, originalBridge) ?: return null
-                Quantity(converted.amount * substitution.ratio, target).toBaseIn(Dimension.MASS, targetBridge)
-            } ?: return null
-            total += reference * (grams / 100.0)
+                amount.convertTo(target, originalBridge)?.let {
+                    Quantity(it.amount * substitution.ratio, target).toBaseIn(Dimension.MASS, targetBridge)
+                }
+            }
+            if (grams == null || !grams.isFinite()) {
+                gaps += NutritionGap(id, NutritionGapReason.MISSING_MASS_CONVERSION)
+                continue
+            }
+            total += reference.nutrients * (grams / 100.0)
             covered = true
         }
-        return if (covered && suggestion.servings > 0) NutritionEstimate(total, suggestion.servings) else null
+        val missing = gaps.toList()
+        val estimate = if (covered && suggestion.servings > 0) NutritionEstimate(total, suggestion.servings, missing) else null
+        return NutritionAssessment(estimate, missing)
     }
 
     private fun nutritionIngredientId(line: LineResult): String =

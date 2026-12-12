@@ -134,8 +134,13 @@ class AppViewModel @Inject constructor(
     }
 
     /** «پختم»: applies the confirmed plan; lives here so undo works after leaving the recipe. */
-    fun cook(plan: ir.sofrehyar.domain.recommend.CookingPlan, finishedAsked: Set<Long>) = viewModelScope.launch {
+    fun cook(
+        plan: ir.sofrehyar.domain.recommend.CookingPlan,
+        finishedAsked: Set<Long>,
+        onRecorded: () -> Unit,
+    ) = viewModelScope.launch {
         val r = cooking.cook(plan, finishedAsked)
+        onRecorded()
         _events.send(InventoryEvent.Cooked(plan.recipeId, plan.recipeName, r.before.size, r))
     }
 
