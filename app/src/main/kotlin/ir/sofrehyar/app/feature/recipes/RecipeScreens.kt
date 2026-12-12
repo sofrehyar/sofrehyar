@@ -507,7 +507,7 @@ fun RecipeDetailScreen(
                 )
                 if (nutritionOpen) SportsNutritionPanel(sug)
             }
-            BulkCookingCard(recipe.id)
+            sug?.let { BulkCookingCard(recipe, it.lines) }
             SectionHeader("مواد لازم")
             AppCard {
                 val lines = sug?.lines.orEmpty()

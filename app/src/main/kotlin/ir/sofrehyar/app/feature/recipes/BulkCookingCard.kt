@@ -1,12 +1,14 @@
 package ir.sofrehyar.app.feature.recipes
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -15,8 +17,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.sofrehyar.app.ui.components.AppCard
+import ir.sofrehyar.app.ui.components.ChoiceChips
+import ir.sofrehyar.domain.cooking.LargePotAmounts
+import ir.sofrehyar.domain.model.Recipe
+import ir.sofrehyar.domain.recommend.LineResult
 import ir.sofrehyar.app.ui.components.SecondaryButton
 import ir.sofrehyar.app.ui.theme.Palette
 import ir.sofrehyar.core.common.PersianDigits
@@ -78,9 +85,11 @@ private val bulkPilots = mapOf(
 )
 
 @Composable
-internal fun BulkCookingCard(recipeId: String) {
-    val pilot = bulkPilots[recipeId] ?: return
-    var open by rememberSaveable(recipeId) { mutableStateOf(false) }
+internal fun BulkCookingCard(recipe: Recipe, lines: List<LineResult>) {
+    val pilot = bulkPilots[recipe.id] ?: return
+    var open by rememberSaveable(recipe.id) { mutableStateOf(false) }
+    var input by rememberSaveable(recipe.id) { mutableStateOf("۵۰") }
+    val servings = LargePotAmounts.parseServings(input)
     AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
         Text("پخت در دیگ بزرگ", color = Palette.Green, style = MaterialTheme.typography.titleMedium)
         Text("راهنمای اولیه؛ در آشپزخانه آزمون نشده", style = MaterialTheme.typography.bodySmall)
@@ -95,7 +104,38 @@ internal fun BulkCookingCard(recipeId: String) {
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("این روش هنوز در آشپزخانه آزمون نشده است. مقدار مواد، ظرفیت دیگ، زمان پخت و تعداد سهم برای دیگ بزرگ هنوز تعیین نشده‌اند.")
+                Text("مقدارهای عددی برآورد اولیهٔ خرید از روی نسبت دستور پایه‌اند. مقدار آب و چاشنی، ظرفیت دیگ، زمان پخت و بازده واقعی هنوز در دیگ بزرگ آزمون نشده‌اند.")
+                OutlinedTextField(
+                    value = input,
+                    onValueChange = { if (it.length <= 8) input = it },
+                    label = { Text("تعداد نفرات") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    isError = servings == null,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                ChoiceChips(
+                    listOf(20, 30, 50, 100, 200).map { it to PersianDigits.toPersian(it) },
+                    servings,
+                    { input = PersianDigits.toPersian(it) },
+                    filled = true,
+                )
+                if (servings == null) {
+                    Text("عددی از ۲۰ تا ۲۰۰ وارد کنید.")
+                } else {
+                    Text("مواد اولیه برای ${PersianDigits.toPersian(servings)} نفر", style = MaterialTheme.typography.titleSmall)
+                    val hasWater = lines.any { it.ingredient.ingredientId == "ing.water" }
+                    lines.forEach { line ->
+                        val ingredient = line.ingredient
+                        val estimate = LargePotAmounts.estimate(ingredient, recipe.baseServings, servings)
+                        val amount = estimate?.let { (low, high) ->
+                            if (high == null) low.format() else "${low.format()} تا ${high.format()}"
+                        } ?: "با توجه به پخت تنظیم شود"
+                        val optional = if (ingredient.optional) " (اختیاری)" else ""
+                        Text("${line.name}$optional: $amount")
+                    }
+                    if (!hasWater) Text("آب: با توجه به پخت تنظیم شود")
+                }
                 Text("آماده‌سازی مواد", style = MaterialTheme.typography.titleSmall)
                 pilot.ingredients.forEach { Text(it) }
                 Text("مراحل پیشنهادی برای آزمون در یک دیگ", style = MaterialTheme.typography.titleSmall)

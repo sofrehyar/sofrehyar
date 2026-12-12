@@ -27,6 +27,8 @@ import ir.sofrehyar.domain.fakes.InMemoryRecipes
 import ir.sofrehyar.domain.inventory.IngredientSearch
 import ir.sofrehyar.domain.inventory.InventoryManager
 import ir.sofrehyar.domain.recommend.CookingService
+import ir.sofrehyar.domain.recommend.EngineSettings
+import ir.sofrehyar.domain.recommend.RecommendationEngine
 import ir.sofrehyar.domain.recommend.SuggestionsService
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -92,21 +94,35 @@ class OldAndroidSmokeTest {
         compose.runOnIdle { assertEquals(1, registrations) }
     }
 
-    @Test fun bulkPilotShowsLargePotGuidanceAndNoBatchControls() {
+    @Test fun bulkPilotsShowServingControlsAndSinglePotSteps() {
         val pilots = mapOf(
             "rec.gheymeh" to "خورش قیمه در دیگ بزرگ",
             "rec.adas_polo" to "عدس‌پلو در دیگ بزرگ",
             "rec.ash_reshteh" to "آش رشته در دیگ بزرگ",
         )
         val recipeId = mutableStateOf(pilots.keys.first())
-        compose.setContent { SofrehyarTheme { BulkCookingCard(recipeId.value) } }
+        val engine = RecommendationEngine(bundle.ingredients.associateBy { it.id }, recipeBundle.substitutions)
+        val suggestions = recipeBundle.recipes.filter { it.id in pilots }.associate { recipe ->
+            recipe.id to engine.evaluate(
+                recipe, recipe.baseServings, emptyList(), EngineSettings(recipe.baseServings), emptyList(), 0,
+            )
+        }
+        compose.setContent {
+            SofrehyarTheme {
+                val suggestion = suggestions.getValue(recipeId.value)
+                BulkCookingCard(suggestion.recipe, suggestion.lines)
+            }
+        }
 
         for ((id, title) in pilots) {
             compose.runOnIdle { recipeId.value = id }
             compose.onNodeWithText("دیدن راهنمای دیگ بزرگ").performClick()
             compose.onNodeWithText(title).assertExists()
             compose.onNodeWithText("مراحل پیشنهادی برای آزمون در یک دیگ").assertExists()
-            compose.onNodeWithText("تعداد نفرات").assertDoesNotExist()
+            compose.onNodeWithText("تعداد نفرات").assertExists()
+            compose.onNodeWithText("مواد اولیه برای ۵۰ نفر").assertExists()
+            compose.onNodeWithText("۳۰").performClick()
+            compose.onNodeWithText("مواد اولیه برای ۳۰ نفر").assertExists()
             compose.onNodeWithText("بستن").performClick()
         }
     }

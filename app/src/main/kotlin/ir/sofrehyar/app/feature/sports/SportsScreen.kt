@@ -1,6 +1,10 @@
 package ir.sofrehyar.app.feature.sports
 
 import android.content.Context
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import ir.sofrehyar.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -91,7 +95,9 @@ fun SportsScreen(
     val catalog by nutrition.ingredients.collectAsStateWithLifecycle()
     val goal = preferences.goal
     Column(Modifier.fillMaxSize()) {
-        TopBar("ورزش", onBack = null)
+        TopBar("ورزش", onBack = null) {
+            Image(painterResource(R.drawable.ic_sports_plate), contentDescription = null, modifier = Modifier.size(32.dp))
+        }
         val current = state
         val ingredients = catalog
         val ranked = remember(current, ingredients, goal) {

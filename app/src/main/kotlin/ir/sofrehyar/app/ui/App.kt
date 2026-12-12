@@ -66,7 +66,7 @@ enum class Tab(val label: String, val icon: Int) {
     INVENTORY("موجودی", R.drawable.ic_inventory),
     RECIPES("رسپی‌ها", R.drawable.ic_book),
     FAVORITES("علاقه‌مندی‌ها", R.drawable.ic_heart),
-    SPORTS("ورزش", R.drawable.ic_sports_plate),
+    SPORTS("ورزش", R.drawable.ic_sports_tab),
 }
 
 /** Back-stack keys. Each entry gets its own ViewModel store, cleared when it is popped. */
