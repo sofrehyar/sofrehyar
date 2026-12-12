@@ -88,7 +88,7 @@ class NutritionTest {
     }
 
     @Test
-    fun everyBundledRecipeReturnsAvailableDataOrExplicitGaps() {
+    fun everyBundledRecipeHasANumericEstimateWithExplicitGaps() {
         val bundle = RecipeJson.parse(readResource("recipes.json"))
         val bundledCatalog = CatalogJson.parse(readResource("ingredients.json")).ingredients.associateBy(Ingredient::id)
         val engine = RecommendationEngine(bundledCatalog, bundle.substitutions)
@@ -99,13 +99,9 @@ class NutritionTest {
         }
         assertTrue(assessments.size >= 500)
         for ((id, assessment) in assessments) {
-            val estimate = assessment.estimate
-            if (estimate == null) {
-                assertTrue(assessment.missingIngredients.isNotEmpty(), id)
-            } else {
-                assertTrue(estimate.total.kcal.isFinite(), id)
-                assertEquals(assessment.missingIngredients, estimate.missingIngredients, id)
-            }
+            val estimate = assertNotNull(assessment.estimate, id)
+            assertTrue(estimate.total.kcal.isFinite(), id)
+            assertEquals(assessment.missingIngredients, estimate.missingIngredients, id)
         }
     }
 
