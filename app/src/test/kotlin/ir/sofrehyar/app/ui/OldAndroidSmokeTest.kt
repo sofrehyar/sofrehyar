@@ -38,11 +38,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * minSdk is 24. Reviews of similar apps name crashes on older or unusual phones; this renders
- * the main screens on Android 7.0 and 8.0 with the real content to catch API-level crashes.
+ * minSdk is 23. Reviews of similar apps name crashes on older or unusual phones; this renders
+ * the main screens on Android 6.0, 7.0 and 8.0 with the real content to catch API-level crashes.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [24, 26], application = android.app.Application::class)
+@Config(sdk = [23, 24, 26], application = android.app.Application::class)
 class OldAndroidSmokeTest {
     @get:Rule val compose = createComposeRule()
 
@@ -120,9 +120,9 @@ class OldAndroidSmokeTest {
             compose.onNodeWithText(title).assertExists()
             compose.onNodeWithText("مراحل پیشنهادی برای آزمون در یک دیگ").assertExists()
             compose.onNodeWithText("تعداد نفرات").assertExists()
-            compose.onNodeWithText("مواد اولیه برای ۵۰ نفر").assertExists()
+            compose.onNodeWithText("برآورد خرید برای ۵۰ نفر").assertExists()
             compose.onNodeWithText("۳۰").performClick()
-            compose.onNodeWithText("مواد اولیه برای ۳۰ نفر").assertExists()
+            compose.onNodeWithText("برآورد خرید برای ۳۰ نفر").assertExists()
             compose.onNodeWithText("بستن").performClick()
         }
     }

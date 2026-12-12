@@ -28,5 +28,6 @@ class LargePotAmountsTest {
         assertEquals(5000.0, minimum.amount)
         assertEquals(6250.0, maximum?.amount)
         assertNull(LargePotAmounts.estimate(rice.copy(scaling = Scaling.SUBLINEAR), 4, 50))
+        assertNull(LargePotAmounts.estimate(rice.copy(ingredientId = "ing.dried_lime"), 4, 50))
     }
 }

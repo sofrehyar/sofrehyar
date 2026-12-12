@@ -10,7 +10,7 @@ android {
     compileSdk = 37
     defaultConfig {
         applicationId = "ir.sofrehyar.app"
-        minSdk = 24
+        minSdk = 23
         targetSdk = 36
         versionCode = 11
         versionName = "1.1.6"

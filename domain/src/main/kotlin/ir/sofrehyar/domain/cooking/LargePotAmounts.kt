@@ -7,6 +7,7 @@ import ir.sofrehyar.domain.model.Scaling
 
 object LargePotAmounts {
     val supportedServings = 20..200
+    private val potAdjustments = setOf("ing.water", "ing.dried_lime")
 
     fun parseServings(input: String): Int? {
         val digits = PersianDigits.toLatin(input.trim())
@@ -17,7 +18,7 @@ object LargePotAmounts {
     /** Starting quantities for measured ingredients whose recipe marks them as proportional. */
     fun estimate(ingredient: RecipeIngredient, baseServings: Int, servings: Int): Pair<Quantity, Quantity?>? {
         require(baseServings > 0 && servings in supportedServings)
-        if (ingredient.scaling != Scaling.LINEAR) return null
+        if (ingredient.scaling != Scaling.LINEAR || ingredient.ingredientId in potAdjustments) return null
         val base = ingredient.baseQuantity ?: return null
         val factor = servings.toDouble() / baseServings
         return base.copy(amount = base.amount * factor) to

@@ -123,7 +123,7 @@ internal fun BulkCookingCard(recipe: Recipe, lines: List<LineResult>) {
                 if (servings == null) {
                     Text("عددی از ۲۰ تا ۲۰۰ وارد کنید.")
                 } else {
-                    Text("مواد اولیه برای ${PersianDigits.toPersian(servings)} نفر", style = MaterialTheme.typography.titleSmall)
+                    Text("برآورد خرید برای ${PersianDigits.toPersian(servings)} نفر", style = MaterialTheme.typography.titleSmall)
                     val hasWater = lines.any { it.ingredient.ingredientId == "ing.water" }
                     lines.forEach { line ->
                         val ingredient = line.ingredient
