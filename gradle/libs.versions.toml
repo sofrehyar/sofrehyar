@@ -17,7 +17,7 @@ androidxTest = "1.7.0"
 compose = "1.12.1"
 material3 = "1.4.0"
 androidxHilt = "1.4.0"
-navigation3 = "1.2.2"
+navigation3 = "1.1.2"  # Last tested line supporting Android 6 (API 23)
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
