@@ -100,7 +100,7 @@ class RecipeScreenshotTest {
         compose.waitForIdle()
         val node = if (dialog) compose.onNode(isDialog()) else compose.onRoot()
         val bmp = node.captureToImage().asAndroidBitmap()
-        val dir = File("build/screenshots").apply { mkdirs() }
+        val dir = File(if (name == "13_recipes") "build/reports/store-screenshots" else "build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
