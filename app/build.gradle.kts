@@ -12,7 +12,7 @@ android {
         applicationId = "ir.sofrehyar.app"
         minSdk = 23
         targetSdk = 36
-        versionCode = 11
+        versionCode = 12
         versionName = "1.1.6"
     }
     // The release key is never in the repo. If these environment variables are set (CI secrets

@@ -47,7 +47,8 @@ import ir.sofrehyar.core.common.Quantity
 import ir.sofrehyar.domain.model.Ingredient
 import ir.sofrehyar.domain.nutrition.NutrientAmounts
 import ir.sofrehyar.domain.nutrition.Nutrition
-import ir.sofrehyar.domain.nutrition.NutritionEstimate
+import ir.sofrehyar.domain.nutrition.SportsGoal
+import ir.sofrehyar.domain.nutrition.rankForSports
 import ir.sofrehyar.domain.recommend.Suggestion
 import ir.sofrehyar.domain.repository.CatalogRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,11 +57,12 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
-enum class SportsGoal(val label: String) {
-    GAIN("عضله‌سازی و افزایش حجم"),
-    LOSS("کاهش وزن"),
-    MAINTAIN("حفظ وزن و تناسب اندام"),
-}
+private val SportsGoal.label: String
+    get() = when (this) {
+        SportsGoal.GAIN -> "عضله‌سازی و افزایش حجم"
+        SportsGoal.LOSS -> "کاهش وزن"
+        SportsGoal.MAINTAIN -> "حفظ وزن و تناسب اندام"
+    }
 
 class SportsPreferences(context: Context) {
     private val store = context.getSharedPreferences("sports", Context.MODE_PRIVATE)
@@ -100,18 +102,9 @@ fun SportsScreen(
         }
         val current = state
         val ingredients = catalog
-        val ranked = remember(current, ingredients, goal) {
-            if (current == null || ingredients == null || goal == null) emptyList()
-            else current.recommendations.main
-                .map { it to Nutrition.estimate(it, ingredients)?.takeIf { estimate -> estimate.isComplete } }
-                .sortedWith(compareBy<Pair<Suggestion, NutritionEstimate?>> { it.first.status.ordinal }.thenBy {
-                    val portion = it.second?.portion
-                    when (goal) {
-                        SportsGoal.GAIN -> portion?.protein?.unaryMinus() ?: Double.POSITIVE_INFINITY
-                        SportsGoal.LOSS -> portion?.kcal ?: Double.POSITIVE_INFINITY
-                        SportsGoal.MAINTAIN -> 0.0
-                    }
-                })
+        val ranking = remember(current, ingredients, goal) {
+            if (current == null || ingredients == null || goal == null) null
+            else rankForSports(current.recommendations.main, ingredients, goal)
         }
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
@@ -126,8 +119,8 @@ fun SportsScreen(
                     ChoiceChips(SportsGoal.entries.map { it to it.label }, goal, preferences::choose, filled = true)
                     Hint(
                         when (goal) {
-                            SportsGoal.GAIN -> "در هر گروه از غذاهای قابل تهیه، پروتئین بیشتر هر سهم اولویت دارد."
-                            SportsGoal.LOSS -> "در هر گروه از غذاهای قابل تهیه، انرژی کمتر هر سهم اولویت دارد."
+                            SportsGoal.GAIN -> "پیشنهادهای دارای دادهٔ کافی، از بیشترین پروتئین تقریبی هر سهم مرتب می‌شوند."
+                            SportsGoal.LOSS -> "پیشنهادهای دارای دادهٔ کافی، از کمترین انرژی تقریبی هر سهم مرتب می‌شوند."
                             SportsGoal.MAINTAIN -> "ترتیب پیشنهادها بر اساس موجودی، زمان و تنوع غذاست."
                             null -> "برای دیدن پیشنهادهای ورزشی یک هدف انتخاب کنید."
                         },
@@ -139,27 +132,33 @@ fun SportsScreen(
             }
             if (goal != null) {
                 when {
-                    current == null || ingredients == null -> item {
+                    ranking == null -> item {
                         Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
                         }
                     }
-                    ranked.isEmpty() -> item {
+                    ranking.ranked.isEmpty() && ranking.remaining.isEmpty() -> item {
                         EmptyState("پیشنهادی پیدا نشد", "با ثبت مواد موجود در خانه، غذاهای قابل تهیه اینجا نمایش داده می‌شوند.")
                     }
-                    else -> items(ranked, key = { it.first.recipe.id }) { (suggestion, estimate) ->
-                        AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
-                            val portion = estimate?.portion
-                            if (portion != null) {
-                                Text("ورزشی", style = MaterialTheme.typography.labelLarge, color = Palette.Green)
+                    else -> {
+                        items(ranking.ranked, key = { it.first.recipe.id }) { (suggestion, estimate) ->
+                            AppCard(background = Palette.GreenSoft, border = Palette.GreenSoft) {
+                                val portion = estimate.portion
                                 Hint(
-                                    when (goal) {
-                                        SportsGoal.GAIN -> "پروتئین تقریبی هر سهم: ${grams(portion.protein)}"
-                                        SportsGoal.LOSS -> "انرژی تقریبی هر سهم: ${kcal(portion.kcal)}"
-                                        SportsGoal.MAINTAIN, null -> suggestion.status.faLabel
-                                    },
+                                    if (goal == SportsGoal.GAIN) "پروتئین تقریبی هر سهم: ${grams(portion.protein)}"
+                                    else "انرژی تقریبی هر سهم: ${kcal(portion.kcal)}",
                                 )
+                                if (!estimate.isComplete) Hint("فلفل سیاه یا زردچوبهٔ بدون مقدار عددی در برآورد نیامده است.")
+                                RecipeCard(suggestion, { onOpenRecipe(suggestion.recipe.id) })
                             }
+                        }
+                        if (ranking.remaining.isNotEmpty() && goal != SportsGoal.MAINTAIN) {
+                            item {
+                                Text("پیشنهادهای با دادهٔ تغذیه‌ای ناکافی", style = MaterialTheme.typography.titleSmall)
+                                Hint("این غذاها با معیار ورزشی مرتب نشده‌اند.")
+                            }
+                        }
+                        items(ranking.remaining, key = { it.recipe.id }) { suggestion ->
                             RecipeCard(suggestion, { onOpenRecipe(suggestion.recipe.id) })
                         }
                     }
